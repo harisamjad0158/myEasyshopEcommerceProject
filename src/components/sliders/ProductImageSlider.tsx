@@ -30,14 +30,15 @@ const Thumb: React.FC<ThumbProps> = (props) => {
         onClick={onClick}
         type="button"
         className="embla-thumbs__slide__number"
-        title="img"
+        aria-label={`Show image ${index + 1}`}
+        aria-current={selected ? "true" : undefined}
       >
         <Image
           src={img}
           width={100}
           height={100}
-          alt="product"
-          className="w-full h-full object-cover"
+          alt=""
+          className="w-full h-full object-contain p-1"
         />
       </button>
     </div>
@@ -79,14 +80,15 @@ const ProductImageSlider: React.FC<ProductImageSliderProps> = (props) => {
       <div className="embla__viewport" ref={emblaMainRef}>
         <div className="embla__container">
           {images.map((img, index) => (
-            <div className="embla__slide border" key={index}>
+            <div className="embla__slide" key={index}>
               <div className="embla__slide__number">
                 <Image
                   src={img}
-                  width={500}
-                  height={500}
-                  alt="product"
-                  className="rounded-lg"
+                  width={600}
+                  height={600}
+                  priority={index === 0}
+                  alt={`Product image ${index + 1} of ${images.length}`}
+                  className="es-product-img h-full w-full object-contain"
                 />
               </div>
             </div>
@@ -111,13 +113,14 @@ const ProductImageSlider: React.FC<ProductImageSliderProps> = (props) => {
       </div>
     </div>
   ) : (
-    <div>
+    <div className="relative mx-auto aspect-square w-full max-w-[520px]">
       <Image
         src={images[0]}
-        width={500}
-        height={500}
-        alt="product"
-        className="rounded-lg border"
+        fill
+        priority
+        sizes="(max-width: 768px) 90vw, 520px"
+        alt="Product image"
+        className="es-product-img object-contain"
       />
     </div>
   );

@@ -117,20 +117,20 @@ const MobileProfileNav = () => {
             exit="exit"
           >
             <div
-              className={`fixed top-0 left-0 w-full h-screen bg-black/60`}
+              className={`fixed top-0 left-0 w-full h-screen bg-ink/50`}
               onClick={() => dispatch(toggleProfileNav())}
             />
 
             <motion.nav
               variants={itemVariants}
-              className="sm:max-w-[300px] bg-secondary px-5 pb-7 top-0 z-20 relative overflow-auto h-full w-full"
+              className="sm:max-w-[300px] bg-background px-5 pb-7 top-0 z-20 relative overflow-auto h-full w-full"
             >
               <div className="header flex justify-between items-center py-5 border-b border-input">
                 <Logo />
 
                 <button
                   type="button"
-                  className="text-xl p-1 h-6 w-6 bg-primary rounded-full flex justify-center items-center text-white"
+                  className="text-xl p-1 h-9 w-9 rounded-lg hover:bg-secondary flex justify-center items-center" aria-label="Close account menu"
                   onClick={() => dispatch(toggleProfileNav())}
                   title="close"
                 >
@@ -143,8 +143,8 @@ const MobileProfileNav = () => {
                     <Link
                       href={link.url}
                       className={`${
-                        pathname === link.url ? "text-primary bg-accent" : ""
-                      } flex gap-3 items-center cursor-pointer w-full py-2 px-4 hover:bg-accent hover:text-primary`}
+                        pathname === link.url ? "text-brand-strong bg-accent" : ""
+                      } flex gap-3 items-center cursor-pointer w-full py-2 px-4 hover:bg-accent hover:text-brand-strong`}
                     >
                       <span className="text-xl">{link.icon}</span>
                       <span>{link.title}</span>
@@ -155,7 +155,7 @@ const MobileProfileNav = () => {
                 <motion.li variants={item}>
                   <button
                     type="button"
-                    className="flex gap-3 items-center cursor-pointer w-full py-2 px-4 hover:bg-accent hover:text-primary"
+                    className="flex gap-3 items-center cursor-pointer w-full py-2 px-4 hover:bg-accent hover:text-brand-strong"
                     onClick={() => setIsConfirm(!isConfirm)}
                   >
                     <span className="text-xl">
@@ -186,7 +186,7 @@ const MobileProfileNav = () => {
             <Button
               type="button"
               variant="outline"
-              className="border-primary hover:bg-primary hover:text-white"
+              className="border-primary hover:bg-primary hover:text-primary-foreground"
               onClick={handleLogout}
             >
               <span>Ok</span>

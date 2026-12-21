@@ -47,7 +47,23 @@ const config = {
         "accordion-up": "accordion-up 0.2s ease-out",
         heartbeat: 'heartbeat 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
       },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(31, 41, 55, 0.04), 0 1px 3px rgba(31, 41, 55, 0.06)",
+        "card-hover": "0 10px 30px -12px rgba(31, 41, 55, 0.18)",
+        header: "0 1px 0 rgba(31, 41, 55, 0.06)",
+      },
       colors: {
+        surface: "hsl(var(--surface))",
+        brand: {
+          DEFAULT: "hsl(var(--brand))",
+          soft: "hsl(var(--brand-soft))",
+          strong: "hsl(var(--brand-strong))",
+        },
+        ink: "hsl(var(--ink))",
+        success: "hsl(var(--success))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

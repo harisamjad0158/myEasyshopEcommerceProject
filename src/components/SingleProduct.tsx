@@ -1,12 +1,13 @@
+import { formatPrice, shopLabel } from "@/lib/storefront";
 import { EmblaOptionsType } from "embla-carousel";
+import { ChevronRight, PackageCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 import AddToCartBtnWrapper from "./AddToCartWrapper";
 import AddToWishlist from "./AddToWishlist";
 import Counter from "./Counter";
-import HistoryBackBtn from "./HistoryBackBtn";
 import RatingStar from "./RatingStar";
-import ProductImageSlider from "./sliders/ProductImageSlider";
 import SelectVariants from "./SelectVariants";
+import ProductImageSlider from "./sliders/ProductImageSlider";
 
 type SingleProductProps = {
   product: SingleProductType;
@@ -26,103 +27,184 @@ const SingleProduct = ({ product }: SingleProductProps) => {
     rating,
   } = product;
 
+  const hasColors = Array.isArray(product.colors) && product.colors.length > 0;
+  const hasSizes = Array.isArray(product.sizes) && product.sizes.length > 0;
+  const needsVariants = shop_category === "clothing";
+  const variantsUnavailable = needsVariants && (!hasColors || !hasSizes);
+  const hasOldPrice =
+    typeof product.oldPrice === "number" && product.oldPrice > price;
+  const inStock = typeof product.amount === "number" && product.amount > 0;
+
   return (
-    <div className="container pb-16 pt-10">
-      <HistoryBackBtn />
-      <div className="flex gap-10 mt-6 flex-col md:flex-row">
-        <div className="img w-full md:w-2/5 max-w-md mx-auto">
-          <ProductImageSlider images={image} options={OPTIONS} />
+    <div className="es-container pb-12 pt-6">
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-foreground/70">
+          <li>
+            <Link href="/" className="hover:text-foreground">
+              Home
+            </Link>
+          </li>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <li>
+            <Link href={`/shops/${shop_category}`} className="hover:text-foreground">
+              {shopLabel(shop_category)}
+            </Link>
+          </li>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <li aria-current="page" className="line-clamp-1 font-medium text-foreground">
+            {title}
+          </li>
+        </ol>
+      </nav>
+
+      <div className="mt-6 grid gap-8 md:grid-cols-2 lg:gap-14">
+        <div className="product-gallery w-full">
+          <div className="rounded-2xl bg-secondary p-4 sm:p-6">
+            <ProductImageSlider images={image} options={OPTIONS} />
+          </div>
         </div>
 
-        <div className="right w-full md:w-3/5">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-semibold">{title}</h1>
+        <div className="min-w-0">
+          <Link
+            href={`/shops/${shop_category}`}
+            className="es-eyebrow hover:underline"
+          >
+            {shopLabel(shop_category)}
+          </Link>
+          <div className="mt-2 flex items-start justify-between gap-4">
+            <h1 className="text-2xl font-semibold leading-tight sm:text-3xl">
+              {title}
+            </h1>
             <AddToWishlist product={product} />
           </div>
 
-          <RatingStar ratingNumber={rating} className="mt-2" />
-          <div className="flex gap-3 items-end mt-4">
-            <p className="text-2xl text-primary font-semibold">
-              ${product.price.toFixed(2)}
+          {typeof rating === "number" && rating > 0 && (
+            <div className="mt-3 flex items-center gap-2">
+              <RatingStar ratingNumber={rating} className="text-base" />
+              <span className="text-sm text-muted-foreground">
+                {rating.toFixed(1)} out of 5
+              </span>
+            </div>
+          )}
+
+          <div className="mt-5 flex items-baseline gap-3">
+            <p className="text-3xl font-bold" data-testid="pdp-price">
+              {formatPrice(price)}
             </p>
-            {product?.oldPrice && (
-              <del className="text-gray-400 font-semibold">
-                ${product.oldPrice.toFixed(2)}
+            {hasOldPrice && (
+              <del className="text-base text-muted-foreground">
+                <span className="sr-only">Was </span>
+                {formatPrice(product.oldPrice)}
               </del>
+            )}
+            {unit_of_measure && (
+              <span className="text-sm text-muted-foreground">
+                per {unit_of_measure}
+              </span>
             )}
           </div>
 
-          {product?.amount && (
-            <p className="mt-4 first-letter:capitalize">
-              availale {product?.amount} {product?.unit_of_measure}
+          <p
+            className={`mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium ${
+              inStock ? "bg-secondary text-success" : "bg-secondary text-destructive"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${inStock ? "bg-success" : "bg-destructive"}`}
+              aria-hidden="true"
+            />
+            {inStock
+              ? `In stock · ${product.amount} ${unit_of_measure || "units"} available`
+              : "Out of stock"}
+          </p>
+
+          {product?.description && (
+            <p className="mt-5 leading-relaxed text-foreground/80">
+              {product.description}
             </p>
           )}
 
-          <p className="mt-4 text-muted-foreground">{product?.description}</p>
+          {(hasColors || hasSizes) && (
+            <div className="mt-6 flex flex-wrap gap-4">
+              {hasColors && (
+                <div>
+                  <p className="mb-1.5 text-sm font-medium">Colour</p>
+                  <SelectVariants colors={product.colors} productId={_id} />
+                </div>
+              )}
+              {hasSizes && (
+                <div>
+                  <p className="mb-1.5 text-sm font-medium">Size</p>
+                  <SelectVariants sizes={product.sizes} productId={_id} />
+                </div>
+              )}
+            </div>
+          )}
 
-          <div className="flex gap-x-4 items-center flex-wrap">
-            {product?.colors && (
-              <div className="mt-4">
-                <SelectVariants colors={product.colors} productId={_id} />
-              </div>
-            )}
+          <div className="mt-6 border-t border-border pt-6">
+            <p className="mb-2 text-sm font-medium" id="qty-label">
+              Quantity
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Counter
+                quantity={product?.amount}
+                product={{
+                  _id,
+                  title,
+                  image: [image[0]],
+                  price,
+                  unit_of_measure,
+                  shop_category,
+                }}
+              />
 
-            {product?.sizes && (
-              <div className="mt-4">
-                <SelectVariants sizes={product.sizes} productId={_id} />
-              </div>
+              <AddToCartBtnWrapper
+                btnStyle="withoutCounter"
+                product={{
+                  _id,
+                  title,
+                  description: product.description || "",
+                  price,
+                  categories: product.categories || [],
+                  image,
+                  unit_of_measure,
+                  shop_category,
+                }}
+              />
+            </div>
+            {variantsUnavailable && (
+              <p className="mt-3 text-sm text-foreground/70" role="note">
+                This item needs a colour and size before it can be added to the
+                cart, and none are listed for it yet.
+              </p>
             )}
           </div>
-          <div className="flex gap-4 items-center mt-5">
-            <Counter
-              quantity={product?.amount}
-              product={{
-                _id,
-                title,
-                image: [image[0]],
-                price,
-                unit_of_measure,
-                shop_category,
-              }}
-            />
 
-            <AddToCartBtnWrapper
-              btnStyle="withoutCounter"
-              product={{
-                _id,
-                title,
-                description: product.description || "",
-                price,
-                categories: product.categories || [],
-                image,
-                unit_of_measure,
-                shop_category,
-              }}
-            />
-          </div>
+          <ul className="mt-6 grid gap-3 rounded-xl border border-border p-4 text-sm sm:grid-cols-2">
+            <li className="flex items-center gap-2.5">
+              <Wallet className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              Cash on delivery
+            </li>
+            <li className="flex items-center gap-2.5">
+              <PackageCheck className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              Tracked in your order history
+            </li>
+          </ul>
 
-          <p className="mt-7 flex gap-2 items-center flex-wrap whitespace-nowrap">
-            <strong>Categories:</strong>
-            {categories.map((item) => (
-              <Link
-                href={`/shops/${shop_category}/${item}`}
-                key={item}
-                className="py-1 px-2 rounded-sm border text-sm text-muted-foreground hover:text-primary hover:border-primary transition-colors duration-200"
-              >
-                {item}
-              </Link>
-            ))}
-          </p>
-
-          <p className="mt-4 flex gap-2 items-center">
-            <strong>Shop:</strong>
-            <Link
-              href={`/shops/${shop_category}`}
-              className="text-muted-foreground capitalize hover:underline hover:text-primary"
-            >
-              {shop_category}
-            </Link>
-          </p>
+          {categories?.length > 0 && (
+            <p className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-medium">Categories:</span>
+              {categories.map((item) => (
+                <Link
+                  href={`/shops/${shop_category}/${item}`}
+                  key={item}
+                  className="es-chip capitalize"
+                >
+                  {item}
+                </Link>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     </div>

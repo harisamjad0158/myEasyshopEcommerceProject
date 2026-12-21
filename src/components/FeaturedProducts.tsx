@@ -1,101 +1,133 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { STOREFRONT_SHOPS, shopLabel } from "@/lib/storefront";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { Suspense } from "react";
-import FeaturedNav from "./FeaturedNav";
-import ProductCard from "./cards/ProductCard";
-import Skeleton from "./loader/Skeleton";
+import { useEffect, useState } from "react";
+import StoreProductCard from "./cards/StoreProductCard";
+import { ProductCardSkeleton } from "./loader/ProductLoader";
+import StateMessage from "./StateMessage";
 
 type FeaturedParams = {
   featured?: string;
 };
 
-type AllProduct = {
-  _id: string;
-  title: string;
-  description: string;
-  price: number;
-  oldPrice?: number;
-  categories: string[];
-  image: string[];
-  rating: number;
-  amount: number;
-  shop_category: string;
-  unit_of_measure: string;
-};
-
-const categoryMap: { [key: string]: string } = {
-  gadgets: 'gadgets',
-  electronics: 'gadgets',
-  clothing: 'clothing',
-  grocery: 'grocery',
-  medicine: 'medicine',
-  bags: 'bags',
-  makeup: 'makeup',
-  books: 'books',
-  bakery: 'bakery'
-};
+const DEFAULT_SHOP = "gadgets";
 
 const FeaturedProducts = ({ featured }: FeaturedParams) => {
+  const activeShop =
+    featured && STOREFRONT_SHOPS.some((s) => s.slug === featured)
+      ? featured
+      : featured || DEFAULT_SHOP;
   const [products, setProducts] = useState<AllProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const activeShop = featured || "gadgets";
-        const res = await fetch(`/api/products/featured?category=${activeShop}`);
+        setFailed(false);
+        const res = await fetch(
+          `/api/products/featured?category=${encodeURIComponent(activeShop)}`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        setProducts(data || []);
+        if (!cancelled) setProducts(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Error fetching products:", error);
+        if (!cancelled) {
+          setFailed(true);
+          setProducts([]);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchProducts();
-  }, [featured]);
-
-  if (loading) {
-    return (
-      <div className="grid gap-4 grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6">
-        {[...Array(10)].map((_, i) => (
-          <Skeleton key={i} />
-        ))}
-      </div>
-    );
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [activeShop]);
 
   return (
-    <section className="featured-products py-10 w-full">
-      <div className="container">
-        <h1 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-5">
-          Best sellers in{" "}
-          <Link
-            href={`/shops/${featured || "gadgets"}`}
-            className="text-primary hover:underline"
-          >
-            {featured || "gadgets"}
-          </Link>{" "}
-          products
-        </h1>
-        <FeaturedNav />
-        <div className="grid gap-4 grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6">
-          {products.map((product: AllProduct) => (
-            <ProductCard key={product._id} product={product} variants="style-2" />
-          ))}
+    <section
+      id="featured"
+      className="featured-products scroll-mt-40 bg-secondary"
+      aria-labelledby="featured-title"
+    >
+      <div className="es-container es-section">
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="es-eyebrow">Featured</p>
+            <h2 id="featured-title" className="es-heading mt-1.5">
+              Popular in {shopLabel(activeShop)}
+            </h2>
+          </div>
+          <nav aria-label="Featured shop" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+            <ul className="flex w-max gap-2">
+              {STOREFRONT_SHOPS.map((shop) => {
+                const active = shop.slug === activeShop;
+                return (
+                  <li key={shop.slug}>
+                    <Link
+                      href={`?featured=${shop.slug}#featured`}
+                      scroll={false}
+                      aria-current={active ? "true" : undefined}
+                      className={cn(
+                        "inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+                        active
+                          ? "border-ink bg-ink text-background"
+                          : "border-border bg-background text-foreground hover:border-foreground/30"
+                      )}
+                    >
+                      {shop.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
 
-        <div className="mt-7 flex justify-center w-full">
-          <Link
-            type="button"
-            href={`/shops/${featured || "gadgets"}`}
-            className="py-3 px-4 rounded-lg border bg-primary uppercase font-medium hover:bg-transparent border-primary transition-all duration-150"
+        {loading ? (
+          <div
+            className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5"
+            role="status"
+            aria-label="Loading featured products"
           >
-            View More
+            {Array.from({ length: 5 }).map((_, i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : failed ? (
+          <StateMessage
+            variant="error"
+            title="Featured products couldn't be loaded"
+            description="Please refresh the page or browse the shop directly."
+            action={{ label: `Open ${shopLabel(activeShop)}`, href: `/shops/${activeShop}` }}
+          />
+        ) : products.length === 0 ? (
+          <StateMessage
+            title={`No featured products in ${shopLabel(activeShop)} yet`}
+            action={{ label: "Browse all shops", href: "/shops" }}
+          />
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+            {products.map((product) => (
+              <StoreProductCard key={product._id} product={product} ctaStyle="style-1" />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href={`/shops/${activeShop}`}
+            className="inline-flex h-11 items-center rounded-lg border border-input bg-background px-6 text-sm font-semibold transition-colors hover:border-foreground/40"
+          >
+            View all {shopLabel(activeShop)}
           </Link>
         </div>
       </div>

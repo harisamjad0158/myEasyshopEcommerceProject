@@ -102,7 +102,7 @@ const FilterByMobilePrice = () => {
             <li key={price.title}>
               <div
                 className={`${
-                  price.title === activeFilter ? "text-primary" : ""
+                  price.title === activeFilter ? "text-brand-strong" : ""
                 } cursor-pointer block py-2 px-3 hover:bg-accent text-muted-foreground w-full h-full`}
                 onClick={() => handleActiveParams(price)}
               >

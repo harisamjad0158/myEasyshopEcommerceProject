@@ -1,69 +1,70 @@
 import RelatedProducts from "@/components/RelatedProducts";
 import SingleProduct from "@/components/SingleProduct";
-import ProductLoader from "@/components/loader/ProductLoader";
+import StateMessage from "@/components/StateMessage";
 import fetchData from "@/lib/fetchDataFromApi";
-import { Metadata, ResolvingMetadata } from "next";
+import { ProductRailSkeleton } from "@/components/home/ProductRail";
+import { Metadata } from "next";
 import { Suspense } from "react";
 
 type SingleProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata(
-  { params }: SingleProductPageProps,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  // read route params
-  const { slug } = await params;
+const getProduct = async (slug: string): Promise<SingleProductType | null> => {
+  try {
+    const res = await fetchData.get(`/singleProduct/${encodeURIComponent(slug)}`);
+    return res.data || null;
+  } catch {
+    // 404 / invalid id / service error: render the not-found state below.
+    return null;
+  }
+};
 
-  // fetch data
-  const res = await fetchData.get(`/singleProduct/${slug}`);
-  const product: SingleProductType | null = res.data || null;
+export async function generateMetadata({
+  params,
+}: SingleProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProduct(slug);
 
   return {
-    title: product ? product?.title : "Product Not Found",
+    title: product ? `${product.title} | EasyShop` : "Product not found | EasyShop",
     description: product?.description,
   };
 }
 
-const SingleProductPage = async ({
-  params,
-}: SingleProductPageProps) => {
+const SingleProductPage = async ({ params }: SingleProductPageProps) => {
   const { slug } = await params;
-  const res = await fetchData.get(`/singleProduct/${slug}`);
-  const product: SingleProductType | null = res.data || null;
+  const product = await getProduct(slug);
+
+  if (!product) {
+    return (
+      <div className="es-container py-16">
+        <StateMessage
+          title="Product not found"
+          description="This product may have been removed or the link is incorrect."
+          action={{ label: "Browse all shops", href: "/shops" }}
+        />
+      </div>
+    );
+  }
 
   return (
-    <section className="single-product-page bg-secondary dark:bg-background">
-      {product && <SingleProduct product={product} />}
-      {!product && (
-        <div className="h-screen w-full flex justify-center items-center text-3xl font-semibold text-center">
-          Product Not Found
-        </div>
-      )}
-
+    <section className="single-product-page">
+      <SingleProduct product={product} />
       <Suspense
         fallback={
-          <div className="container">
-            <ProductLoader />
-          </div>
+          <ProductRailSkeleton
+            id="related"
+            eyebrow="More from this shop"
+            title="You may also like"
+            viewAllHref={`/shops/${product.shop_category}`}
+          />
         }
       >
-        <div className="bg-accent pb-20 pt-10">
-          <div className="container">
-            <h1 className="mb-7 text-3xl font-semibold">You May Also like</h1>
-            <div className="grid-layout">
-              {product &&
-                product?.categories.map((item) => (
-                  <RelatedProducts
-                    shop_category={product.shop_category}
-                    category={item}
-                    key={item}
-                  />
-                ))}
-            </div>
-          </div>
-        </div>
+        <RelatedProducts
+          shop_category={product.shop_category}
+          excludeId={String(product._id)}
+        />
       </Suspense>
     </section>
   );

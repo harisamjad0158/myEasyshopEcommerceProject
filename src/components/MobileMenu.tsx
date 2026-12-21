@@ -1,179 +1,120 @@
+"use client";
+
 import Logo from "@/assets/Logo";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { STOREFRONT_SHOPS } from "@/lib/storefront";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronRight, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
-import { HiOutlineXMark } from "react-icons/hi2";
+import React, { useEffect } from "react";
 import { ToggleTheme } from "./ToggleTheme";
-import { IoChevronDownOutline } from "react-icons/io5";
-
-const ContainerVariants: Variants = {
-  hidden: {
-    x: "-100%",
-    visibility: "hidden",
-  },
-  visible: {
-    x: 0,
-    visibility: "visible",
-    transition: {
-      duration: 0.4,
-      when: "beforeChildren",
-    },
-  },
-  exit: {
-    x: "-100%",
-    visibility: "hidden",
-    transition: {
-      when: "afterChildren",
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    x: "-100%",
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      type: "tween",
-    },
-  },
-  exit: {
-    opacity: 0,
-    x: "-100%",
-  },
-};
 
 type MobileMenuProps = {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const links = [
-  {
-    title: "Shops",
-    url: "/shops",
-  },
-  {
-    title: "Contact",
-    url: "/contact",
-  },
-
-  {
-    title: "Offers",
-    url: "/offers",
-  },
-  {
-    title: "Pages",
-    url: "",
-    subLinks: [
-      {
-        title: "Profile",
-        url: "/profile",
-      },
-      {
-        title: "Contact Us",
-        url: "/contact",
-      },
-      {
-        title: "Checkout",
-        url: "/checkout",
-      },
-      {
-        title: "Orders",
-        url: "/orders",
-      },
-    ],
-  },
+const pageLinks = [
+  { title: "All shops", url: "/shops" },
+  { title: "Offers", url: "/offers" },
+  { title: "Contact", url: "/contact" },
+  { title: "My account", url: "/profile" },
+  { title: "My orders", url: "/profile/orders" },
+  { title: "Wishlist", url: "/profile/wishlists" },
+  { title: "Checkout", url: "/checkout" },
 ];
 
 const MobileMenu = ({ isOpen, setIsOpen }: MobileMenuProps) => {
-  const [openDrop, setOpenDrop] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, setIsOpen]);
+
+  const close = () => setIsOpen(false);
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence>
       {isOpen && (
         <motion.div
-          variants={ContainerVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          className="mobile-menu fixed top-0 left-0 w-full h-screen z-[99]"
+          className="mobile-menu fixed inset-0 z-[99]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Main menu"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
         >
-          <div
-            className="fixed top-0 left-0 w-full h-screen bg-black/60"
-            onClick={() => setIsOpen(false)}
-          />
+          <div className="absolute inset-0 bg-ink/50" onClick={close} />
 
-          <motion.div
-            variants={itemVariants}
-            className="menu relative z-50 w-full max-w-xs bg-secondary h-full overflow-auto"
+          <motion.nav
+            className="relative flex h-full w-full max-w-[320px] flex-col overflow-y-auto bg-background shadow-card-hover"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "tween", duration: 0.2 }}
           >
-            <div className="header flex justify-between items-center px-5 py-4 border-b border-input">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <Logo />
-
               <button
                 type="button"
-                className="text-xl p-1 h-6 w-6 bg-primary rounded-full flex justify-center items-center text-white"
-                onClick={() => setIsOpen(false)}
-                title="close"
+                className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-secondary"
+                onClick={close}
+                aria-label="Close menu"
               >
-                <HiOutlineXMark />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <ul className="px-5 relative mt-3">
-              <li className="absolute top-0 right-4">
-                <ToggleTheme />
-              </li>
-              {links.map((link) => (
-                <li key={link.title}>
-                  <Link
-                    className="flex justify-between items-center w-full px-4 py-2 transition-colors hover:text-primary hover:bg-accent"
-                    href={link.url}
-                    onClick={() => {
-                      if (link.subLinks) {
-                        setOpenDrop(!openDrop);
-                      } else {
-                        setIsOpen(false);
-                      }
-                    }}
-                  >
-                    <span>{link.title}</span>
-                    {link.subLinks && (
-                      <span
-                        className={`${openDrop ? "rotate-180" : "rotate-0"}`}
-                      >
-                        <IoChevronDownOutline />
-                      </span>
-                    )}
-                  </Link>
-
-                  {link.subLinks && (
-                    <ul
-                      className={`${
-                        openDrop ? "max-h-[300px]" : "max-h-0"
-                      } px-4 overflow-hidden transition-all duration-150`}
+            <div className="px-5 pt-5">
+              <p className="es-eyebrow">Shop by category</p>
+              <ul className="mt-3 grid grid-cols-2 gap-2">
+                {STOREFRONT_SHOPS.map((shop) => (
+                  <li key={shop.slug}>
+                    <Link
+                      href={`/shops/${shop.slug}`}
+                      onClick={close}
+                      className="flex items-center gap-2 rounded-lg bg-secondary p-2 text-sm font-medium transition-colors hover:bg-border/60"
                     >
-                      {link.subLinks.map((link) => (
-                        <li key={link.url}>
-                          <Link
-                            href={link.url}
-                            className="block w-full transition-colors py-2 px-4 hover:text-primary hover:bg-accent"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {link.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                      <Image
+                        src={shop.image}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="es-product-img h-8 w-8 rounded-md object-contain p-0.5"
+                      />
+                      {shop.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ul className="mt-5 border-t border-border px-2 py-2">
+              {pageLinks.map((link) => (
+                <li key={link.url}>
+                  <Link
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-secondary"
+                    href={link.url}
+                    onClick={close}
+                  >
+                    {link.title}
+                    <ChevronRight
+                      className="h-4 w-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
-          </motion.div>
+
+            <div className="mt-auto flex items-center justify-between border-t border-border px-5 py-4">
+              <span className="text-sm text-muted-foreground">Appearance</span>
+              <ToggleTheme />
+            </div>
+          </motion.nav>
         </motion.div>
       )}
     </AnimatePresence>

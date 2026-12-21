@@ -1,41 +1,12 @@
-import BannerSlider from "@/components/BannerSlider";
-import BekaryCategories from "@/components/BekaryCategories";
 import FilterNav from "@/components/filters/FilterNav";
-import HeroSlider from "@/components/heros/HeroSlider";
 import SidebarOne from "@/components/sidebars/SidebarOne";
 import SidebarTwo from "@/components/sidebars/SidebarTwo";
 import layoutSettings from "@/lib/layoutSettings";
+import { STOREFRONT_SHOPS, shopLabel } from "@/lib/storefront";
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-
-const medicineBannerImages = [
-  {
-    img: "/bannerImages/banner1.png",
-  },
-  {
-    img: "/bannerImages/banner2.png",
-  },
-  {
-    img: "/bannerImages/banner3.png",
-  },
-  {
-    img: "/bannerImages/banner4.png",
-  },
-  {
-    img: "/bannerImages/banner5.png",
-  },
-];
-
-type ShopNames =
-  | "bags"
-  | "bakery"
-  | "books"
-  | "clothing"
-  | "furniture"
-  | "gadgets"
-  | "grocery"
-  | "makeup"
-  | "medicine";
 
 type LayoutProps = Readonly<{
   children: React.ReactNode;
@@ -46,191 +17,72 @@ type LayoutProps = Readonly<{
 export async function generateMetadata({ params }: LayoutProps) {
   const { shop } = await params;
   return {
-    title: shop,
+    title: `${shopLabel(shop)} | EasyShop`,
   };
 }
 
 // generate static site params for all shops
 export async function generateStaticParams() {
-  const shops = Object.keys(layoutSettings);
-
-  return shops.map((shop) => ({
-    shop,
-  }));
+  return Object.keys(layoutSettings).map((shop) => ({ shop }));
 }
 
-const layout = async ({ children, params }: LayoutProps) => {
+// Shops whose catalogue uses the device-style sidebar (unchanged from the original layouts).
+const SIDEBAR_TWO_SHOPS = new Set(["gadgets", "furniture"]);
+
+const ShopLayout = async ({ children, params }: LayoutProps) => {
   const { shop } = await params;
-  const settings = layoutSettings?.[shop as ShopNames];
+  const settings = layoutSettings?.[shop];
 
-  switch (shop) {
-    case "bags":
-      return (
-        <div className="bags-layout">
-          <div className="flex">
-            <SidebarOne />
-            <div className="flex-1 max-w-full">
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
+  if (!settings) {
+    return notFound();
+  }
+
+  const label = shopLabel(shop);
+  const blurb =
+    STOREFRONT_SHOPS.find((s) => s.slug === shop)?.blurb ??
+    `Browse the ${label.toLowerCase()} shop.`;
+  const Sidebar = SIDEBAR_TWO_SHOPS.has(shop) ? SidebarTwo : SidebarOne;
+
+  return (
+    <div className={`${shop}-layout`}>
+      <div className="border-b border-border bg-secondary">
+        <div className="es-container py-7 md:py-9">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-1.5 text-sm text-foreground/70">
+              <li>
+                <Link href="/" className="hover:text-foreground">
+                  Home
+                </Link>
+              </li>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <li>
+                <Link href="/shops" className="hover:text-foreground">
+                  Shops
+                </Link>
+              </li>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <li aria-current="page" className="font-medium text-foreground">
+                {label}
+              </li>
+            </ol>
+          </nav>
+          <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{label}</h1>
+          <p className="mt-1.5 text-foreground/70">{blurb}</p>
         </div>
-      );
+      </div>
 
-    case "bakery":
-      return (
-        <div className="bakery-layout">
-          <HeroSlider heroImages={settings?.hero?.images} />
+      <div className="es-container flex gap-8 pb-16 pt-6">
+        <Sidebar />
+        <div className="min-w-0 flex-1">
           <FilterNav
             {...settings.filterOptions}
-            sidebar={<SidebarOne isMobile={true} />}
+            sidebar={<Sidebar isMobile={true} />}
           />
-          <BekaryCategories hidenameLink={true} className="max-w-[2700px]" />
-          <div className="pb-12 px-default">{children}</div>
+          {children}
         </div>
-      );
-
-    case "books":
-      return (
-        <div className="books-layout">
-          <HeroSlider heroImages={settings?.hero?.images} />
-          <div className="flex">
-            <SidebarOne />
-            <div className="flex-1 max-w-full">
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="px-default pb-12">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "clothing":
-      return (
-        <div className="clothing-layout">
-          <HeroSlider heroImages={settings?.hero?.images} />
-          <div className="flex">
-            <SidebarOne />
-            <div className="flex-1 max-w-full">
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "furniture":
-      return (
-        <div className="gadgets-layout">
-          <div className="flex">
-            <SidebarTwo />
-            <div className="flex-1 max-w-full">
-              <HeroSlider heroImages={settings?.hero?.images} />
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarTwo isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "gadgets":
-      return (
-        <div className="gadgets-layout">
-          <div className="flex">
-            <SidebarTwo />
-            <div className="flex-1 max-w-full">
-              <HeroSlider heroImages={settings?.hero?.images} />
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarTwo isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "grocery":
-      return (
-        <div className="grocery-store">
-          <HeroSlider
-            heroImages={settings?.hero?.images}
-            loop={false}
-            autoPlay={false}
-          />
-          <div className="flex">
-            <SidebarOne />
-            <div className="flex-1 max-w-full">
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "makeup":
-      return (
-        <div className="makeup-store">
-          <div className="flex">
-            <SidebarOne />
-            <div className="flex-1 max-w-full">
-              <HeroSlider heroImages={settings?.hero?.images} />
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "medicine":
-      return (
-        <div className="medicine-store">
-          <HeroSlider
-            heroImages={settings?.hero?.images}
-            content={{
-              title: "Medicine Delivered in 90 Minutes",
-              titleClass: "text-gray-900",
-              searchBar: true,
-              contentClass: "hidden md:flex",
-            }}
-          />
-          <BannerSlider
-            bannerImages={medicineBannerImages}
-            className="max-w-full"
-          />
-          <div className="flex mt-10">
-            <SidebarOne />
-            <div className="flex-1 max-w-full text-gray">
-              <FilterNav
-                {...settings.filterOptions}
-                sidebar={<SidebarOne isMobile={true} />}
-              />
-              <div className="pb-12 px-default">{children}</div>
-            </div>
-          </div>
-        </div>
-      );
-
-    default:
-      return notFound();
-  }
+      </div>
+    </div>
+  );
 };
 
-export default layout;
+export default ShopLayout;

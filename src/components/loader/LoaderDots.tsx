@@ -1,15 +1,15 @@
 import { cn } from "@/lib/utils";
-import React from "react";
 
+/** Route-level loading indicator: a calm spinner with an accessible label. */
 const LoaderDots = ({ className }: { className?: string }) => {
   return (
-    <div className={cn("", className)}>
-      <div className="loader_dots">
-        <div className="circle" />
-        <div className="circle" />
-        <div className="circle" />
-        <div className="circle" />
-      </div>
+    <div
+      className={cn(className, "!min-h-[50vh]")}
+      role="status"
+      aria-live="polite"
+    >
+      <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-border border-t-primary" />
+      <span className="sr-only">Loading…</span>
     </div>
   );
 };

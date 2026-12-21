@@ -4,28 +4,31 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
+        // Gold call-to-action: ink text on #FFC400 (9.2:1 contrast).
         default:
-          "bg-gradient hover:text-primary border-2 border-primary hover:bg-background text-white",
-        // destructive:
-        //   "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "bg-primary text-primary-foreground hover:bg-[#F0B800] active:bg-[#E0AC00]",
+        // Dark ink button for secondary emphasis.
+        dark: "bg-ink text-background hover:bg-ink/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background text-foreground hover:border-foreground/40 hover:bg-surface",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        // ghost: "hover:bg-accent hover:text-accent-foreground",
-        // link: "text-primary underline-offset-4 hover:underline",
+          "bg-secondary text-secondary-foreground hover:bg-border/70",
+        ghost: "text-foreground hover:bg-surface",
+        link: "h-auto px-0 text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-brand-strong",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         rounded:
-          "bg-transparent rounded-full min-h-12 min-w-12 flex justify-center items-center border border-input focus:border-primary bg-accent hover:bg-secondary focus-within:border-primary",
+          "rounded-full min-h-11 min-w-11 border border-input bg-background hover:bg-surface",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "h-11 px-5",
+        sm: "h-9 px-3",
+        lg: "h-12 px-7 text-base",
+        icon: "h-10 w-10 p-0",
       },
     },
     defaultVariants: {

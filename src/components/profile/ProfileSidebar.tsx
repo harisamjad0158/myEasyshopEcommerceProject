@@ -45,16 +45,18 @@ const ProfileSidebar = () => {
 
   return (
     <>
-      <div className="p-5">
+      <nav className="p-3" aria-label="Account">
+        <p className="es-eyebrow px-3 pb-2 pt-2">My account</p>
         <AnimatePresence>
-          <ul>
+          <ul className="space-y-0.5">
             {links.map((link) => (
               <li key={link.url} className="relative">
                 <Link
                   href={link.url}
+                  aria-current={pathname === link.url ? "page" : undefined}
                   className={`${
-                    pathname === link.url ? "text-primary" : ""
-                  } py-2 px-4 hover:bg-accent block transition-colors duration-300`}
+                    pathname === link.url ? "bg-secondary font-semibold text-foreground" : "text-foreground/80"
+                  } block rounded-lg px-4 py-2.5 text-sm transition-colors hover:bg-secondary hover:text-foreground`}
                 >
                   {link.title}
                 </Link>
@@ -63,24 +65,24 @@ const ProfileSidebar = () => {
                     layout
                     layoutId="slideline"
                     transition={{ type: "spring" }}
-                    className="absolute top-0 left-0 w-1 h-full bg-primary rounded-lg"
+                    className="absolute left-0 top-1.5 h-[calc(100%-12px)] w-1 rounded-full bg-primary"
                   />
                 )}
               </li>
             ))}
 
-            <li className="border-t">
+            <li className="mt-2 border-t border-border pt-2">
               <button
                 type="button"
-                className="py-2 px-4 hover:bg-accent block transition-colors duration-300 w-full text-left"
+                className="block w-full rounded-lg px-4 py-2.5 text-left text-sm text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
                 onClick={() => setIsConfirm(!isConfirm)}
               >
-                Logout
+                Sign out
               </button>
             </li>
           </ul>
         </AnimatePresence>
-      </div>
+      </nav>
 
       {/* logout confirmation */}
       <Modal
@@ -88,20 +90,15 @@ const ProfileSidebar = () => {
         setIsOpen={setIsConfirm}
         className="w-fit h-fit"
       >
-        <div className="p-5 rounded-lg flex flex-col justify-center items-center text-center gap-3">
-          <h2 className="text-lg">Are you sure to logout?</h2>
-          <div className="flex justify-between items-center gap-4">
-            <Button type="button" onClick={() => setIsConfirm(false)}>
-              <span>No</span>
+        <div className="flex max-w-sm flex-col items-center gap-2 p-6 text-center">
+          <h2 className="text-lg font-semibold">Sign out of EasyShop?</h2>
+          <p className="text-sm text-muted-foreground">Your cart stays saved on this device.</p>
+          <div className="mt-3 flex items-center gap-3">
+            <Button type="button" variant="outline" onClick={() => setIsConfirm(false)}>
+              Cancel
             </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              className="border-primary hover:bg-primary hover:text-white"
-              onClick={handleLogout}
-            >
-              <span>Ok</span>
+            <Button type="button" variant="dark" onClick={handleLogout}>
+              Sign out
             </Button>
           </div>
         </div>

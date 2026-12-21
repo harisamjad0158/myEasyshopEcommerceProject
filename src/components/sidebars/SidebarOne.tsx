@@ -119,15 +119,15 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                 exit="exit"
               >
                 <div
-                  className={`fixed top-0 left-0 w-full h-screen bg-black/60`}
+                  className={`fixed top-0 left-0 w-full h-screen bg-ink/50`}
                   onClick={() => setOpen(false)}
                 />
 
                 <motion.div
                   variants={itemVariants}
-                  className={`max-w-[280px] bg-secondary px-5 py-7 top-0 z-20 relative overflow-auto h-full w-full`}
+                  className={`max-w-[280px] bg-background px-5 py-7 shadow-card-hover top-0 z-20 relative overflow-auto h-full w-full`}
                 >
-                  <h2 className="text-2xl font-semibold">Categories</h2>
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
                   <ul className="mt-5">
                     {_categories.map((category) => (
                       <motion.li variants={item} key={category.name}>
@@ -136,7 +136,7 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                           className={`${
                             category.name === activeCategory ||
                             category.search_link === pathname
-                              ? "text-primary"
+                              ? "text-brand-strong"
                               : ""
                           } flex justify-between items-center hover:bg-accent py-2 px-3`}
                           onClick={() => {
@@ -192,9 +192,9 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                                   href={sub.search_link}
                                   className={`${
                                     pathname === sub.search_link
-                                      ? "text-primary"
+                                      ? "text-brand-strong"
                                       : "text-gray-700 dark:text-gray-300"
-                                  } py-1 px-3 block hover:bg-accent hover:text-primary transition-colors`}
+                                  } py-1 px-3 block hover:bg-accent hover:text-brand-strong transition-colors`}
                                 >
                                   {sub.name}
                                 </Link>
@@ -215,15 +215,15 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
       {/* for desktop */}
       {!isMobile && (
         <>
-          <div className={`sticky top-0 left-0 h-screen hidden lg:block`}>
+          <div className={`sticky top-[150px] hidden h-fit max-h-[calc(100vh-170px)] self-start lg:block`}>
             <aside
-              className={`min-w-[250px] bg-secondary px-5 py-7 top-0 overflow-auto h-full w-full`}
+              className={`w-[250px] rounded-xl border border-border bg-card p-5 overflow-auto max-h-[calc(100vh-170px)]`}
             >
-              <h2 className="text-2xl font-semibold">Search</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Search</h2>
               <div className="my-4">
                 <SearchBar className="max-w-[220px]" useSelect={false} />
               </div>
-              <h2 className="text-2xl font-semibold">Categories</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
               <ul className="mt-5">
                 {_categories.map((category) => (
                   <li key={category.search_link}>
@@ -232,7 +232,7 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                       className={`${
                         category.name === activeCategory ||
                         pathname === category.search_link
-                          ? "text-primary"
+                          ? "text-brand-strong"
                           : ""
                       } flex justify-between items-center hover:bg-accent py-2 px-3`}
                       onClick={() => handleActiveCategory(category.name)}
@@ -281,9 +281,9 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                               href={sub.search_link}
                               className={`${
                                 pathname === sub.search_link
-                                  ? "text-primary"
+                                  ? "text-brand-strong"
                                   : "text-gray-700 dark:text-gray-300"
-                              } py-1 px-3 block hover:text-primary transition-colors`}
+                              } py-1 px-3 block hover:text-brand-strong transition-colors`}
                             >
                               {sub.name}
                             </Link>

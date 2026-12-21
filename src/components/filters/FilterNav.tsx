@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, Suspense, useEffect, useState } from "react";
+import { ReactNode, Suspense } from "react";
 import ShopSelect from "../ShopSelect";
 import ClearFilter from "./ClearFilter";
 import FilterByColors from "./FilterByColors";
@@ -31,22 +31,6 @@ const FilterNav = ({
   useColor,
   sidebar,
 }: FilterOptions) => {
-  const [isScroll, setIsScroll] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100 || document.body.scrollTop > 100) {
-        setIsScroll(true);
-      } else {
-        setIsScroll(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <Suspense
       fallback={
@@ -58,11 +42,11 @@ const FilterNav = ({
       }
     >
       <div
-        className={`${
-          isScroll ? "shadow-lg" : ""
-        } w-full bg-secondary sticky top-0 left-0 py-3 px-default z-50 transition-shadow duration-200`}
+        className="w-full border-b border-border pb-4"
+        role="toolbar"
+        aria-label="Filter and sort products"
       >
-        <div className="hidden flex-wrap gap-4 items-center justify-end sm:flex">
+        <div className="hidden flex-wrap items-center justify-end gap-3 sm:flex">
           {useClear && <ClearFilter />}
           {sidebar}
           {useColor && <FilterByColors />}
@@ -70,7 +54,7 @@ const FilterNav = ({
           {useSortBy && <SortBy />}
         </div>
 
-        <div className="flex justify-between items-center sm:hidden">
+        <div className="flex items-center justify-between gap-3 sm:hidden">
           <MobileFilter />
           <ShopSelect />
         </div>

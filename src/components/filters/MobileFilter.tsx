@@ -135,7 +135,7 @@ const MobileFilter = () => {
                     <h2 className="text-2xl font-semibold">Filter By</h2>
                     <button
                       type="button"
-                      className="text-xl p-1 h-6 w-6 bg-primary rounded-full flex justify-center items-center text-white"
+                      className="text-xl p-1 h-6 w-6 bg-primary rounded-full flex justify-center items-center text-primary-foreground"
                       onClick={() => dispatch(toggleFilterOpen())}
                       title="close"
                     >
@@ -146,7 +146,7 @@ const MobileFilter = () => {
                     {defaultOptions.useCategory && (
                       <motion.div className="motion" variants={item}>
                         <AccordionItem value="item-1">
-                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-primary">
+                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-brand-strong">
                             Categories
                           </AccordionTrigger>
                           <AccordionContent>
@@ -158,7 +158,7 @@ const MobileFilter = () => {
                     {defaultOptions.useColor && (
                       <motion.div className="motion" variants={item}>
                         <AccordionItem value="item-2">
-                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-primary">
+                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-brand-strong">
                             Colors
                           </AccordionTrigger>
 
@@ -172,7 +172,7 @@ const MobileFilter = () => {
                     {defaultOptions.usePrice && (
                       <motion.div className="motion" variants={item}>
                         <AccordionItem value="item-3">
-                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-primary">
+                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-brand-strong">
                             Price
                           </AccordionTrigger>
 
@@ -186,7 +186,7 @@ const MobileFilter = () => {
                     {defaultOptions.useSort && (
                       <motion.div className="motion" variants={item}>
                         <AccordionItem value="item-4">
-                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-primary">
+                          <AccordionTrigger className="border border-input bg-background hover:bg-accent px-3 rounded-lg hover:no-underline hover:text-brand-strong">
                             SortBy
                           </AccordionTrigger>
 

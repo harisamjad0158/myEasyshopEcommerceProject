@@ -1,28 +1,31 @@
-import Logo from "@/assets/Logo";
+import AuthShell from "@/components/auth/AuthShell";
 import { LoginForm } from "@/components/forms/LoginForm";
+import { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+
+export const metadata: Metadata = {
+  title: "Sign in | EasyShop",
+};
 
 const LoginPage = () => {
   return (
-    <div className="max-w-xl px-default mx-auto pt-12 pb-20">
-      <div className="flex text-center flex-col items-center">
-        <Logo />
-        <p className="my-3">Login with your email & password</p>
-      </div>
-      <LoginForm />
-      <div className="flex-1 h-0.5 bg-muted my-6"></div>
-
-      <p className="text-center">
-        Don&apos;t have any account?{" "}
-        <Link
-          href={"/register"}
-          type="button"
-          className="text-primary hover:underline"
-        >
-          Register
-        </Link>
-      </p>
-    </div>
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in with your email and password."
+      footer={
+        <>
+          New to EasyShop?{" "}
+          <Link href="/register" className="es-link">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <Suspense>
+        <LoginForm />
+      </Suspense>
+    </AuthShell>
   );
 };
 

@@ -1,9 +1,4 @@
-import React from "react";
-import CardOne from "./CardOne";
-import CardTwo from "./CardTwo";
-import CardThree from "./CardThree";
-import CardFour from "./CardFour";
-import BookCard from "./BookCard";
+import StoreProductCard from "./StoreProductCard";
 
 export type ProductCardVariants =
   | "default"
@@ -17,23 +12,15 @@ type ProductCardProps = {
   product: AllProduct | SingleProductType;
 };
 
-const ProductCard = ({ variants = "default", product }: ProductCardProps) => {
-  switch (variants) {
-    case "style-1":
-      return <CardOne {...(product as AllProduct)} />;
-
-    case "style-2":
-      return <CardTwo {...(product as AllProduct)} />;
-
-    case "style-3":
-      return <CardThree {...(product as AllProduct)} />;
-
-    case "book-card":
-      return <BookCard {...(product as SingleProductType)} />;
-
-    default:
-      return <CardFour {...(product as AllProduct)} />;
-  }
-};
+/**
+ * Kept for API compatibility with layoutSettings: every variant now renders the
+ * unified storefront card; books keep a portrait image ratio.
+ */
+const ProductCard = ({ variants = "default", product }: ProductCardProps) => (
+  <StoreProductCard
+    product={product as AllProduct}
+    ratio={variants === "book-card" ? "portrait" : "square"}
+  />
+);
 
 export default ProductCard;

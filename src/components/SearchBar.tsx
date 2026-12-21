@@ -1,14 +1,16 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import shops from "@/data/shops.json";
+import { Search } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, {
   Dispatch,
   SetStateAction,
   Suspense,
-  useEffect,
+  useId,
   useState,
-  useCallback,
 } from "react";
-import { Input } from "./ui/input";
 import {
   Select,
   SelectContent,
@@ -18,17 +20,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
-import { Button } from "./ui/button";
-import { IoSearch } from "react-icons/io5";
-import { cn } from "@/lib/utils";
-import shops from "@/data/shops.json";
 
 type SearchBarProps = {
   setIsSearchOpen?: Dispatch<SetStateAction<boolean>>;
   className?: string;
   useSelect?: boolean;
+};
+
+const shopFromPath = (pathname: string) => {
+  const match = pathname.match(/^\/shops\/([^/?#]+)/);
+  if (!match) return undefined;
+  return shops.some((s) => s.title === match[1]) ? match[1] : undefined;
 };
 
 const SearchBarForm = ({
@@ -39,89 +41,108 @@ const SearchBarForm = ({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [searchValue, setSearchValue] = useState("");
-  const [selectedShop, setSelectedShop] = useState<undefined | string>(
-    undefined
+  const hintId = useId();
+  const [searchValue, setSearchValue] = useState(
+    searchParams.get("q")?.toString() ?? ""
   );
+  const [selectedShop, setSelectedShop] = useState<string | undefined>(
+    shopFromPath(pathname)
+  );
+  const [hint, setHint] = useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!searchValue) return;
-
-    if (selectedShop === "Select Shop" || !selectedShop) {
+    const term = searchValue.trim();
+    if (!term) {
+      setHint("Type a product name to search.");
       return;
-    } else {
-      router.push(`/shops/${selectedShop}?q=${encodeURIComponent(searchValue.trim())}`);
-      if (!setIsSearchOpen) return;
-      setIsSearchOpen(false);
     }
+    if (!selectedShop) {
+      setHint("Choose a category to search in.");
+      return;
+    }
+    setHint("");
+    router.push(`/shops/${selectedShop}?q=${encodeURIComponent(term)}`);
+    setIsSearchOpen?.(false);
   };
 
-  const handleSelectShop = useCallback((shop?: string) => {
-    if (shop) {
-      setSelectedShop(shop);
-    }
-  }, []);
-
-  useEffect(() => {
-    handleSelectShop(selectedShop);
-  }, [selectedShop, handleSelectShop]);
-
-  useEffect(() => {
-    handleSelectShop(undefined);
-  }, [pathname, handleSelectShop]);
-
   return (
-    <form
-      className={cn(
-        "searchBar flex items-center border-input border rounded-lg focus-within:border-primary overflow-hidden bg-secondary",
-        className
+    <div className={cn("relative w-full", className)}>
+      <form
+        role="search"
+        aria-label="Product search"
+        className="searchBar flex h-11 w-full items-center overflow-hidden rounded-lg border border-input bg-secondary transition-colors focus-within:border-ring focus-within:bg-background"
+        onSubmit={handleSubmit}
+      >
+        {useSelect && (
+          <Select
+            onValueChange={(v) => {
+              setSelectedShop(v);
+              setHint("");
+            }}
+            value={selectedShop}
+          >
+            <SelectTrigger
+              aria-label="Search category"
+              className="h-full w-auto min-w-[112px] max-w-[150px] gap-1 rounded-none border-0 border-r border-input bg-transparent px-3 text-sm font-medium capitalize focus:ring-0"
+            >
+              <SelectValue placeholder="Category" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel className="text-muted-foreground">
+                  Search in
+                </SelectLabel>
+                {shops.map((shop) => (
+                  <SelectItem
+                    value={shop.title}
+                    key={shop.title}
+                    className="capitalize"
+                  >
+                    {shop.title}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        )}
+
+        <label htmlFor={`${hintId}-q`} className="sr-only">
+          Search products
+        </label>
+        <input
+          id={`${hintId}-q`}
+          name="q"
+          placeholder="Search for products…"
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          type="search"
+          autoComplete="off"
+          value={searchValue}
+          aria-describedby={hint ? hintId : undefined}
+          onChange={(e) => {
+            setSearchValue(e.target.value);
+            if (hint) setHint("");
+          }}
+        />
+
+        <button
+          type="submit"
+          aria-label="Search"
+          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-[#F0B800]"
+        >
+          <Search className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </form>
+      {hint && (
+        <p
+          id={hintId}
+          role="status"
+          className="absolute left-0 top-full z-10 mt-1.5 rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-background shadow-card"
+        >
+          {hint}
+        </p>
       )}
-      onSubmit={handleSubmit}
-    >
-      {useSelect && (
-        <Select onValueChange={handleSelectShop} value={selectedShop}>
-          <SelectTrigger className="min-w-[70px] max-w-fit border-none rounded-none bg-accent">
-            <SelectValue placeholder="Select Shop" className="capitalize" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel className="text-muted-foreground">Shops</SelectLabel>
-              {shops.map((shop, index) => (
-                <SelectItem
-                  value={shop.title}
-                  key={index}
-                  className="px-4 [&>.indicator]:hidden capitalize"
-                >
-                  <div className="flex items-center">
-                    <Image
-                      src={shop.icon}
-                      width={40}
-                      height={40}
-                      alt={shop.title}
-                    />
-
-                    <span>{shop.title}</span>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      )}
-
-      <Input
-        placeholder="Search products"
-        className="border-none rounded-none"
-        type="text"
-        onChange={(e) => setSearchValue(e.target.value)}
-        defaultValue={searchParams.get("q")?.toString()}
-      />
-
-      <Button className="text-xl" type="submit">
-        <IoSearch />
-      </Button>
-    </form>
+    </div>
   );
 };
 
@@ -130,9 +151,16 @@ const SearchBar = ({
   className,
   useSelect = true,
 }: SearchBarProps) => {
+  // Remount on navigation so the category follows the shop being browsed.
+  const pathname = usePathname();
   return (
-    <Suspense>
+    <Suspense
+      fallback={
+        <div className={cn("h-11 w-full rounded-lg bg-secondary", className)} />
+      }
+    >
       <SearchBarForm
+        key={pathname}
         setIsSearchOpen={setIsSearchOpen}
         className={className}
         useSelect={useSelect}

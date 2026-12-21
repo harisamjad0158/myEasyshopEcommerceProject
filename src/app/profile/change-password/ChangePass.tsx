@@ -69,10 +69,8 @@ const ChangePassword = () => {
   });
 
   // Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-
-    console.log(values);
+  function onSubmit() {
+    // No update endpoint exists in the API yet; the submit button is disabled.
   }
 
   return (
@@ -139,7 +137,14 @@ const ChangePassword = () => {
             </motion.div>
 
             <div className="flex justify-end">
-              <Button type="submit">Change</Button>
+              <div className="flex flex-col items-start gap-2">
+                <Button type="submit" disabled aria-describedby="form-unavailable-note">
+                  Change password
+                </Button>
+                <p id="form-unavailable-note" className="text-sm text-foreground/70">
+                  Password changes aren’t available online yet. Contact support if you need to reset your password.
+                </p>
+              </div>
             </div>
           </form>
         </Form>

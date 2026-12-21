@@ -1,50 +1,71 @@
+import StoreProductCard from "@/components/cards/StoreProductCard";
+import StateMessage from "@/components/StateMessage";
+import fetchData from "@/lib/fetchDataFromApi";
+import type { AllProduct } from "@/types/product";
 import { Metadata } from "next";
-import Image from "next/image";
-
-const offers = [
-  {
-    imgUrl: "/offersImages/offer1.png",
-  },
-  {
-    imgUrl: "/offersImages/offer2.png",
-  },
-  {
-    imgUrl: "/offersImages/offer3.png",
-  },
-  {
-    imgUrl: "/offersImages/offer4.png",
-  },
-  {
-    imgUrl: "/offersImages/offer5.png",
-  },
-  {
-    imgUrl: "/offersImages/offer6.png",
-  },
-];
 
 export const metadata: Metadata = {
-  title: "Offers",
-  description:
-    "EasyShop is the user-friendly Next.js eCommerce template perfect for launching your online store. With its clean design and customizable options, EasyShop makes selling online a breeze. Start building your dream store today and boost your online presence effortlessly!",
+  title: "Offers | EasyShop",
+  description: "Products currently priced below their previous listed price.",
 };
 
-const OffersPage = () => {
+export const dynamic = "force-dynamic";
+
+/**
+ * Offers are derived only from catalogue data: a product appears here when its
+ * stored previous price (oldPrice) is higher than its current price.
+ */
+const OffersPage = async () => {
+  let products: AllProduct[] = [];
+  let failed = false;
+  try {
+    const res = await fetchData.get("/products", { limit: "100", sort: "sales:desc" });
+    products = ((res.data?.products ?? []) as AllProduct[]).filter(
+      (p) => typeof p.oldPrice === "number" && p.oldPrice > p.price
+    );
+  } catch (error) {
+    console.error("Error loading offers:", error);
+    failed = true;
+  }
+
   return (
-    <section className="offer-page pt-10 pb-16">
-      <h1 className="text-center text-4xl font-semibold mb-6">
-        Special Offers
-      </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-[990px] px-default gap-4 lg:gap-5 mx-auto">
-        {offers.map((offer) => (
-          <div key={offer.imgUrl} className="bg-secondary">
-            <Image
-              src={offer.imgUrl}
-              width={600}
-              height={400}
-              alt={offer.imgUrl}
-            />
-          </div>
-        ))}
+    <section className="offer-page pb-16">
+      <div className="border-b border-border bg-secondary">
+        <div className="es-container py-9">
+          <p className="es-eyebrow">Offers</p>
+          <h1 className="mt-2 text-3xl font-semibold md:text-4xl">Price drops</h1>
+          <p className="mt-1.5 max-w-2xl text-foreground/70">
+            Products currently priced below their previous listed price. The
+            crossed-out amount is the earlier price recorded for each product.
+          </p>
+        </div>
+      </div>
+
+      <div className="es-container pt-8">
+        {failed ? (
+          <StateMessage
+            variant="error"
+            title="Offers couldn't be loaded"
+            description="Please try again in a moment."
+            action={{ label: "Try again", href: "/offers" }}
+          />
+        ) : products.length === 0 ? (
+          <StateMessage
+            title="No price drops right now"
+            action={{ label: "Browse all shops", href: "/shops" }}
+          />
+        ) : (
+          <>
+            <p className="mb-4 text-sm text-muted-foreground">
+              {products.length} products
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+              {products.map((product) => (
+                <StoreProductCard key={product._id} product={product} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

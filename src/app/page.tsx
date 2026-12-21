@@ -1,54 +1,26 @@
-import BannerSlider from "@/components/BannerSlider";
-import BekaryCategories from "@/components/BekaryCategories";
-import BooksCategory from "@/components/BooksCategory";
 import FeaturedProducts from "@/components/FeaturedProducts";
-import ShopCategories from "@/components/ShopCategories";
-import HeroSlider from "@/components/heros/HeroSlider";
+import CategoryGrid from "@/components/home/CategoryGrid";
+import HomeHero from "@/components/home/HomeHero";
+import ProductRail, { ProductRailSkeleton } from "@/components/home/ProductRail";
+import PromoBand from "@/components/home/PromoBand";
+import { Suspense } from "react";
 
-const heroImages = [
-  {
-    bgImg: "/heroImages/clothing1.png",
-  },
-  {
-    bgImg: "/heroImages/gadget1.png",
-  },
-  {
-    bgImg: "/heroImages/makeup2.png",
-  },
-  {
-    bgImg: "/heroImages/furniture1.png",
-  },
-  {
-    bgImg: "/heroImages/clothing2.png",
-  },
-  {
-    bgImg: "/heroImages/book1.png",
-  },
-  {
-    bgImg: "/heroImages/clothing3.png",
-  },
-  {
-    bgImg: "/heroImages/grocery.png",
-  },
-];
+const newArrivals = {
+  id: "new-arrivals",
+  eyebrow: "Just added",
+  title: "New arrivals",
+  viewAllHref: "/shops",
+  limit: 8,
+};
 
-const banners = [
-  {
-    img: "/bannerImages/banner1.png",
-  },
-  {
-    img: "/bannerImages/banner2.png",
-  },
-  {
-    img: "/bannerImages/banner3.png",
-  },
-  {
-    img: "/bannerImages/banner4.png",
-  },
-  {
-    img: "/bannerImages/banner5.png",
-  },
-];
+const books = {
+  id: "books",
+  eyebrow: "Books",
+  title: "From the reading shelf",
+  viewAllHref: "/shops/books",
+  limit: 4,
+  ratio: "portrait" as const,
+};
 
 export default async function Home({
   searchParams,
@@ -59,14 +31,19 @@ export default async function Home({
   const featured = Array.isArray(query.featured)
     ? query.featured[0]
     : query.featured;
+
   return (
-    <main>
-      <HeroSlider heroImages={heroImages} />
-      <BannerSlider bannerImages={banners} />
-      <ShopCategories />
-      <BooksCategory />
-      <BekaryCategories />
+    <>
+      <HomeHero />
+      <CategoryGrid />
       <FeaturedProducts featured={featured ?? ""} />
-    </main>
+      <Suspense fallback={<ProductRailSkeleton {...newArrivals} />}>
+        <ProductRail {...newArrivals} query={{ sort: "createdAt:desc" }} />
+      </Suspense>
+      <PromoBand />
+      <Suspense fallback={<ProductRailSkeleton {...books} />}>
+        <ProductRail {...books} query={{ shop_category: "books", sort: "title:asc" }} />
+      </Suspense>
+    </>
   );
 }

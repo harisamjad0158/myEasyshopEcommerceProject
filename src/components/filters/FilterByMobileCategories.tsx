@@ -40,7 +40,7 @@ const FilterByMobileCategories = () => {
           <Link
             href={category.search_link}
             className={`${
-              pathname === category.search_link ? "text-primary" : ""
+              pathname === category.search_link ? "text-brand-strong" : ""
             } flex justify-between items-center hover:bg-accent py-2 px-3`}
             onClick={() => {
               handleActiveCategory(category.name);
@@ -90,9 +90,9 @@ const FilterByMobileCategories = () => {
                     href={sub.search_link}
                     className={`${
                       pathname === sub.search_link
-                        ? "text-primary"
+                        ? "text-brand-strong"
                         : "text-gray-700 dark:text-gray-300"
-                    } py-1 px-3 block hover:text-primary transition-colors`}
+                    } py-1 px-3 block hover:text-brand-strong transition-colors`}
                   >
                     {sub.name}
                   </Link>

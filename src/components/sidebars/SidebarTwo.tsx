@@ -113,19 +113,19 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
                 exit="exit"
               >
                 <div
-                  className={`fixed top-0 left-0 w-full h-screen z-10 bg-black/60`}
+                  className={`fixed top-0 left-0 w-full h-screen z-10 bg-ink/50`}
                   onClick={() => setOpen(false)}
                 />
 
                 <motion.div
                   variants={itemVariants}
-                  className={`max-w-[300px] bg-secondary px-5 py-7 top-0 z-20 relative overflow-auto h-full w-full`}
+                  className={`max-w-[300px] bg-background px-5 py-7 shadow-card-hover top-0 z-20 relative overflow-auto h-full w-full`}
                 >
                   <div className="flex justify-between items-center mb-3">
-                    <h2 className="text-2xl font-semibold">Categories</h2>
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
                     <Button
                       type="button"
-                      className="rounded-full h-10 w-10 p-0 text-xl hover:border-primary hover:text-primary"
+                      className="rounded-full h-10 w-10 p-0 text-xl hover:border-primary hover:text-brand-strong"
                       variant={"outline"}
                       onClick={() => setOpen(false)}
                     >
@@ -166,11 +166,11 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
       {/* for desktop */}
       {!isMobile && (
         <>
-          <div className={`sticky top-0 left-0 h-screen hidden lg:block`}>
+          <div className={`sticky top-[150px] hidden h-fit max-h-[calc(100vh-170px)] self-start lg:block`}>
             <aside
-              className={`min-w-[280px] bg-secondary px-5 py-7 top-0 overflow-auto h-full w-full`}
+              className={`w-[250px] rounded-xl border border-border bg-card p-5 overflow-auto max-h-[calc(100vh-170px)]`}
             >
-              <h2 className="text-2xl font-semibold mb-3">Categories</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Categories</h2>
               <div className="grid grid-cols-2 gap-3">
                 {_categories.map((item) => (
                   <Link
@@ -179,7 +179,7 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
                       pathname === item.search_link
                         ? "border-primary"
                         : "border-accent"
-                    } flex flex-col items-center gap-2 bg-accent p-3 rounded-lg hover:text-primary border`}
+                    } flex flex-col items-center gap-2 bg-accent p-3 rounded-lg hover:text-brand-strong border`}
                     key={item.name}
                     onClick={() => setOpen(false)}
                   >

@@ -23,7 +23,6 @@ import fetchData from "@/lib/fetchDataFromApi";
 import { useAppSelector } from "@/lib/hooks";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
-import { FcGoogle } from "react-icons/fc";
 import { LuLoader } from "react-icons/lu";
 import { useDispatch } from "react-redux";
 import { useToast } from "../ui/use-toast";
@@ -48,8 +47,8 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: "demo@gmail.com",
-      password: "test1234",
+      email: "",
+      password: "",
     },
   });
 
@@ -101,7 +100,9 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4"
+        noValidate
+        aria-label="Sign in form"
       >
         <FormField
           control={form.control}
@@ -112,7 +113,8 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
               <FormControl>
                 <Input
                   type="email"
-                  placeholder="Enter your email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
                   {...field}
                 />
               </FormControl>
@@ -129,7 +131,8 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
               <FormControl>
                 <Input
                   type="password"
-                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  placeholder="Your password"
                   {...field}
                 />
               </FormControl>
@@ -140,25 +143,16 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
 
         <Button
           type="submit"
-          className="w-full mt-2"
+          className="w-full mt-2 h-12 text-base"
           disabled={isLoading}
         >
           {isLoading ? (
             <span className="flex items-center gap-2">
-              <LuLoader className="animate-spin" /> Please wait...
+              <LuLoader className="animate-spin" aria-hidden="true" /> Signing in…
             </span>
           ) : (
-            "Login"
+            "Sign in"
           )}
-        </Button>
-
-        <Button
-          type="button"
-          variant="outline"
-          className="w-full flex items-center gap-2"
-        >
-          <FcGoogle className="text-xl" />
-          Login with Google
         </Button>
       </form>
     </Form>

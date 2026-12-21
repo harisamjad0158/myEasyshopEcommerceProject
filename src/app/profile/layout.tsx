@@ -7,13 +7,13 @@ const layout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="profile-page">
-      <div className="container">
-        <div className="flex gap-7 pt-12 pb-20 flex-col lg:flex-row">
-          <div className="left bg-secondary rounded-lg min-w-[270px] lg:h-fit lg:sticky top-0 left-0">
+    <div className="profile-page bg-secondary">
+      <div className="es-container">
+        <div className="flex flex-col gap-6 pb-16 pt-8 lg:flex-row">
+          <div className="left h-fit min-w-[250px] rounded-2xl border border-border bg-card shadow-card lg:sticky lg:top-[150px]">
             <ProfileSidebar />
           </div>
-          <div className="right flex-1 lg:max-w-[calc(100%-300px)] bg-secondary p-5 rounded-lg">
+          <div className="right min-w-0 flex-1 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-7">
             {children}
           </div>
         </div>

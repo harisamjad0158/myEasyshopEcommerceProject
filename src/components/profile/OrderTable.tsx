@@ -41,11 +41,11 @@ export function OrderTable({ items }: OrderTableProps) {
                 <div>
                   <Link
                     href={`/products/${item.product._id}`}
-                    className="hover:text-primary hover:underline"
+                    className="hover:text-brand-strong hover:underline"
                   >
                     {item.product.title}
                   </Link>
-                  <p className="text-xs text-primary mt-1">
+                  <p className="text-xs text-brand-strong mt-1">
                     <span>${item.price.toFixed(2)}</span>
                   </p>
                 </div>

@@ -15,6 +15,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "../ui/textarea";
 
+export const CONTACT_EMAIL = "iemafzalhassan@gmail.com";
+
 const formSchema = z.object({
   name: z
     .string()
@@ -41,9 +43,10 @@ const ContactForm = () => {
 
   // Define a submit handler.
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
-    console.log(values);
+    // No messaging API exists: hand the message to the visitor's email app.
+    const subject = encodeURIComponent(`EasyShop enquiry from ${values.name}`);
+    const body = encodeURIComponent(`${values.message}\n\nReply to: ${values.email}`);
+    window.location.assign(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
   }
 
   return (
@@ -57,7 +60,7 @@ const ContactForm = () => {
               <FormItem>
                 <FormLabel>Full Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter your name" {...field} />
+                  <Input autoComplete="name" placeholder="Your name" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -71,7 +74,7 @@ const ContactForm = () => {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter your email" {...field} />
+                  <Input type="email" autoComplete="email" placeholder="you@example.com" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -87,7 +90,6 @@ const ContactForm = () => {
                 <FormControl>
                   <Textarea
                     placeholder="Type your message here."
-                    id="message"
                     {...field}
                   />
                 </FormControl>
@@ -95,7 +97,12 @@ const ContactForm = () => {
               </FormItem>
             )}
           />
-          <Button type="submit">Submit</Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit">Open in email app</Button>
+            <p className="text-xs text-foreground/70">
+              Your message opens in your email app, ready to send.
+            </p>
+          </div>
         </form>
       </Form>
     </div>

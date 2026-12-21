@@ -85,10 +85,8 @@ const ProfileForm = () => {
   });
 
   // Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-
-    console.log(values);
+  function onSubmit() {
+    // No update endpoint exists in the API yet; the submit button is disabled.
   }
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -199,7 +197,14 @@ const ProfileForm = () => {
             </motion.div>
 
             <div className="flex justify-end">
-              <Button type="submit">Save Changes</Button>
+              <div className="flex flex-col items-start gap-2">
+                <Button type="submit" disabled aria-describedby="form-unavailable-note">
+                  Save changes
+                </Button>
+                <p id="form-unavailable-note" className="text-sm text-foreground/70">
+                  Profile editing isn’t available yet. Your name and email come from your account.
+                </p>
+              </div>
             </div>
           </form>
         </Form>

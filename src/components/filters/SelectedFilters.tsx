@@ -1,11 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HiMiniXMark } from "react-icons/hi2";
-import { MdHome } from "react-icons/md";
 import { Button } from "../ui/button";
 
 const SelectedFilters = () => {
@@ -34,38 +32,10 @@ const SelectedFilters = () => {
     }
   };
 
-  const splitPaths = pathname.split("/");
-
   return (
-    <div className="max-w-[2700px] mx-auto">
-      {/* pathnames */}
-      <ul className="flex items-center pt-6 gap-2 flex-wrap">
-        <li>
-          <Link href={"/"} className="text-2xl">
-            <MdHome />
-          </Link>
-        </li>
-        {splitPaths.map((path, i) => {
-          if (path === "") return;
-          return (
-            <li key={i}>
-              <Link
-                href={
-                  splitPaths[i - 1] === ""
-                    ? `/${path}`
-                    : `/${splitPaths[i - 1]}/${path}`
-                }
-              >
-                <span>/</span>
-                <span className="pl-2 hover:underline">{path}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
+    <div className="w-full">
       {selectedFilters.length > 0 && (
-        <ul className="narrowScrollbar flex gap-3 items-center mt-6 pb-3 sm:hidden overflow-auto w-full">
+        <ul className="narrowScrollbar flex gap-2 items-center mt-4 pb-1 sm:hidden overflow-auto w-full">
           <AnimatePresence>
             <motion.li
               layout
@@ -75,10 +45,10 @@ const SelectedFilters = () => {
             >
               <Button
                 variant="outline"
-                className="gap-2 capitalize rounded-3xl text-sm h-8 hover:text-red-600"
+                className="h-8 rounded-full px-3 text-sm font-medium"
                 onClick={() => handleClear("clear all")}
               >
-                Clear All
+                Clear all
               </Button>
             </motion.li>
 
@@ -92,16 +62,13 @@ const SelectedFilters = () => {
               >
                 <Button
                   variant="outline"
-                  className="gap-2 capitalize rounded-3xl text-sm h-8"
+                  className="h-8 gap-1.5 rounded-full px-3 text-sm font-medium"
+                  onClick={() => handleClear(f[0])}
+                  aria-label={`Remove filter ${f[0] === "q" ? "search" : f[0]}: ${f[1]}`}
                 >
-                  <span>{f[0]}:</span>
+                  <span className="capitalize text-muted-foreground">{f[0] === "q" ? "Search" : f[0]}:</span>
                   <span>{f[1]}</span>
-                  <span
-                    className="text-lg hover:text-red-600"
-                    onClick={() => handleClear(f[0])}
-                  >
-                    <HiMiniXMark />
-                  </span>
+                  <HiMiniXMark aria-hidden="true" />
                 </Button>
               </motion.li>
             ))}

@@ -34,27 +34,25 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      title: "Afzal Hassan",
-      phone: "+91 9499004395",
-      country: "India",
-      city: "Muzaffarpur",
-      state: "Bihar",
-      zip: "840000",
-      streetAddress: "12/43 Kidd Avenue",
+      title: "",
+      phone: "",
+      streetAddress: "",
+      city: "",
+      state: "",
+      country: "",
+      zip: "",
     },
   });
 
   // Define a submit handler.
   function onSubmit(values: z.infer<typeof formSchema>) {
     // Prevent actual form submission
-    console.log('Billing form values:', values);
     onFormDataChange(values);
   }
 
   // Update form data on change
   const onFormChange = () => {
     const values = form.getValues();
-    console.log('Form changed:', values);
     onFormDataChange(values);
   };
 
@@ -72,7 +70,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
 
   return (
     <div className="billing-form" data-form-type="billing">
-      <h1 className="text-xl font-medium mb-4">Billing Address</h1>
+      <h2 className="text-lg font-semibold mb-4">Billing Address</h2>
       <Form {...form}>
         <form className="space-y-4" onChange={onFormChange} onSubmit={(e) => {
         e.preventDefault();
@@ -85,9 +83,9 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                 name="title"
                 render={({ field }) => (
                   <FormItem className="">
-                    <FormLabel>Title</FormLabel>
+                    <FormLabel>Full name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your Title" {...field} />
+                      <Input autoComplete="name" placeholder="Full name" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -103,7 +101,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                   <FormItem>
                     <FormLabel>Phone</FormLabel>
                     <FormControl>
-                      <Input placeholder="+88017*********" {...field} />
+                      <Input type="tel" autoComplete="tel" placeholder="Phone number" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -121,7 +119,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                   <FormItem>
                     <FormLabel>Country</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your country" {...field} />
+                      <Input autoComplete="country-name" placeholder="Country" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -136,7 +134,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                   <FormItem>
                     <FormLabel>City</FormLabel>
                     <FormControl>
-                      <Input placeholder="City" {...field} />
+                      <Input autoComplete="address-level2" placeholder="City" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -154,7 +152,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                   <FormItem>
                     <FormLabel>State</FormLabel>
                     <FormControl>
-                      <Input placeholder="State" {...field} />
+                      <Input autoComplete="address-level1" placeholder="State / region" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -168,9 +166,9 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                 name="zip"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>ZIP</FormLabel>
+                    <FormLabel>Postal code</FormLabel>
                     <FormControl>
-                      <Input placeholder="eg: 1400" {...field} />
+                      <Input autoComplete="postal-code" placeholder="Postal code" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -188,8 +186,8 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
                   <FormLabel>Street Address</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="eg: 2148 Straford Park"
-                      id="streetAddress"
+                      autoComplete="street-address"
+                      placeholder="House number and street"
                       {...field}
                     />
                   </FormControl>
@@ -199,7 +197,7 @@ const BillingAddressForm = ({ onFormDataChange }: BillingAddressFormProps) => {
             />
           </motion.div>
           <div className="flex justify-end">
-            <Button type="submit">Save</Button>
+            <Button type="submit" variant="dark">Save address</Button>
           </div>
         </form>
       </Form>

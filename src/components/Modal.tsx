@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { AnimatePresence, Variants, motion } from "framer-motion";
-import React from "react";
+import React, { useEffect } from "react";
 import { HiOutlineXMark } from "react-icons/hi2";
 
 type ModalProps = {
@@ -11,6 +11,13 @@ type ModalProps = {
 };
 
 const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, setIsOpen]);
+
   const ContainerVariants: Variants = {
     hidden: {
       opacity: 0,
@@ -55,10 +62,12 @@ const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
           initial="hidden"
           animate="visible"
           exit="exit"
+          role="dialog"
+          aria-modal="true"
           className={`fixed top-0 left-0 w-full h-screen py-10 px-6 md:px-8 z-[99] flex justify-center items-center`}
         >
           <div
-            className="fixed top-0 left-0 w-full h-full bg-black/70"
+            className="fixed top-0 left-0 w-full h-full bg-ink/50"
             onClick={() => setIsOpen(false)}
           />
 
@@ -71,14 +80,14 @@ const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
           >
             <button
               type="button"
-              className="absolute -right-2 -top-4 text-xl p-1 h-6 w-6 bg-primary rounded-full flex justify-center items-center sm:hidden"
+              className="absolute -right-2 -top-4 text-xl p-1 h-8 w-8 bg-background border border-border shadow-card rounded-full flex justify-center items-center sm:hidden"
               onClick={() => setIsOpen(false)}
-              title="close"
+              aria-label="Close dialog"
             >
               <HiOutlineXMark />
             </button>
 
-            <div className="max-h-full max-w-full overflow-auto w-full h-fit bg-accent rounded-lg">
+            <div className="max-h-full max-w-full overflow-auto w-full h-fit bg-background rounded-xl shadow-card-hover border border-border">
               {children}
             </div>
           </motion.div>

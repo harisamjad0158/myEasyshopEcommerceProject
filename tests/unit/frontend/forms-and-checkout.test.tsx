@@ -1,0 +1,133 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderWithStore, sampleProduct } from "./test-utils";
+
+vi.mock("next/navigation", async () => (await import("./test-utils")).navigationModule);
+vi.mock("next/image", async () => (await import("./test-utils")).imageModule);
+vi.mock("@/lib/commerce/browser-checkout", () => ({
+  getCheckoutKey: vi.fn(async () => "test-key"),
+  clearCheckoutKey: vi.fn(),
+}));
+
+import { LoginForm } from "@/components/forms/LoginForm";
+import SignupForm from "@/components/forms/SignupForm";
+import OrderSummery from "@/components/checkout/OrderSummery";
+import { addToCart } from "@/lib/features/cart/cartSlice";
+
+beforeEach(() => localStorage.clear());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("Auth forms", () => {
+  it("login starts empty (no demo credentials) and validates client-side", async () => {
+    renderWithStore(<LoginForm />);
+    const email = screen.getByLabelText("Email") as HTMLInputElement;
+    const password = screen.getByLabelText("Password") as HTMLInputElement;
+    expect(email.value).toBe("");
+    expect(password.value).toBe("");
+    expect(email.getAttribute("autocomplete")).toBe("email");
+    expect(password.getAttribute("autocomplete")).toBe("current-password");
+
+    fireEvent.change(email, { target: { value: "not-an-email" } });
+    fireEvent.change(password, { target: { value: "short" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByText("Invalid email address")).toBeTruthy();
+    expect(screen.getByText("Password must be at least 8 characters")).toBeTruthy();
+  });
+
+  it("register labels its submit correctly and validates every field", async () => {
+    renderWithStore(<SignupForm />);
+    expect(screen.queryByRole("button", { name: /google/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(await screen.findByText("Name is required")).toBeTruthy();
+    expect(screen.getByText("Invalid email address")).toBeTruthy();
+    expect(screen.getByText("Password must be at least 8 characters")).toBeTruthy();
+    expect((screen.getByLabelText("Password") as HTMLInputElement).getAttribute("autocomplete")).toBe("new-password");
+  });
+});
+
+const address = { name: "A", streetAddress: "1 Main", city: "X", state: "Y", zipCode: "1", country: "Z", email: "a@b.c", phone: "1" };
+
+const renderSummary = (shipping: unknown, billing: unknown, items = 1) => {
+  const utils = renderWithStore(<OrderSummery shippingData={shipping} billingData={billing} />);
+  act(() => {
+    for (let i = 0; i < items; i++) {
+      utils.store.dispatch(addToCart({ ...sampleProduct, _id: `id-${i}`, title: `Item ${i}`, amount: 1 } as never));
+    }
+  });
+  return utils;
+};
+
+describe("Checkout order summary", () => {
+  it("shows an empty state with no items", () => {
+    renderSummary(null, null, 0);
+    expect(screen.getByTestId("checkout-empty")).toBeTruthy();
+  });
+
+  it("shows totals including shipping and tax", () => {
+    renderSummary(address, address);
+    expect(screen.getByTestId("checkout-total").textContent).toBe("$69.99");
+  });
+
+  it("keeps Place order disabled until a payment method is chosen", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    renderSummary(address, address);
+    const btn = screen.getByTestId("place-order");
+    expect(btn.hasAttribute("disabled")).toBe(true);
+    expect(screen.getByText("Select a payment method to place your order.")).toBeTruthy();
+    fireEvent.click(btn);
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId("payment-cod"));
+    expect(btn.hasAttribute("disabled")).toBe(false);
+  });
+
+  it("requires both addresses", async () => {
+    renderSummary(address, null);
+    fireEvent.click(screen.getByTestId("payment-cod"));
+    fireEvent.click(screen.getByTestId("place-order"));
+    expect((await screen.findByTestId("checkout-error")).textContent).toContain(
+      "Please fill in both shipping and billing addresses"
+    );
+  });
+
+  it("lists missing address fields", async () => {
+    renderSummary({ ...address, city: "" }, address);
+    fireEvent.click(screen.getByTestId("payment-cod"));
+    fireEvent.click(screen.getByTestId("place-order"));
+    expect((await screen.findByTestId("checkout-error")).textContent).toContain("shipping fields: city");
+  });
+
+  it("posts catalogue ids with an idempotency key and surfaces server errors inline", async () => {
+    const fetchMock = vi.fn(async (url: string) =>
+      url.startsWith("/api/singleProduct/")
+        ? new Response(JSON.stringify({ originalId: "demo-gadgets-001" }), { status: 200 })
+        : new Response(JSON.stringify({ error: "Insufficient stock" }), { status: 409 })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderSummary(address, address);
+    fireEvent.click(screen.getByTestId("payment-cod"));
+    fireEvent.click(screen.getByTestId("place-order"));
+    expect((await screen.findByTestId("checkout-error")).textContent).toContain("Insufficient stock");
+
+    const orderCall = fetchMock.mock.calls.find(([u]) => u === "/api/orders") as unknown as [string, RequestInit];
+    expect((orderCall[1].headers as Record<string, string>)["Idempotency-Key"]).toBe("test-key");
+    const body = JSON.parse(String(orderCall[1].body));
+    expect(body.items).toEqual([{ productId: "demo-gadgets-001", quantity: 1, price: 49.99 }]);
+    expect(body.paymentMethod).toBe("cash on delivery");
+    await waitFor(() => expect(screen.getByTestId("place-order").hasAttribute("disabled")).toBe(false));
+  });
+
+  it("explains when a cart product no longer exists, without posting the order", async () => {
+    const fetchMock = vi.fn(async (_url: string) => new Response("{}", { status: 404 }));
+    vi.stubGlobal("fetch", fetchMock);
+    renderSummary(address, address);
+    fireEvent.click(screen.getByTestId("payment-cod"));
+    fireEvent.click(screen.getByTestId("place-order"));
+    expect((await screen.findByTestId("checkout-error")).textContent).toContain("no longer available");
+    expect(fetchMock.mock.calls.some(([u]) => u === "/api/orders")).toBe(false);
+  });
+});

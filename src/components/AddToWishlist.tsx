@@ -60,11 +60,21 @@ const AddToWishlist = ({ product }: AddToWishlistProps) => {
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="text-2xl rounded-full min-h-10 min-w-10 p-0 border cursor-pointer bg-accent border-primary flex justify-center items-center"
+        role="button"
+        tabIndex={0}
+        aria-pressed={isProductInWishlist}
+        aria-label={isProductInWishlist ? "Remove from wishlist" : "Save to wishlist"}
+        className="text-xl rounded-full h-11 w-11 shrink-0 p-0 border border-border cursor-pointer bg-background hover:bg-secondary flex justify-center items-center transition-colors"
         onClick={() => dispatch(toggleToWishlists(product))}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            dispatch(toggleToWishlists(product));
+          }
+        }}
       >
         {isProductInWishlist && (
-          <motion.div className="text-primary" variants={item}>
+          <motion.div className="text-brand-strong" variants={item}>
             <IoMdHeart />
           </motion.div>
         )}

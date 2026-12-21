@@ -2,100 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-
+/*
+ * EasyShop design tokens (see docs/frontend/DESIGN-SYSTEM.md).
+ * Palette: white #FFFFFF (≈70%), surface #F5F6F8 (≈20%), gold #FFC400 (≈10%),
+ * ink #1F2937 for text, muted #6B7280 for secondary text.
+ * Values are HSL channels so Tailwind opacity modifiers keep working.
+ */
 @layer base {
-
   :root {
-    --gradient: hsl(323, 100%, 50%);
-    --background: 220, 14%, 96%;
-    --foreground: 240 10% 3.9%;
+    --gradient: hsl(46 100% 50%);
+    --background: 0 0% 100%;            /* #FFFFFF */
+    --foreground: 215 27.9% 16.9%;          /* #1F2937 */
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 215 28% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 323, 100%, 50%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 0, 0%, 100%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240, 13%, 88%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 0, 0%, 96%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0, 79%, 49%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 346.8 77.2% 49.8%;
-    --radius: 0.5rem;
-    --scroll-bg: #f0f0f0;
-    --scroll-thumb: #d4d4d4;
+    --popover-foreground: 215 28% 17%;
+    --primary: 46.1 100% 50%;             /* #FFC400 gold accent */
+    --primary-foreground: 215 27.9% 16.9%; /* ink on gold: 9.2:1 */
+    --secondary: 220 17.6% 96.7%;           /* #F5F6F8 surface */
+    --secondary-foreground: 215 28% 17%;
+    --muted: 220 17.6% 96.7%;
+    --muted-foreground: 220 8.9% 46.1%;     /* #6B7280 */
+    --accent: 220 17.6% 96.7%;
+    --accent-foreground: 215 28% 17%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;              /* #E5E7EB */
+    --input: 220 13% 88%;
+    --ring: 44.9 100% 35.1%;                /* #B38600 focus ring, 3.3:1 on white */
+    --radius: 0.75rem;
 
-    background-color: #001c29;
+    /* EasyShop extensions */
+    --surface: 220 17.6% 96.7%;             /* #F5F6F8 */
+    --brand: 46.1 100% 50%;               /* #FFC400 */
+    --brand-soft: 46.8 100% 92%;        /* #FFF6D6 tint for highlights */
+    --brand-strong: 43.9 100% 27.1%;        /* #8A6500 gold text on white, 5.3:1 */
+    --ink: 215 27.9% 16.9%;
+    --success: 142 72% 29%;
+    --scroll-bg: #f5f6f8;
+    --scroll-thumb: #d1d5db;
   }
 
-
   .dark {
-    --background: 198, 100%, 5%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    /* --popover: 224 71.4% 4.1%; */
-    --popover: 193, 82%, 4%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 323, 100%, 50%;
-    --primary-foreground: 220.9 39.3% 11%;
-    --secondary: 196, 75%, 8%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 199, 100%, 6%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0, 79%, 49%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-    --radius: 0.5rem;
-    --scroll-bg: #000b10;
-    --scroll-thumb: #00293b;
-    background-color: hsl(240, 13%, 88%)
+    --gradient: hsl(46 100% 50%);
+    --background: 222 47% 7%;
+    --foreground: 220 14% 96%;
+    --card: 222 40% 10%;
+    --card-foreground: 220 14% 96%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 220 14% 96%;
+    --primary: 46 100% 50%;
+    --primary-foreground: 215 28% 12%;
+    --secondary: 222 35% 13%;
+    --secondary-foreground: 220 14% 96%;
+    --muted: 222 35% 13%;
+    --muted-foreground: 218 11% 65%;
+    --accent: 222 35% 15%;
+    --accent-foreground: 220 14% 96%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 25% 20%;
+    --input: 222 25% 22%;
+    --ring: 46 100% 50%;
+
+    --surface: 222 35% 13%;
+    --brand: 46 100% 50%;
+    --brand-soft: 46 40% 16%;
+    --brand-strong: 46 100% 55%;
+    --ink: 220 14% 96%;
+    --success: 142 60% 45%;
+    --scroll-bg: #0b1220;
+    --scroll-thumb: #1f2a3d;
   }
-
-  /*
-  .dark {
-    --gradient: #00C9FF;
-
-    --background: 205 65% 4%;
-    --foreground: 205 10% 97.5%;
-
-    --muted: 205 50% 15%;
-    --muted-foreground: 205 10% 55%;
-
-    --popover: 205 45% 6.5%;
-    --popover-foreground: 205 10% 97.5%;
-
-    --card: 205 45% 6.5%;
-    --card-foreground: 205 10% 97.5%;
-
-    --border: 205 50% 15%;
-    --input: 205 50% 15%;
-
-    --primary: 205 100% 50%;
-    --primary-foreground: 205 10% 5%;
-
-    --secondary: 205 50% 15%;
-    --secondary-foreground: 205 10% 97.5%;
-
-    --accent: 208, 62%, 8%;
-    --accent-foreground: 205 10% 97.5%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 205 10% 97.5%;
-
-    --ring: 205 100% 50%;
-    --radius: 0.5rem;
-  } */
-
 }
 
 @layer base {
@@ -103,8 +81,61 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground scroll-smooth;
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page width wrapper used by every redesigned section. */
+  .es-container {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .es-section {
+    @apply py-10 md:py-14;
+  }
+
+  .es-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-strong;
+  }
+
+  .es-heading {
+    @apply text-2xl font-semibold text-foreground md:text-3xl;
+  }
+
+  .es-card {
+    @apply rounded-xl border border-border bg-card shadow-card;
+  }
+
+  .es-link {
+    @apply font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-brand-strong;
+  }
+
+  .es-chip {
+    @apply inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-sm text-foreground transition-colors hover:border-foreground/30;
   }
 }
 
@@ -134,16 +165,16 @@
 }
 
 .grid-layout {
-  @apply grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-5 2xl:gap-6 max-w-[2700px] min-[1700px]:grid-cols-6 mx-auto;
+  @apply mx-auto grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-5 xl:grid-cols-4;
 }
 
 :is(.dark .inner-skeleton) {
-  background: linear-gradient(100deg, transparent, #002333, transparent)
+  background: linear-gradient(100deg, transparent, #1f2a3d, transparent)
 }
 
 .inner-skeleton {
   animation: skeleton 1.4s ease-in-out infinite;
-  background: linear-gradient(100deg, transparent, #f3f3f3, transparent);
+  background: linear-gradient(100deg, transparent, #ffffff, transparent);
 }
 
 
@@ -176,7 +207,7 @@ input[type=number] {
 .embla {
   max-width: 48rem;
   margin: auto;
-  --slide-height: 19rem;
+  --slide-height: min(28rem, 80vw);
   --slide-spacing: 1rem;
   --slide-size: 100%;
 }
@@ -200,7 +231,6 @@ input[type=number] {
 
 .embla__slide__number {
   overflow: hidden;
-  box-shadow: inset 0 0 0 0.2rem hsl(var(--muted));
   border-radius: var(--radius);
   font-size: 4rem;
   font-weight: 600;
@@ -251,7 +281,7 @@ input[type=number] {
   border: 0;
   padding: 0;
   margin: 0;
-  box-shadow: inset 0 0 0 0.2rem hsl(var(--muted));
+  background: hsl(var(--background));
   font-size: 1.8rem;
   font-weight: 600;
   color: var(--foreground);
@@ -262,11 +292,11 @@ input[type=number] {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 2px solid hsl(var(--muted))
+  border: 2px solid hsl(var(--border))
 }
 
 .embla-thumbs__slide--selected .embla-thumbs__slide__number {
-  color: hsl(var(--primary));
+  color: hsl(var(--foreground));
   border: 2px solid hsl(var(--primary))
 }
 
@@ -334,4 +364,11 @@ input[type=number] {
   100% {
     transform: scale(1) rotate(360deg);
   }
+}
+/* Catalogue PNGs ship with white backgrounds: blend them into gray surfaces. */
+.es-product-img {
+  mix-blend-mode: multiply;
+}
+.dark .es-product-img {
+  mix-blend-mode: normal;
 }

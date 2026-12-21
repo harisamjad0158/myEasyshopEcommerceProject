@@ -1,135 +1,112 @@
 "use client";
 
 import { handleCartOpen } from "@/lib/features/cart/cartSlice";
+import { toggleProfileNav } from "@/lib/features/sidebar/sidebarSlice";
 import { useAppSelector } from "@/lib/hooks";
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { BiSearch } from "react-icons/bi";
-import { BsCartCheckFill } from "react-icons/bs";
-import { IoMdHome } from "react-icons/io";
-import { RiMenuFoldLine } from "react-icons/ri";
+import { cn } from "@/lib/utils";
+import { House, LayoutGrid, Menu, ShoppingBag, User } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { useIsClient } from "@/lib/use-is-client";
 import { useDispatch } from "react-redux";
 import MobileMenu from "./MobileMenu";
-import SearchBar from "./SearchBar";
-import { FaRegUserCircle } from "react-icons/fa";
-import Link from "next/link";
-import { toggleProfileNav } from "@/lib/features/sidebar/sidebarSlice";
 import MobileProfileNav from "./MobileProfileNav";
-import { useRouter } from "next/navigation";
+
+const itemClass =
+  "flex w-full flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium text-foreground/70 transition-colors hover:text-foreground";
 
 const MobileBottomMenu = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useDispatch();
   const { cartItems } = useAppSelector((state) => state.cartSlice);
   const { isAuthenticated } = useAppSelector((state) => state.authSlice);
 
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useIsClient();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const handleProfile = () => {
-    isAuthenticated ? dispatch(toggleProfileNav()) : router.push("/login");
+    if (isAuthenticated) {
+      dispatch(toggleProfileNav());
+    } else {
+      router.push("/login");
+    }
   };
+
+  const active = (path: string) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 w-full bg-secondary z-20 shadow-lg border-t md:hidden">
-        <ul className="flex">
-          <li className="w-1/4 hover:bg-accent">
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 left-0 z-30 w-full border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      >
+        <ul className="grid grid-cols-5">
+          <li>
             <button
-              title="menu"
               type="button"
-              className="text-2xl w-full py-4 flex justify-center items-center"
+              className={itemClass}
+              aria-label="Open menu"
+              aria-expanded={isMobileOpen}
               onClick={() => setIsMobileOpen(!isMobileOpen)}
             >
-              <RiMenuFoldLine />
+              <Menu className="h-5 w-5" aria-hidden="true" />
+              Menu
             </button>
           </li>
-          <li className="w-1/4 hover:bg-accent">
-            <button
-              title="menu"
-              type="button"
-              className="text-2xl w-full py-4 flex justify-center items-center"
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
-            >
-              <BiSearch />
-            </button>
-          </li>
-          <li className="w-1/4 hover:bg-accent">
+          <li>
             <Link
-              href={"/"}
-              title="menu"
-              type="button"
-              className="text-2xl w-full py-4 flex justify-center items-center"
+              href="/"
+              className={cn(itemClass, active("/") && "text-foreground")}
+              aria-current={active("/") ? "page" : undefined}
             >
-              <IoMdHome />
+              <House className="h-5 w-5" aria-hidden="true" />
+              Home
             </Link>
           </li>
-
-          <li
-            className="w-1/4 hover:bg-accent relative"
-            onClick={() => dispatch(handleCartOpen())}
-          >
-            {isClient && cartItems.length > 0 && (
-              <span className="absolute top-0 right-3 flex justify-center items-center h-6 w-6 rounded-full bg-primary text-white text-sm font-semibold p-0.5">
-                {cartItems.length}
-              </span>
-            )}
-            <button
-              title="menu"
-              type="button"
-              className="text-2xl w-full py-4 flex justify-center items-center"
+          <li>
+            <Link
+              href="/shops"
+              className={cn(itemClass, active("/shops") && "text-foreground")}
+              aria-current={active("/shops") ? "page" : undefined}
             >
-              <BsCartCheckFill />
+              <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+              Shops
+            </Link>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={cn(itemClass, "relative")}
+              aria-label={`Open cart, ${isClient ? cartItems.length : 0} items`}
+              onClick={() => dispatch(handleCartOpen())}
+            >
+              <span className="relative">
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                {isClient && cartItems.length > 0 && (
+                  <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                    {cartItems.length}
+                  </span>
+                )}
+              </span>
+              Cart
             </button>
           </li>
-
-          <li className="w-1/4 hover:bg-accent">
+          <li>
             <button
-              title="menu"
               type="button"
-              className="text-2xl w-full py-4 flex justify-center items-center"
+              className={itemClass}
+              aria-label={isAuthenticated ? "Account menu" : "Sign in"}
               onClick={handleProfile}
             >
-              <FaRegUserCircle />
+              <User className="h-5 w-5" aria-hidden="true" />
+              {isAuthenticated ? "Account" : "Sign in"}
             </button>
           </li>
         </ul>
-      </div>
-
-      <AnimatePresence>
-        {isSearchOpen && (
-          <motion.div
-            className="fixed top-0 left-0 w-full z-50 md:hidden"
-            initial={{
-              y: "-100%",
-              opacity: 0,
-            }}
-            animate={{
-              y: 0,
-              opacity: 1,
-            }}
-            exit={{
-              y: "-100%",
-              opacity: 0,
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="fixed top-0 left-0 w-full h-screen bg-black/55"
-              onClick={() => setIsSearchOpen(false)}
-            />
-            <div className="px-default py-3 bg-secondary relative z-10">
-              <SearchBar setIsSearchOpen={setIsSearchOpen} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </nav>
 
       <MobileMenu isOpen={isMobileOpen} setIsOpen={setIsMobileOpen} />
 

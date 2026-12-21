@@ -1,26 +1,30 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
+import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { FaCheckCircle } from "react-icons/fa";
 
 const CheckoutSuccessPage = () => {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="text-center">
-        <FaCheckCircle className="text-6xl text-green-500 mx-auto mb-4" />
-        <h1 className="text-3xl font-bold mb-2">Order Placed Successfully!</h1>
-        <p className="text-gray-600 mb-6">
-          Thank you for your purchase. Your order has been received and is being
-          processed.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <Button asChild>
-            <Link href="/profile/orders">View Orders</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/">Continue Shopping</Link>
-          </Button>
+    <div className="bg-secondary">
+      <div className="es-container flex min-h-[60vh] items-center justify-center py-16">
+        <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-8 text-center shadow-card sm:p-10">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft">
+            <CheckCircle2 className="h-8 w-8 text-success" aria-hidden="true" />
+          </span>
+          <h1 className="mt-5 text-2xl font-semibold sm:text-3xl">
+            Order placed successfully
+          </h1>
+          <p className="mt-2 text-foreground/70">
+            Thank you for your purchase. Your order has been received and is
+            being processed. You&apos;ll pay in cash on delivery.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Button asChild>
+              <Link href="/profile/orders">View my orders</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/">Continue shopping</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

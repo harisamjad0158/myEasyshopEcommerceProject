@@ -16,7 +16,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
 import { useForm } from "react-hook-form";
-import { FcGoogle } from "react-icons/fc";
 import { LuLoader } from "react-icons/lu";
 import { useDispatch } from "react-redux";
 import { z } from "zod";
@@ -98,19 +97,22 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4"
+        noValidate
+        aria-label="Create account form"
       >
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>name</FormLabel>
+              <FormLabel>Full name</FormLabel>
               <FormControl>
                 <Input
                   className="h-12"
-                  type="name"
-                  placeholder="Name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your full name"
                   {...field}
                 />
               </FormControl>
@@ -129,7 +131,8 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
                 <Input
                   className="h-12"
                   type="email"
-                  placeholder="Email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
                   {...field}
                 />
               </FormControl>
@@ -148,7 +151,8 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
                 <Input
                   className="h-12"
                   type="password"
-                  placeholder="Password"
+                  autoComplete="new-password"
+                  placeholder="At least 8 characters"
                   {...field}
                 />
               </FormControl>
@@ -159,30 +163,16 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
         <Button
           type="submit"
           disabled={isLoading}
-          className="w-full mt-3 h-12 gap-3"
+          className="w-full mt-2 h-12 gap-3 text-base"
         >
-          <span>Login</span>
           {isLoading && (
-            <span className="text-base animate-spin">
+            <span className="text-base animate-spin" aria-hidden="true">
               <LuLoader />
             </span>
           )}
+          <span>{isLoading ? "Creating account…" : "Create account"}</span>
         </Button>
 
-        <div className="flex gap-3 items-center justify-center my-3">
-          <div className="flex-1 h-0.5 bg-muted"></div>
-          <p className="text-muted">Or</p>
-          <div className="flex-1 h-0.5 bg-muted"></div>
-        </div>
-        <Button
-          type="button"
-          className="w-full h-12 flex gap-4 bg-gray-900 border-input hover:text-white hover:bg-gray-800"
-        >
-          <span className="text-3xl">
-            <FcGoogle />
-          </span>
-          <span>Signup with google</span>
-        </Button>
       </form>
     </Form>
   );

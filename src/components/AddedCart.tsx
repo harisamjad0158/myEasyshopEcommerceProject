@@ -1,268 +1,252 @@
 "use client";
 
 import colors from "@/data/colors.json";
-import { handleCartOpen, removeFromCart } from "@/lib/features/cart/cartSlice";
+import {
+  decrementAmount,
+  handleCartOpen,
+  incrementAmount,
+  removeFromCart,
+} from "@/lib/features/cart/cartSlice";
 import { useAppSelector } from "@/lib/hooks";
+import { formatPrice } from "@/lib/storefront";
 import { totalPrice } from "@/lib/utils";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { BsCartCheckFill } from "react-icons/bs";
-import { HiMiniXMark } from "react-icons/hi2";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useIsClient } from "@/lib/use-is-client";
 import { useDispatch } from "react-redux";
 import { Button } from "./ui/button";
 
-const ContainerVariants: Variants = {
-  hidden: {
-    opacity: 0,
-  },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.3,
-      when: "beforeChildren",
-    },
-  },
-  exit: {
-    opacity: 0,
-    transition: {
-      when: "afterChildren",
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    x: "100%",
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.2,
-      type: "tween",
-      when: "beforeChildren",
-      staggerChildren: 0.1,
-    },
-  },
-  exit: {
-    opacity: 0,
-    x: "100%",
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      stiffness: 90,
-    },
-  },
-  exit: {
-    opacity: 0,
-    x: "100%",
-  },
-};
-
+/** Slide-over cart drawer, opened from the header / mobile bar. */
 const AddedCart = () => {
-  const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useIsClient();
   const { cartItems, isCartOpen } = useAppSelector((state) => state.cartSlice);
   const { isAuthenticated } = useAppSelector((state) => state.authSlice);
   const dispatch = useDispatch();
   const router = useRouter();
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  const close = () => dispatch(handleCartOpen());
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const isHidden =
-    pathname.includes("contact") ||
-    pathname.includes("profile") ||
-    pathname.includes("checkout");
+    if (!isCartOpen) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dispatch(handleCartOpen());
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isCartOpen, dispatch]);
 
   const reversedItems = [...cartItems].reverse();
+  const itemCount = cartItems.reduce((n, i) => n + (i.amount || 1), 0);
 
   const handleCheckoutClick = async (e: React.MouseEvent) => {
     e.preventDefault();
-    
+
     if (isAuthenticated) {
-      router.push('/checkout');
+      router.push("/checkout");
       dispatch(handleCartOpen());
     } else {
-      router.push(`/login?redirect=${encodeURIComponent('/checkout')}`);
+      router.push(`/login?redirect=${encodeURIComponent("/checkout")}`);
       dispatch(handleCartOpen());
     }
   };
 
   return (
-    <>
-      <div
-        className={`${
-          isHidden ? "hidden" : "hidden md:block"
-        } fixed top-1/2 right-0 -translate-y-1/2 bg-secondary p-3 text-sm rounded-lg z-50 cursor-pointer shadow-lg border`}
-        onClick={() => dispatch(handleCartOpen())}
-      >
-        <div className="flex gap-2 items-center">
-          <span className="text-xl">
-            <BsCartCheckFill />
-          </span>
-          <span>Items {isClient ? cartItems.length : 0}</span>
-        </div>
+    <AnimatePresence>
+      {isCartOpen && (
+        <motion.div
+          className="card-sidebar fixed inset-0 z-50 flex justify-end"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+        >
+          <div className="absolute inset-0 bg-ink/50" onClick={close} />
 
-        <div className="price rounded-lg bg-primary px-2 py-1 mt-2 text-center text-white">
-          <p>${isClient ? totalPrice(cartItems) : 0}</p>
-        </div>
-      </div>
-
-      <AnimatePresence mode="wait">
-        {isCartOpen && (
-          <motion.div
-            variants={ContainerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-            className="card-sidebar fixed top-0 right-0 w-full h-screen z-50 flex justify-end"
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart-title"
+            className="relative flex h-full w-full flex-col bg-background shadow-card-hover sm:max-w-[420px]"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "tween", duration: 0.2 }}
+            data-testid="cart-drawer"
           >
-            <div
-              className="fixed top-0 left-0 w-full h-full bg-black/40"
-              onClick={() => dispatch(handleCartOpen())}
-            ></div>
+            {/* header */}
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <h2 id="cart-title" className="text-lg font-semibold">
+                Your cart{" "}
+                <span className="text-sm font-normal text-muted-foreground">
+                  ({isClient ? itemCount : 0} {itemCount === 1 ? "item" : "items"})
+                </span>
+              </h2>
+              <button
+                ref={closeRef}
+                type="button"
+                className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-secondary"
+                onClick={close}
+                aria-label="Close cart"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="w-full sm:max-w-[360px] h-full z-20 relative flex flex-col justify-between bg-secondary"
-            >
-              {/* header */}
-              <div className="flex border-b px-default py-3 justify-between items-center">
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl">
-                    <BsCartCheckFill />
+            {/* items */}
+            <div className="flex-1 overflow-y-auto">
+              {isClient && cartItems.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center px-8 text-center" data-testid="cart-empty">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+                    <ShoppingBag className="h-7 w-7" aria-hidden="true" />
                   </span>
-                  <span>Item {cartItems.length}</span>
+                  <p className="mt-4 text-lg font-semibold">Your cart is empty</p>
+                  <p className="mt-1 text-sm text-foreground/70">
+                    Browse our shops and add something you like.
+                  </p>
+                  <Button asChild className="mt-6">
+                    <Link href="/shops" onClick={close}>
+                      Start shopping
+                    </Link>
+                  </Button>
                 </div>
-
-                <Button
-                  type="button"
-                  className="rounded-full h-10 w-10 p-0 text-xl hover:border-primary hover:text-primary"
-                  variant="outline"
-                  onClick={() => dispatch(handleCartOpen())}
-                >
-                  <HiMiniXMark />
-                </Button>
-              </div>
-              {/* cart items */}
-              <div className="flex-1 overflow-auto pb-3">
-                <ul className="px-3">
+              ) : (
+                <ul className="divide-y divide-border px-5">
                   {isClient &&
                     reversedItems.map((c) => {
                       const colorImg = colors.find(
                         (col) =>
-                          col.title.toLowerCase() ===
-                          c.selectedColor?.toLowerCase()
+                          col.title.toLowerCase() === c.selectedColor?.toLowerCase()
                       );
                       return (
-                        <motion.li
-                          variants={item}
-                          layout
-                          className="relative"
-                          key={c._id}
-                        >
-                          <Button
-                            type="button"
-                            variant="outline"
-                            className="absolute top-0 right-2 h-7 w-7 p-0 text-base rounded-full hover:text-primary hover:border-primary"
-                            onClick={() => dispatch(removeFromCart(c._id))}
-                          >
-                            <HiMiniXMark />
-                          </Button>
+                        <li key={c._id} className="flex gap-4 py-4" data-testid="cart-item">
                           <Link
                             href={`/products/${c._id}`}
-                            className="flex gap-3 items-center mt-3 p-2 hover:bg-accent rounded-xl overflow-hidden"
-                            onClick={() => dispatch(handleCartOpen())}
+                            onClick={close}
+                            className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-secondary"
                           >
-                            <div className="flex gap-3 w-full">
-                              <Image
-                                src={c.image[0] || '/placeholder.jpg'}
-                                width={70}
-                                height={70}
-                                alt={c.title}
-                                className="rounded-lg object-cover"
-                              />
-                              <div className="flex-1 flex justify-between gap-4 items-center">
-                                <div className="h-full">
-                                  <h3 className="font-semibold line-clamp-1">
-                                    {c.title}
-                                  </h3>
-                                  <p className="mt-1 flex gap-2 items-center">
-                                    <span className="text-primary">
-                                      ${c.price}
-                                    </span>
-                                    <span>*</span>
-                                    <span>
-                                      {c.amount} {c.unit_of_measure}
-                                    </span>
-                                  </p>
-                                  {(c?.selectedColor || c?.selectedSize) && (
-                                    <div className="flex gap-2 text-sm items-center mt-2">
-                                      <p>
-                                        <strong>Size: </strong>
-                                        <span>{c.selectedSize}</span>
-                                      </p>
-                                      <p
-                                        title={c?.selectedColor}
-                                        className="flex gap-1 items-center"
-                                      >
-                                        <strong>Color: </strong>
-                                        <Image
-                                          src={colorImg?.img || ""}
-                                          alt={colorImg?.title || ""}
-                                          width={20}
-                                          height={20}
-                                          className="rounded-full border bg-gray-600"
-                                        />
-                                      </p>
-                                    </div>
-                                  )}
-                                </div>
-                                <p className="font-semibold">
-                                  $
-                                  {(Number(c.price) * (c?.amount || 1)).toFixed(
-                                    2
-                                  )}
-                                </p>
-                              </div>
-                            </div>
+                            <Image
+                              src={c.image?.[0] || "/icons/box.png"}
+                              width={72}
+                              height={72}
+                              alt={c.title}
+                              className="es-product-img h-16 w-16 object-contain"
+                            />
                           </Link>
-                        </motion.li>
+                          <div className="flex min-w-0 flex-1 flex-col">
+                            <div className="flex items-start justify-between gap-2">
+                              <Link
+                                href={`/products/${c._id}`}
+                                onClick={close}
+                                className="line-clamp-2 text-sm font-medium hover:underline"
+                              >
+                                {c.title}
+                              </Link>
+                              <button
+                                type="button"
+                                className="-mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
+                                onClick={() => dispatch(removeFromCart(c._id))}
+                                aria-label={`Remove ${c.title} from cart`}
+                              >
+                                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                              </button>
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                              {formatPrice(c.price)}
+                              {c.unit_of_measure ? ` / ${c.unit_of_measure}` : ""}
+                            </p>
+                            {(c?.selectedColor || c?.selectedSize) && (
+                              <p className="mt-1 flex items-center gap-3 text-xs text-foreground/70">
+                                {c.selectedSize && <span>Size: {c.selectedSize}</span>}
+                                {c.selectedColor && (
+                                  <span className="flex items-center gap-1">
+                                    Colour:
+                                    {colorImg?.img ? (
+                                      <Image
+                                        src={colorImg.img}
+                                        alt={colorImg.title}
+                                        width={14}
+                                        height={14}
+                                        className="rounded-full border"
+                                      />
+                                    ) : (
+                                      c.selectedColor
+                                    )}
+                                  </span>
+                                )}
+                              </p>
+                            )}
+                            <div className="mt-auto flex items-center justify-between pt-2">
+                              <div
+                                className="flex h-8 items-center rounded-md border border-input"
+                                role="group"
+                                aria-label={`Quantity of ${c.title}`}
+                              >
+                                <button
+                                  type="button"
+                                  className="flex h-full w-8 items-center justify-center hover:bg-secondary"
+                                  onClick={() => dispatch(decrementAmount(c._id))}
+                                  aria-label="Decrease quantity"
+                                >
+                                  <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                                <span className="w-8 text-center text-sm font-semibold tabular-nums">
+                                  {c.amount || 1}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="flex h-full w-8 items-center justify-center hover:bg-secondary"
+                                  onClick={() => dispatch(incrementAmount(c._id))}
+                                  aria-label="Increase quantity"
+                                >
+                                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                              <p className="text-sm font-semibold">
+                                {formatPrice(Number(c.price) * (c?.amount || 1))}
+                              </p>
+                            </div>
+                          </div>
+                        </li>
                       );
                     })}
                 </ul>
-              </div>
+              )}
+            </div>
 
-              {/* footer */}
-              <div className="px-default pb-3">
-                <Button
-                  className="rounded-2xl pl-4 pr-1.5 bg-primary w-full flex justify-between items-center py-1.5 font-semibold text-white"
-                  onClick={handleCheckoutClick}
-                >
-                  <span>{isAuthenticated ? 'Checkout' : 'Login to Checkout'}</span>
-                  <span className="px-3 py-2 rounded-[12px] bg-white text-black">
-                    ${totalPrice(cartItems)}
+            {/* footer */}
+            {isClient && cartItems.length > 0 && (
+              <div className="border-t border-border bg-secondary px-5 py-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-foreground/70">Subtotal</span>
+                  <span className="text-lg font-semibold" data-testid="cart-subtotal">
+                    {formatPrice(totalPrice(cartItems))}
                   </span>
+                </div>
+                <p className="mt-1 text-xs text-foreground/70">
+                  Shipping and tax are calculated at checkout.
+                </p>
+                <Button className="mt-4 h-12 w-full text-base" onClick={handleCheckoutClick}>
+                  {isAuthenticated ? "Checkout" : "Sign in to checkout"}
                 </Button>
+                <button
+                  type="button"
+                  onClick={close}
+                  className="mt-2 w-full py-2 text-sm font-medium text-foreground/80 hover:text-foreground"
+                >
+                  Continue shopping
+                </button>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            )}
+          </motion.aside>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

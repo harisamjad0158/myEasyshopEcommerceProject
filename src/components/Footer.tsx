@@ -1,230 +1,121 @@
 import Logo from "@/assets/Logo";
+import { STOREFRONT_SHOPS } from "@/lib/storefront";
+import { PackageCheck, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
-import { IoMdSend } from "react-icons/io";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
+
+const accountLinks = [
+  { title: "Sign in", url: "/login" },
+  { title: "Create account", url: "/register" },
+  { title: "My account", url: "/profile" },
+  { title: "My orders", url: "/profile/orders" },
+  { title: "Wishlist", url: "/profile/wishlists" },
+];
+
+const helpLinks = [
+  { title: "All shops", url: "/shops" },
+  { title: "Offers", url: "/offers" },
+  { title: "Contact us", url: "/contact" },
+  { title: "Checkout", url: "/checkout" },
+];
+
+const assurances = [
+  {
+    Icon: Wallet,
+    title: "Cash on delivery",
+    text: "Pay when your order arrives.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "Secure account",
+    text: "Sign-in sessions use HTTP-only cookies.",
+  },
+  {
+    Icon: PackageCheck,
+    title: "Order history",
+    text: "Every order is listed in your account.",
+  },
+];
+
+const FooterColumn = ({
+  title,
+  links,
+}: {
+  title: string;
+  links: { title: string; url: string }[];
+}) => (
+  <div>
+    <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+    <ul className="mt-4 space-y-2.5">
+      {links.map((link) => (
+        <li key={link.url}>
+          <Link
+            href={link.url}
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {link.title}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const Footer = () => {
+  const year = new Date().getFullYear();
   return (
-    <footer className="bg-secondary py-6">
-      <div className="container">
-        <div className="flex flex-col items-center">
-          <h2 className="text-3xl font-semibold">Subscribe now</h2>
-          <p className="mt-3 max-w-sm text-center dark:text-gray-400">
-            Subscribe your email for newsletter and featured news based on your
-            interest
-          </p>
-
-          <form className="flex justify-center items-center max-w-sm mx-auto w-full mt-3">
-            <Input
-              type="email"
-              name="email"
-              id="email"
-              placeholder="Write your email address"
-            />
-            <Button type="submit" className="text-2xl">
-              <IoMdSend />
-            </Button>
-          </form>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-10 gap-14">
-          <div>
-            <Logo />
-            <div className="dark:text-gray-400">
-              <p className="mt-6">Bihar, India</p>
-
-              <a href="mailto:iemafzalhassan@gmail.com" className="block mt-3">
-                iemafzalhassan@gmail.com
-              </a>
-              <a href="tel:+91 9400344657" className="block mt-1">
-                +91 9400344657
-              </a>
-
-              <div className="flex flex-wrap gap-3 items-center mt-4">
-                <Button
-                  variant="outline"
-                  className="rounded-full h-10 w-10 hover:bg-primary hover:text-white p-0"
-                  asChild
-                >
-                  <a
-                    href="https://github.com/iemafzalhassan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaGithub />
-                  </a>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="rounded-full h-10 w-10 hover:bg-primary hover:text-white p-0"
-                  asChild
-                >
-                  <a
-                    href="https://twitter.com/iemafzalhassan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaTwitter />
-                  </a>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="rounded-full h-10 w-10 hover:bg-primary hover:text-white p-0"
-                  asChild
-                >
-                  <a
-                    href="https://www.linkedin.com/in/iemafzalhassan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaLinkedinIn />
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-xl font-semibold">Explore</h4>
-            <ul className="mt-6 dark:text-gray-300 [&>li]:mb-3">
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"/shops"}
-                >
-                  Shops
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"/offers"}
-                >
-                  Offers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Flash Deals
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Coupon
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xl font-semibold">Customer Service</h4>
-            <ul className="mt-6 dark:text-gray-300 [&>li]:mb-3">
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  FAQ & Helps
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Vendor Refund Policies
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Customer Refund Policies
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xl font-semibold">Our Information</h4>
-            <ul className="mt-6 dark:text-gray-300 [&>li]:mb-3">
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Manufacturers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Privacy policies
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"#"}
-                >
-                  Terms & conditions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:underline hover:text-primary transition-all duration-300"
-                  href={"/contact"}
-                >
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <footer className="mt-auto border-t border-border bg-background">
+      {/* Assurance strip */}
+      <div className="border-b border-border bg-secondary">
+        <ul className="es-container grid gap-4 py-6 sm:grid-cols-3">
+          {assurances.map(({ Icon, title, text }) => (
+            <li key={title} className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-card">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold">{title}</span>
+                <span className="block text-sm text-foreground/70">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="mt-4 pt-8 border-t border-gray-200 dark:border-gray-700">
-        <div className="container text-center text-sm text-gray-500 dark:text-gray-400">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            Made with{" "}
-            <span className="inline-block animate-heartbeat">
-              <svg
-                className="w-5 h-5 text-red-500 hover:text-primary transition-all duration-500"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>{" "}
-            by{" "}
+      <div className="es-container grid grid-cols-2 gap-10 py-12 md:grid-cols-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Everyday essentials from eight specialist shops, with one cart and
+            one checkout.
+          </p>
+        </div>
+
+        <FooterColumn
+          title="Shop"
+          links={STOREFRONT_SHOPS.slice(0, 5).map((s) => ({
+            title: s.label,
+            url: `/shops/${s.slug}`,
+          }))}
+        />
+        <FooterColumn title="Account" links={accountLinks} />
+        <FooterColumn title="Help" links={helpLinks} />
+      </div>
+
+      <div className="border-t border-border">
+        <div className="es-container flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} EasyShop. All rights reserved.</p>
+          <p>
+            Based on the open-source{" "}
             <a
-              href="https://iemafzalhassan.tech"
+              href="https://github.com/iemafzalhassan/EasyShop"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium hover:text-primary transition-all duration-300 hover:underline decoration-primary decoration-2 underline-offset-4"
+              className="font-medium text-foreground/80 underline-offset-4 hover:underline"
             >
-              Md. Afzal Hassan Ehsani
-            </a>
-          </div>
-          
-          <div className="flex items-center justify-center gap-2 text-xs">
-            <span className="font-medium">{"\u00A9"}</span> {new Date().getFullYear()} All Rights Reserved •{" "}
-            <span className="text-gray-600 dark:text-gray-300">
-              Released under MIT License for Educational Purposes
-            </span>
-          </div>
+              EasyShop project
+            </a>{" "}
+            by Md. Afzal Hassan Ehsani, released under the MIT License.
+          </p>
         </div>
       </div>
     </footer>

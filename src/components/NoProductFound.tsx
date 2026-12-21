@@ -1,10 +1,18 @@
-import React from "react";
+import StateMessage from "./StateMessage";
 
-const NoProductFound = () => {
+type NoProductFoundProps = {
+  /** Link that clears search/filters for the current shop. */
+  resetHref?: string;
+};
+
+const NoProductFound = ({ resetHref = "/shops" }: NoProductFoundProps) => {
   return (
-    <div className="flex justify-center items-center text-center h-full text-2xl font-semibold min-h-screen">
-      No products found!
-    </div>
+    <StateMessage
+      className="mt-6"
+      title="No products found"
+      description="Try a different search term or remove some filters."
+      action={{ label: "Clear search and filters", href: resetHref }}
+    />
   );
 };
 

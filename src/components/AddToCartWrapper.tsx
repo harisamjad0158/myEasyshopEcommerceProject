@@ -11,8 +11,7 @@ import {
 import { useAppSelector } from "@/lib/hooks";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FaShoppingCart } from "react-icons/fa";
-import { PiBasketFill } from "react-icons/pi";
+import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { Button } from "./ui/button";
 
@@ -107,118 +106,78 @@ const AddToCartBtnWrapper = ({
     }
   }, [selectedColor, selectedSize, product.shop_category]);
 
-  // counter component
-  const Counter = () => (
-    <div className="flex w-full sm:w-auto relative z-10 items-center bg-background rounded-lg overflow-hidden border">
-      <Button
+  // counter component (shown once the product is in the cart)
+  const counter = (
+    <div
+      className="relative z-10 flex h-10 w-full items-center overflow-hidden rounded-lg border border-input bg-background sm:w-auto"
+      role="group"
+      aria-label={`Quantity of ${product.title} in cart`}
+    >
+      <button
         type="button"
-        variant="outline"
-        className="h-9 w-9 rounded-none border-none"
+        className="flex h-full w-10 items-center justify-center text-foreground transition-colors hover:bg-secondary"
+        aria-label="Decrease quantity"
         onClick={() => dispatch(decrementAmount(product._id))}
       >
-        -
-      </Button>
-      <span className="px-3 flex-1 text-center">{addedItem?.amount}</span>
-      <Button
+        <Minus className="h-4 w-4" aria-hidden="true" />
+      </button>
+      <span
+        className="min-w-8 flex-1 text-center text-sm font-semibold tabular-nums"
+        aria-live="polite"
+      >
+        {addedItem?.amount}
+      </span>
+      <button
         type="button"
-        variant="outline"
-        className="h-9 w-9 rounded-none border-none"
+        className="flex h-full w-10 items-center justify-center text-foreground transition-colors hover:bg-secondary"
+        aria-label="Increase quantity"
         onClick={() => dispatch(incrementAmount(product._id))}
       >
-        +
-      </Button>
+        <Plus className="h-4 w-4" aria-hidden="true" />
+      </button>
     </div>
   );
 
+  // Product details page: large primary button.
+  if (btnStyle === "withoutCounter") {
+    return (
+      <Button
+        className="h-12 flex-1 px-6 text-base sm:flex-none"
+        type="button"
+        onClick={() => handleAddToCart(true)}
+        disabled={disableBtn}
+        data-testid="pdp-add-to-cart"
+      >
+        {addedItem ? (
+          <Check className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+        )}
+        <span>{addedItem ? "Added to cart" : "Add to cart"}</span>
+      </Button>
+    );
+  }
+
+  // Product cards (style-1 … style-4 share one consistent design).
+  if (addedItem) return counter;
+
+  const needsOptions = product.shop_category === "clothing" && disableBtn;
   return (
-    <>
-      {btnStyle === "withoutCounter" && (
-        <Button
-          className="flex gap-2 items-center w-fit px-5 text-sm sm:basis-1/2 sm:w-auto sm:text-base"
-          type="button"
-          onClick={() => handleAddToCart(true)}
-          disabled={disableBtn}
-        >
-          <span className="text-lg">
-            <FaShoppingCart />
-          </span>
-          <span>{addedItem ? "Added" : "Add to cart"}</span>
-        </Button>
-      )}
-
-      {btnStyle === "style-1" && (
-        <>
-          {!addedItem ? (
-            <Button
-              className="w-full flex gap-2 items-center text-xs sm:text-base relative z-10"
-              type="button"
-              onClick={() => handleAddToCart(false)}
-            >
-              <span className="text-lg">
-                <FaShoppingCart />
-              </span>
-              <span>Add To Cart</span>
-            </Button>
-          ) : (
-            <Counter />
-          )}
-        </>
-      )}
-
-      {btnStyle === "style-2" && (
-        <>
-          {!addedItem ? (
-            <Button
-              type="button"
-              className="bg-transparent border-input text-primary flex gap-2 items-center rounded-3xl hover:bg-primary hover:text-white text-xs sm:text-base w-full sm:w-auto relative z-10"
-              onClick={() => handleAddToCart(false)}
-            >
-              <span className="text-xl">
-                <PiBasketFill />
-              </span>
-              <span>Cart</span>
-            </Button>
-          ) : (
-            <Counter />
-          )}
-        </>
-      )}
-
-      {btnStyle === "style-3" && (
-        <>
-          {!addedItem ? (
-            <Button
-              className="hover:bg-primary hover:text-white"
-              type="button"
-              variant="outline"
-              title="Add to cart"
-              onClick={() => handleAddToCart(false)}
-            >
-              <span className="text-sm sm:text-base">Add To Cart</span>
-            </Button>
-          ) : (
-            <Counter />
-          )}
-        </>
-      )}
-      {btnStyle === "style-4" && (
-        <>
-          {!addedItem ? (
-            <Button
-              className="h-8 w-full sm:w-8 hover:bg-primary hover:text-white"
-              type="button"
-              variant="outline"
-              title="Add to cart"
-              onClick={() => handleAddToCart(false)}
-            >
-              <span className="text-lg">+</span>
-            </Button>
-          ) : (
-            <Counter />
-          )}
-        </>
-      )}
-    </>
+    <Button
+      className="relative z-10 h-10 w-full"
+      variant={btnStyle === "style-1" ? "default" : "outline"}
+      type="button"
+      onClick={() => handleAddToCart(false)}
+      aria-label={
+        needsOptions
+          ? `Choose options for ${product.title}`
+          : `Add ${product.title} to cart`
+      }
+      data-testid="card-add-to-cart"
+    >
+      <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+      <span>{needsOptions ? "Choose options" : "Add to cart"}</span>
+    </Button>
   );
 };
 

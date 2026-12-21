@@ -122,7 +122,7 @@ describe("Checkout order summary", () => {
   });
 
   it("explains when a cart product no longer exists, without posting the order", async () => {
-    const fetchMock = vi.fn(async (_url: string) => new Response("{}", { status: 404 }));
+    const fetchMock = vi.fn<(url: string) => Promise<Response>>(async () => new Response("{}", { status: 404 }));
     vi.stubGlobal("fetch", fetchMock);
     renderSummary(address, address);
     fireEvent.click(screen.getByTestId("payment-cod"));

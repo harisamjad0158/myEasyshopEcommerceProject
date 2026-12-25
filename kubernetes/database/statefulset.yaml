@@ -1,0 +1,191 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: easyshop-mongodb
+  namespace: easyshop
+  labels:
+    app.kubernetes.io/name: easyshop-mongodb
+    app.kubernetes.io/managed-by: easyshop-stage64
+spec:
+  serviceName: easyshop-mongodb-headless
+  replicas: 1
+  revisionHistoryLimit: 3
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: easyshop-mongodb
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: easyshop-mongodb
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: easyshop-mongodb
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: prepare-runtime
+          image: acreasyshop1d6f00be6344.azurecr.io/easyshop/mongodb@sha256:bf2b4486776a20446de35899b553c0e655b373312a979d6096a25d79db013cd1
+          command:
+            - /bin/bash
+            - -ec
+          args:
+            - |
+              test "$(id -u)" = "999"
+              test -s /mnt/secrets/mongodb-root-password
+              test -s /mnt/secrets/mongodb-app-password
+              test -s /mnt/secrets/mongodb-replica-keyfile
+              test -w /data/db
+              umask 077
+              cp /mnt/secrets/mongodb-replica-keyfile /runtime-keyfile/keyfile
+              chmod 0400 /runtime-keyfile/keyfile
+              test "$(stat -c %a /runtime-keyfile/keyfile)" = "400"
+              mongod --version >/dev/null
+              mongosh --version >/dev/null
+              echo "Secure runtime preparation: PASS"
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data/db
+            - name: keyvault-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
+            - name: runtime-keyfile
+              mountPath: /runtime-keyfile
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: mongodb
+          image: acreasyshop1d6f00be6344.azurecr.io/easyshop/mongodb@sha256:bf2b4486776a20446de35899b553c0e655b373312a979d6096a25d79db013cd1
+          imagePullPolicy: IfNotPresent
+          command:
+            - mongod
+          args:
+            - --replSet
+            - rs0
+            - --bind_ip_all
+            - --port
+            - "27017"
+            - --dbpath
+            - /data/db
+            - --auth
+            - --keyFile
+            - /runtime-keyfile/keyfile
+            - --wiredTigerCacheSizeGB
+            - "0.25"
+          env:
+            - name: HOME
+              value: /tmp
+          ports:
+            - name: mongodb
+              containerPort: 27017
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          startupProbe:
+            exec:
+              command:
+                - mongosh
+                - --quiet
+                - --norc
+                - mongodb://127.0.0.1:27017/?directConnection=true
+                - --eval
+                - "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"
+            periodSeconds: 5
+            timeoutSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - mongosh
+                - --quiet
+                - --norc
+                - mongodb://127.0.0.1:27017/?directConnection=true
+                - --eval
+                - "quit(db.hello().isWritablePrimary ? 0 : 1)"
+            periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            exec:
+              command:
+                - mongosh
+                - --quiet
+                - --norc
+                - mongodb://127.0.0.1:27017/?directConnection=true
+                - --eval
+                - "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data/db
+            - name: keyvault-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
+            - name: runtime-keyfile
+              mountPath: /runtime-keyfile
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: keyvault-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: easyshop-mongodb-secrets
+        - name: runtime-keyfile
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app.kubernetes.io/managed-by: easyshop-stage64
+          app.kubernetes.io/name: easyshop-mongodb
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: managed-csi
+        resources:
+          requests:
+            storage: 10Gi

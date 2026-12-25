@@ -1,4 +1,9 @@
 resource "azurerm_kubernetes_cluster" "this" {
+  key_vault_secrets_provider {
+    secret_rotation_enabled  = true
+    secret_rotation_interval = "2m"
+  }
+
   name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name

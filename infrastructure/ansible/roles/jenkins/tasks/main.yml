@@ -1,0 +1,117 @@
+---
+- name: Install Java 21 and font dependencies
+  ansible.builtin.apt:
+    name:
+      - openjdk-21-jre
+      - fontconfig
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create APT keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Download official Jenkins signing key
+  ansible.builtin.get_url:
+    url: https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+    dest: /etc/apt/keyrings/jenkins-keyring.asc
+    owner: root
+    group: root
+    mode: '0644'
+    validate_certs: true
+
+- name: Inspect Jenkins signing key
+  ansible.builtin.command:
+    argv:
+      - gpg
+      - --batch
+      - --show-keys
+      - --with-colons
+      - /etc/apt/keyrings/jenkins-keyring.asc
+  register: jenkins_key
+  changed_when: false
+
+- name: Verify primary signing key fingerprint
+  ansible.builtin.assert:
+    that:
+      - >-
+        (jenkins_key.stdout_lines |
+        select('match', '^fpr:') |
+        first).split(':')[9]
+        == jenkins_signing_key_fingerprint
+      - >-
+        (jenkins_key.stdout_lines |
+        select('match', '^pub:') |
+        list | length) == 1
+    fail_msg: Jenkins repository signing key mismatch
+
+- name: Configure official Jenkins LTS repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/jenkins.list
+    content: |
+      deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/
+    owner: root
+    group: root
+    mode: '0644'
+  register: jenkins_repository
+
+- name: Refresh APT metadata when repository changes
+  ansible.builtin.apt:
+    update_cache: true
+  when: jenkins_repository.changed
+
+- name: Create Jenkins systemd override directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/jenkins.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Restrict Jenkins to loopback
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/jenkins.service.d/override.conf
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      [Service]
+      Environment="JENKINS_PORT={{ jenkins_port }}"
+      Environment="JENKINS_LISTEN_ADDRESS={{ jenkins_listen_address }}"
+      Environment="JAVA_OPTS=-Djava.awt.headless=true -Xms512m -Xmx2048m"
+  notify: Restart Jenkins
+
+- name: Install pinned Jenkins LTS package
+  ansible.builtin.apt:
+    name: "jenkins={{ jenkins_version }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+    policy_rc_d: 101
+
+- name: Enable and start Jenkins
+  ansible.builtin.systemd:
+    name: jenkins
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Apply pending service configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for Jenkins HTTP endpoint
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ jenkins_port }}/login"
+    status_code: [200, 403]
+    return_content: false
+    timeout: 10
+  register: jenkins_http
+  until: jenkins_http.status | default(0) in [200, 403]
+  retries: 30
+  delay: 5
+  changed_when: false

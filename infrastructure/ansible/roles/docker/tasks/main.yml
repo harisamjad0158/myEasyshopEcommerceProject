@@ -1,0 +1,85 @@
+---
+- name: Ensure APT keyring directory exists
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Download official Docker signing key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    owner: root
+    group: root
+    mode: '0644'
+    validate_certs: true
+
+- name: Inspect Docker signing key
+  ansible.builtin.command:
+    argv:
+      - gpg
+      - --batch
+      - --show-keys
+      - --with-colons
+      - /etc/apt/keyrings/docker.asc
+  register: docker_key
+  changed_when: false
+
+- name: Verify Docker signing key fingerprint
+  ansible.builtin.assert:
+    that:
+      - >-
+        (docker_key.stdout_lines |
+        select('match', '^fpr:') |
+        first).split(':')[9]
+        == '9DC858229FC7DD38854AE2D88D81803C0EBFCD88'
+      - >-
+        (docker_key.stdout_lines |
+        select('match', '^pub:') |
+        list | length) == 1
+
+- name: Configure official Docker repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/docker.sources
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      Types: deb
+      URIs: https://download.docker.com/linux/ubuntu
+      Suites: noble
+      Components: stable
+      Architectures: amd64
+      Signed-By: /etc/apt/keyrings/docker.asc
+  register: docker_repository
+
+- name: Refresh Docker repository metadata
+  ansible.builtin.apt:
+    update_cache: true
+  when: docker_repository.changed
+
+- name: Install Docker build environment
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Enable containerd
+  ansible.builtin.systemd:
+    name: containerd
+    enabled: true
+    state: started
+
+- name: Enable Docker Engine
+  ansible.builtin.systemd:
+    name: docker
+    enabled: true
+    state: started

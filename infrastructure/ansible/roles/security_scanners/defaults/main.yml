@@ -1,0 +1,6 @@
+---
+trivy_version: "0.77.0"
+gitleaks_version: "8.30.1"
+
+scanner_download_dir: /opt/easyshop-ci/scanners
+scanner_install_dir: /usr/local/bin

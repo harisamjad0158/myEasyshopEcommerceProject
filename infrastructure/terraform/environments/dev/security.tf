@@ -64,14 +64,7 @@ resource "azurerm_role_assignment" "aks_kubelet_operator" {
   skip_service_principal_aad_check = true
 }
 
-resource "azurerm_role_assignment" "workload_secrets" {
-  scope                = module.key_vault.id
-  role_definition_name = "Key Vault Secrets User"
-  principal_id         = module.workload_identity.principal_id
-  principal_type       = "ServicePrincipal"
 
-  skip_service_principal_aad_check = true
-}
 
 resource "azurerm_role_assignment" "administrator_secrets" {
   scope                = module.key_vault.id

@@ -1,0 +1,107 @@
+---
+- name: Create security scanner download directory
+  ansible.builtin.file:
+    path: "{{ scanner_download_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Download and verify Trivy release
+  ansible.builtin.get_url:
+    url: >-
+      https://github.com/aquasecurity/trivy/releases/download/v{{ trivy_version }}/trivy_{{ trivy_version }}_Linux-64bit.tar.gz
+    dest: >-
+      {{ scanner_download_dir }}/trivy_{{ trivy_version }}_Linux-64bit.tar.gz
+    checksum: >-
+      sha256:https://github.com/aquasecurity/trivy/releases/download/v{{ trivy_version }}/trivy_{{ trivy_version }}_checksums.txt
+    owner: root
+    group: root
+    mode: '0644'
+    timeout: 120
+    validate_certs: true
+
+- name: Download and verify Gitleaks release
+  ansible.builtin.get_url:
+    url: >-
+      https://github.com/gitleaks/gitleaks/releases/download/v{{ gitleaks_version }}/gitleaks_{{ gitleaks_version }}_linux_x64.tar.gz
+    dest: >-
+      {{ scanner_download_dir }}/gitleaks_{{ gitleaks_version }}_linux_x64.tar.gz
+    checksum: >-
+      sha256:https://github.com/gitleaks/gitleaks/releases/download/v{{ gitleaks_version }}/gitleaks_{{ gitleaks_version }}_checksums.txt
+    owner: root
+    group: root
+    mode: '0644'
+    timeout: 120
+    validate_certs: true
+
+- name: Create version-specific extraction directories
+  ansible.builtin.file:
+    path: "{{ scanner_download_dir }}/{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - "trivy-{{ trivy_version }}"
+    - "gitleaks-{{ gitleaks_version }}"
+
+- name: Extract verified Trivy binary
+  ansible.builtin.unarchive:
+    src: >-
+      {{ scanner_download_dir }}/trivy_{{ trivy_version }}_Linux-64bit.tar.gz
+    dest: "{{ scanner_download_dir }}/trivy-{{ trivy_version }}"
+    remote_src: true
+    include:
+      - trivy
+    creates: "{{ scanner_download_dir }}/trivy-{{ trivy_version }}/trivy"
+
+- name: Extract verified Gitleaks binary
+  ansible.builtin.unarchive:
+    src: >-
+      {{ scanner_download_dir }}/gitleaks_{{ gitleaks_version }}_linux_x64.tar.gz
+    dest: "{{ scanner_download_dir }}/gitleaks-{{ gitleaks_version }}"
+    remote_src: true
+    include:
+      - gitleaks
+    creates: "{{ scanner_download_dir }}/gitleaks-{{ gitleaks_version }}/gitleaks"
+
+- name: Install Trivy executable
+  ansible.builtin.copy:
+    src: "{{ scanner_download_dir }}/trivy-{{ trivy_version }}/trivy"
+    dest: "{{ scanner_install_dir }}/trivy"
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Install Gitleaks executable
+  ansible.builtin.copy:
+    src: "{{ scanner_download_dir }}/gitleaks-{{ gitleaks_version }}/gitleaks"
+    dest: "{{ scanner_install_dir }}/gitleaks"
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Verify installed Trivy version
+  ansible.builtin.command:
+    argv:
+      - /usr/local/bin/trivy
+      - --version
+  register: trivy_result
+  changed_when: false
+
+- name: Verify installed Gitleaks version
+  ansible.builtin.command:
+    argv:
+      - /usr/local/bin/gitleaks
+      - version
+  register: gitleaks_result
+  changed_when: false
+
+- name: Validate pinned scanner versions
+  ansible.builtin.assert:
+    that:
+      - "'Version: ' + trivy_version in trivy_result.stdout"
+      - gitleaks_version in gitleaks_result.stdout

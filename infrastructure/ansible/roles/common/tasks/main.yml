@@ -1,0 +1,43 @@
+---
+- name: Install essential CI server packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - git
+      - gnupg
+      - jq
+      - unzip
+      - zip
+      - rsync
+      - python3
+      - python3-venv
+      - python3-pip
+      - openssh-client
+      - build-essential
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create CI tools directory
+  ansible.builtin.file:
+    path: /opt/easyshop-ci
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Create CI evidence directory
+  ansible.builtin.file:
+    path: /var/log/easyshop-ci
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Verify supported operating system
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] == 'Ubuntu'
+      - ansible_facts['distribution_version'] == '24.04'
+    fail_msg: Unsupported Jenkins server operating system

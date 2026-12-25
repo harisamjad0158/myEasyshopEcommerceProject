@@ -1,0 +1,5 @@
+---
+jenkins_version: "2.580.3"
+jenkins_port: 8080
+jenkins_listen_address: "127.0.0.1"
+jenkins_signing_key_fingerprint: "5E386EADB55F01504CAE8BCF7198F4B714ABFC68" # public key fingerprint, not a secret; gitleaks:allow

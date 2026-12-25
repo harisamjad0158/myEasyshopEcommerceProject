@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: easyshop-mongodb
+  namespace: easyshop
+  annotations:
+    azure.workload.identity/client-id: "eadb62b3-2386-4637-ac26-852e46bbfca6"
+    azure.workload.identity/tenant-id: "44403e73-6b1f-4cc3-b67a-7eeac3be4daa"
+automountServiceAccountToken: false

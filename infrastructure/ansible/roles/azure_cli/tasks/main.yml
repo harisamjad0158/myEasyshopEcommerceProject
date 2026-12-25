@@ -1,0 +1,54 @@
+---
+- name: Download Microsoft repository signing key
+  ansible.builtin.get_url:
+    url: https://packages.microsoft.com/keys/microsoft.asc
+    dest: /etc/apt/keyrings/microsoft-azure-cli.asc
+    owner: root
+    group: root
+    mode: '0644'
+    validate_certs: true
+
+- name: Inspect Microsoft signing key
+  ansible.builtin.command:
+    argv:
+      - gpg
+      - --batch
+      - --show-keys
+      - --with-colons
+      - /etc/apt/keyrings/microsoft-azure-cli.asc
+  register: microsoft_key
+  changed_when: false
+
+- name: Display Microsoft public signing key fingerprint
+  ansible.builtin.debug:
+    msg: >-
+      {{ microsoft_key.stdout_lines |
+      select('match', '^fpr:') |
+      list }}
+
+- name: Configure official Azure CLI repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/azure-cli.sources
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      Types: deb
+      URIs: https://packages.microsoft.com/repos/azure-cli/
+      Suites: noble
+      Components: main
+      Architectures: amd64
+      Signed-By: /etc/apt/keyrings/microsoft-azure-cli.asc
+  register: azure_repository
+
+- name: Refresh Azure CLI repository metadata
+  ansible.builtin.apt:
+    update_cache: true
+  when: azure_repository.changed
+
+- name: Install Azure CLI
+  ansible.builtin.apt:
+    name: azure-cli
+    state: present
+    update_cache: true
+    cache_valid_time: 3600

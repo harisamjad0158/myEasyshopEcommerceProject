@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: easyshop-mongodb-headless
+  namespace: easyshop
+  labels:
+    app.kubernetes.io/managed-by: easyshop-stage64
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: easyshop-mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: mongodb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: easyshop-mongodb
+  namespace: easyshop
+  labels:
+    app.kubernetes.io/managed-by: easyshop-stage64
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: easyshop-mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: mongodb

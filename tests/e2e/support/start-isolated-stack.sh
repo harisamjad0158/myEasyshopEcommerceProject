@@ -2,19 +2,19 @@
 # Starts two isolated test servers of an image, never the shop on port 3100:
 #   3200 with a PayPal stand-in, 3201 without PayPal.
 #   tests/e2e/support/start-isolated-stack.sh <image-tag> <container-prefix>
-# Needs the containers easyshop-isolated-mongo and claude-fake-paypal on the
+# Needs the containers easyshop-isolated-mongo and easyshop-fake-paypal on the
 # network easyshop-isolated-test. The JWT secret is random for every start.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 TAG=$1; PREFIX=$2
-CERTS=$(docker inspect claude-fake-paypal --format '{{range .Mounts}}{{if eq .Destination "/certs"}}{{.Source}}{{end}}{{end}}')
+CERTS=$(docker inspect easyshop-fake-paypal --format '{{range .Mounts}}{{if eq .Destination "/certs"}}{{.Source}}{{end}}{{end}}')
 if [ ! -f "$CERTS/cert.pem" ]; then
   mkdir -p "$CERTS"
   # Throwaway certificate, only trusted by the test server on 3200.
   openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=api-m.sandbox.paypal.com" \
     -addext "subjectAltName=DNS:api-m.sandbox.paypal.com" -keyout "$CERTS/key.pem" -out "$CERTS/cert.pem" 2>/dev/null
 fi
-docker start easyshop-isolated-mongo claude-fake-paypal >/dev/null
+docker start easyshop-isolated-mongo easyshop-fake-paypal >/dev/null
 start() {
   local name=$1 port=$2; shift 2
   local secret; secret=$(node -e "process.stdout.write(require('crypto').randomBytes(48).toString('base64url'))")

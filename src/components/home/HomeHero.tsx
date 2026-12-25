@@ -42,7 +42,7 @@ const HomeHero = () => {
                 {t("Your Everyday Needs, Just a Click Away.")}
               </h1>
               <p className="mt-4 max-w-md text-base text-foreground/75">
-                {t("Enjoy flexible payment options! Pay securely with PayPal or Klarna, or choose Cash on Delivery.")}
+                {t("Pay with Cash on Delivery when your order arrives.")}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link

@@ -124,10 +124,13 @@ for (const [name, phone] of Object.entries(phones)) {
       await panel.getByText("Price (High to Low)").tap();
       await expect(page).toHaveURL(/sort=price&order=desc/);
       await expect(panel).toHaveCount(0);
-      const prices = (await page.getByTestId("product-card").locator("p span.text-base").allTextContents())
-        .map((p) => Number(p.replace("$", "")));
-      expect(prices.length).toBeGreaterThan(1);
-      expect(prices).toEqual([...prices].sort((a, b) => b - a));
+      // The sorted products replace loading placeholders, so wait for them.
+      await expect(async () => {
+        const prices = (await page.getByTestId("product-card").locator("p span.text-base").allTextContents())
+          .map((p) => Number(p.replace("$", "")));
+        expect(prices.length).toBeGreaterThan(1);
+        expect(prices).toEqual([...prices].sort((a, b) => b - a));
+      }).toPass({ timeout: 10_000 });
     });
 
     test("clothing size, cart drawer, addresses and cash on delivery", async ({ page }) => {

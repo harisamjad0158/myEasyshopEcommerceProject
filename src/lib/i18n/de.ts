@@ -336,7 +336,7 @@ export const DE = new Map<string, string>([
   ["Shop by category", "Nach Kategorie einkaufen"],
   ["Welcome to EasyShop", "Willkommen bei EasyShop"],
   ["Your Everyday Needs, Just a Click Away.", "Alles für Ihren Alltag, nur einen Klick entfernt."],
-  ["Enjoy flexible payment options! Pay securely with PayPal or Klarna, or choose Cash on Delivery.", "Bezahlen Sie flexibel! Sicher mit PayPal oder Klarna, oder wählen Sie Barzahlung bei Lieferung."],
+  ["Pay with Cash on Delivery when your order arrives.", "Zahlen Sie bar bei Lieferung, sobald Ihre Bestellung ankommt."],
   ["Shop phones & gadgets", "Handys & Gadgets kaufen"],
   ["See all shops", "Alle Shops ansehen"],
   ["Not sure what to buy? Ask us on WhatsApp", "Noch unsicher? Fragen Sie uns auf WhatsApp"],

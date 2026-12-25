@@ -9,7 +9,7 @@ test.describe("Storefront browsing", () => {
     await expect(page.getByRole("search", { name: "Product search" }).first()).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your Everyday Needs, Just a Click Away.");
     await expect(
-      page.getByText("Enjoy flexible payment options! Pay securely with PayPal or Klarna, or choose Cash on Delivery.")
+      page.getByText("Pay with Cash on Delivery when your order arrives.")
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Shop by category" })).toBeVisible();
     const best = page.getByTestId("most-selling");

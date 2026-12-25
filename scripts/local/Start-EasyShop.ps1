@@ -24,7 +24,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Image = 'easyshop-azure:1.0.5-phasec-rc9',
+  [string]$Image = 'easyshop-azure:1.0.5-phasec-rc10',
   [string]$ContainerName = 'easyshop-electronics',
   [int]$Port = 3100,
   [string]$Network = 'easyshop-azure_easyshop-network',

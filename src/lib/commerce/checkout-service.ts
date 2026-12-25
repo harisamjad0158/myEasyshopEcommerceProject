@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { checkoutFingerprint } from '@/lib/commerce/idempotency';
+import { getPayPalConfig } from '@/lib/payments/paypal';
 import type { z } from 'zod';
 
 import Product from '@/lib/models/product';
@@ -8,6 +9,7 @@ import Cart from '@/lib/models/cart';
 
 import {
   checkoutSchema,
+  isSupportedPaymentMethod,
   moneySchema,
 } from '@/lib/validation/commerce';
 
@@ -51,10 +53,22 @@ export async function createCheckoutOrder(
     fingerprint: string;
   },
 ) {
-  if (input.paymentMethod !== 'cash on delivery') {
+  if (!isSupportedPaymentMethod(input.paymentMethod)) {
     throw new CheckoutError(
       'Unsupported payment method',
       400,
+    );
+  }
+
+  // A PayPal order reserves stock, so it is only accepted when PayPal can
+  // actually be used to pay for it.
+  if (
+    input.paymentMethod === 'paypal' &&
+    !getPayPalConfig()
+  ) {
+    throw new CheckoutError(
+      'PayPal is not available',
+      503,
     );
   }
 
@@ -88,6 +102,8 @@ export async function createCheckoutOrder(
         product: string;
         quantity: number;
         price: number;
+        size?: string;
+        color?: string;
       }[] = [];
 
       // Stable ordering reduces conflicting stock updates.
@@ -104,6 +120,18 @@ export async function createCheckoutOrder(
           throw new CheckoutError(
             'Product not found',
             404,
+          );
+        }
+
+        // Only a size this product is offered in can be ordered; a size or
+        // colour sent for a product without such options is ignored.
+        const size = product.sizes?.length ? item.size : undefined;
+        const color = product.colors?.length ? item.color : undefined;
+
+        if (size && !product.sizes?.includes(size)) {
+          throw new CheckoutError(
+            'Selected size is not available',
+            409,
           );
         }
 
@@ -152,6 +180,8 @@ export async function createCheckoutOrder(
           product: item.productId,
           quantity: item.quantity,
           price: price.data,
+          ...(size ? { size } : {}),
+          ...(color ? { color } : {}),
         });
       }
 

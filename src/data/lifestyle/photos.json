@@ -1,0 +1,116 @@
+{
+  "note": "Manufacturer product photos (official pages). Products not listed use their EasyShop illustration.",
+  "products": {
+    "007-first-light-ps5": {
+      "image": "/lifestyle/photos/007-first-light-ps5.webp",
+      "sourcePage": "https://www.playstation.com/de-de/games/007-first-light/",
+      "sourceImage": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1010/61681b0cacd2bd9c12339a6d90a0f870e1e97cce09b7c5b7.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    },
+    "canon-lide-300": {
+      "image": "/lifestyle/photos/canon-lide-300.webp",
+      "sourcePage": "https://www.canon.de/scanners/canoscan-lide-300/",
+      "sourceImage": "https://cdn.media.amplience.net/i/canon/canoscan_lide_300-frt_352cef0002d04826906c68da79a8a6f2",
+      "via": "pinned",
+      "fetchedAt": "2026-12-23"
+    },
+    "canon-lide-400": {
+      "image": "/lifestyle/photos/canon-lide-400.webp",
+      "sourcePage": "https://www.canon.de/scanners/canoscan-lide-400/",
+      "sourceImage": "https://cdn.media.amplience.net/i/canon/canoscan_lide_400-frt_22e6f58ecdf549179999eb66d6ee8f72",
+      "via": "pinned",
+      "fetchedAt": "2026-12-23"
+    },
+    "creative-pebble-v3": {
+      "image": "/lifestyle/photos/creative-pebble-v3.webp",
+      "sourcePage": "https://de.creative.com/p/speakers/creative-pebble-v3",
+      "sourceImage": "https://img.creative.com/images/products/hero/others/hero-creative-pebble-v3.jpg?width=800&height=800?width=1200&height=600",
+      "via": "og:image",
+      "fetchedAt": "2026-12-23"
+    },
+    "dior-sauvage": {
+      "image": "/lifestyle/photos/dior-sauvage.webp",
+      "sourcePage": "https://www.dior.com/en_int/beauty/products/sauvage-eau-de-toilette-Y0685240.html",
+      "sourceImage": "https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dwed941020/Y0685240/Y0685240_F068524009_E01_ZHC.jpg?sw=1800",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    },
+    "dualsense-charging-station": {
+      "image": "/lifestyle/photos/dualsense-charging-station.webp",
+      "extra": [
+        "/lifestyle/photos/dualsense-charging-station-2.webp",
+        "/lifestyle/photos/dualsense-charging-station-3.webp"
+      ],
+      "sourceExtra": [
+        "https://gmedia.playstation.com/is/image/SIEPDC/ChargingStation-Standalone-16x9-01-28feb26$en?$native--t$",
+        "https://gmedia.playstation.com/is/image/SIEPDC/ChargingStation-3D-16x9-01-28feb26$en?$native--t$"
+      ],
+      "sourcePage": "https://www.playstation.com/de-de/accessories/dualsense-charging-station/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/ChargingStation-DualSense-DualSenseEdge-Amber-1x1-01-28feb26$en?$native--t$",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    },
+    "dualsense-controller": {
+      "image": "/lifestyle/photos/dualsense-controller.webp",
+      "sourcePage": "https://www.playstation.com/de-de/accessories/dualsense-wireless-controller/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/dualsense-controller-product-thumbnail-01-en-14sep21?$facebook$",
+      "via": "og:image",
+      "fetchedAt": "2026-12-23"
+    },
+    "dualshock-4-controller": {
+      "image": "/lifestyle/photos/dualshock-4-controller.webp",
+      "sourcePage": "https://www.playstation.com/de-de/accessories/dualshock-4-wireless-controller/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/dualshock-controller-product-thumbnail-01-en-14sep21?$facebook$",
+      "via": "og:image",
+      "fetchedAt": "2026-12-23"
+    },
+    "logitech-mx-master-3s": {
+      "image": "/lifestyle/photos/logitech-mx-master-3s.webp",
+      "sourcePage": "https://www.logitech.com/de-de/products/mice/mx-master-3s.html",
+      "sourceImage": "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-graphite-new-1.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    },
+    "logitech-z207": {
+      "image": "/lifestyle/photos/logitech-z207.webp",
+      "extra": [
+        "/lifestyle/photos/logitech-z207-2.webp",
+        "/lifestyle/photos/logitech-z207-3.webp",
+        "/lifestyle/photos/logitech-z207-4.webp",
+        "/lifestyle/photos/logitech-z207-5.webp"
+      ],
+      "sourceExtra": [
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-2.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-3.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-4.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-5.png"
+      ],
+      "sourcePage": "https://www.logitech.com/de-de/products/speakers/z207-stereo-speakers-bluetooth.html",
+      "sourceImage": "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-1.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    },
+    "playstation-4": {
+      "image": "/lifestyle/photos/playstation-4.webp",
+      "sourcePage": "https://www.playstation.com/de-de/ps4/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/ps4-product-thumbnail-01-en-14sep21?$facebook$",
+      "via": "og:image",
+      "fetchedAt": "2026-12-23"
+    },
+    "playstation-5": {
+      "image": "/lifestyle/photos/playstation-5.webp",
+      "sourcePage": "https://www.playstation.com/de-de/ps5/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21?$facebook$",
+      "via": "og:image",
+      "fetchedAt": "2026-12-23"
+    },
+    "resident-evil-requiem-ps5": {
+      "image": "/lifestyle/photos/resident-evil-requiem-ps5.webp",
+      "sourcePage": "https://www.playstation.com/de-de/games/resident-evil-requiem/",
+      "sourceImage": "https://image.api.playstation.com/vulcan/ap/rnd/202512/1205/79661d7a2bdb9784749b4e57e1456ca89f7ac7bed8615aee.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-23"
+    }
+  }
+}

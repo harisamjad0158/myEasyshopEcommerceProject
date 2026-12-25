@@ -1,0 +1,315 @@
+{
+  "catalogVersion": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "note": "Popular gadgets per subcategory. Specifications are taken from the linked official manufacturer pages (only what those pages state). Prices and stock are demonstration values. Entries with \"reuse\" take their verified data and photo from the Mobiles & Electronics catalogue.",
+  "products": [
+    {
+      "id": "apple-iphone-17",
+      "subcategory": "mobiles",
+      "reuse": "apple-iphone-17"
+    },
+    {
+      "id": "samsung-galaxy-a57-5g",
+      "subcategory": "mobiles",
+      "reuse": "samsung-galaxy-a57-5g"
+    },
+    {
+      "id": "google-pixel-10a",
+      "subcategory": "mobiles",
+      "reuse": "google-pixel-10a"
+    },
+    {
+      "id": "apple-macbook-air-13-m5",
+      "subcategory": "laptops",
+      "title": "Apple MacBook Air 13\" (M5)",
+      "brand": "Apple",
+      "model": "MacBook Air 13\" (M5)",
+      "demoPrice": 1199,
+      "colors": [
+        "Himmelblau",
+        "Silber",
+        "Polarstern",
+        "Mitternacht"
+      ],
+      "specs": {
+        "Chip": "Apple M5, 10-core CPU, 8-core GPU (10-core GPU optional)",
+        "Memory": "16 GB unified memory (24 GB or 32 GB optional)",
+        "Storage": "512 GB SSD",
+        "Display": "13.6\" Liquid Retina (IPS), 2560 x 1664 at 224 ppi",
+        "Battery": "53.8 Wh; up to 18 h video streaming, up to 15 h wireless web",
+        "Ports": "MagSafe 3, two Thunderbolt 4 (USB-C), 3.5 mm headphone jack",
+        "Wireless": "Wi-Fi 7 (802.11be), Bluetooth 6",
+        "Camera": "12 MP Center Stage camera",
+        "Weight": "1.23 kg"
+      },
+      "sources": [
+        "https://www.apple.com/de/macbook-air/specs/"
+      ],
+      "photo": {
+        "page": "https://www.apple.com/de/shop/buy-mac/macbook-air"
+      }
+    },
+    {
+      "id": "apple-macbook-pro-14-m6",
+      "subcategory": "laptops",
+      "title": "Apple MacBook Pro 14\" (M6)",
+      "brand": "Apple",
+      "model": "MacBook Pro 14\" (M6)",
+      "demoPrice": 1799,
+      "colors": [
+        "Space Schwarz",
+        "Silber"
+      ],
+      "specs": {
+        "Chip": "Apple M6, 12-core CPU, 12-core GPU",
+        "Memory": "16 GB unified memory (24 GB or 32 GB optional)",
+        "Storage": "1 TB SSD (2 TB or 4 TB optional)",
+        "Display": "14.2\" Liquid Retina XDR, 3024 x 1964 at 254 ppi, ProMotion up to 120 Hz",
+        "Battery": "72.4 Wh; up to 24 h video streaming, up to 16 h wireless web",
+        "Ports": "MagSafe 3, Thunderbolt 4 (USB-C), HDMI, SDXC card slot, 3.5 mm headphone jack",
+        "Wireless": "Wi-Fi 7 (802.11be), Bluetooth 6",
+        "Weight": "1.55 kg"
+      },
+      "sources": [
+        "https://www.apple.com/de/macbook-pro/specs/"
+      ],
+      "photo": {
+        "page": "https://www.apple.com/de/shop/buy-mac/macbook-pro"
+      }
+    },
+    {
+      "id": "canon-eos-r50",
+      "subcategory": "cameras",
+      "title": "Canon EOS R50 (body)",
+      "brand": "Canon",
+      "model": "EOS R50",
+      "demoPrice": 699,
+      "colors": [
+        "Schwarz",
+        "Weiß"
+      ],
+      "specs": {
+        "Sensor": "APS-C CMOS (approx. 22.3 x 14.9 mm), 24.2 MP effective",
+        "Processor": "DIGIC X",
+        "Autofocus": "Dual Pixel CMOS AF II",
+        "Continuous shooting": "Up to 12 fps (mechanical / electronic 1st curtain), up to 15 fps (electronic shutter)",
+        "Video": "4K UHD up to 29.97p; Full HD up to 119.88p",
+        "Viewfinder": "0.39\" OLED electronic viewfinder",
+        "Screen": "2.95\" TFT touchscreen LCD, approx. 1.62 million dots",
+        "Connectivity": "Wi-Fi (2.4 GHz), Bluetooth 4.2",
+        "Battery": "LP-E17; approx. 440 shots with LCD (CIPA)",
+        "Weight": "Approx. 375 g with battery and card (black)",
+        "Mount": "Canon RF (RF and RF-S lenses)"
+      },
+      "sources": [
+        "https://www.canon.de/cameras/eos-r50/specifications/"
+      ],
+      "photo": {
+        "page": "https://www.canon.de/cameras/eos-r50/"
+      }
+    },
+    {
+      "id": "canon-eos-r100",
+      "subcategory": "cameras",
+      "title": "Canon EOS R100 (body)",
+      "brand": "Canon",
+      "model": "EOS R100",
+      "demoPrice": 449,
+      "specs": {
+        "Sensor": "APS-C CMOS (22.3 x 14.9 mm), approx. 24.1 MP effective",
+        "Processor": "DIGIC 8",
+        "Autofocus": "Dual Pixel CMOS AF",
+        "Continuous shooting": "Up to 6.5 fps (One-Shot AF), up to 3.5 fps (Servo AF)",
+        "Video": "4K UHD at 23.98 / 25 fps; Full HD up to 59.94 fps",
+        "Viewfinder": "0.39\" OLED electronic viewfinder",
+        "Connectivity": "Wi-Fi (2.4 GHz), Bluetooth 4.2",
+        "Battery": "LP-E17",
+        "Weight": "Approx. 356 g (body only)",
+        "Mount": "Canon RF (RF and RF-S lenses)",
+        "Screen": "3.0\" TFT LCD (3:2), approx. 1.04 million dots"
+      },
+      "sources": [
+        "https://www.canon.de/cameras/eos-r100/specifications/"
+      ],
+      "photo": {
+        "page": "https://www.canon.de/cameras/eos-r100/"
+      }
+    },
+    {
+      "id": "sony-playstation-5-1tb",
+      "subcategory": "console",
+      "title": "Sony PlayStation 5 Console (1 TB, Blu-ray disc drive)",
+      "brand": "Sony",
+      "model": "PS5 Console – 1 TB",
+      "demoPrice": 499,
+      "specs": {
+        "Storage": "1 TB ultra-fast SSD",
+        "Disc drive": "Blu-ray Disc drive; plays PS5 and PS4 games on disc",
+        "Graphics": "4K output, HDR, ray tracing in supported games",
+        "Controller": "DualSense with haptic feedback and adaptive triggers",
+        "Audio": "3D audio",
+        "Also available": "PS5 Digital Edition – 825 GB, without disc drive"
+      },
+      "sources": [
+        "https://www.playstation.com/de-de/ps5/"
+      ],
+      "photo": {
+        "page": "https://www.playstation.com/de-de/ps5/"
+      }
+    },
+    {
+      "id": "apple-airtag-2nd-gen",
+      "subcategory": "accessories",
+      "title": "Apple AirTag (2nd generation)",
+      "brand": "Apple",
+      "model": "AirTag (2. Generation)",
+      "demoPrice": 35,
+      "specs": {
+        "Finding": "Find My network via a secure Bluetooth signal; Bluetooth for nearby finding",
+        "Battery": "User-replaceable CR2032 coin cell; designed to last over a year",
+        "Water and dust": "IP67 (IEC 60529), up to 1 m for up to 30 minutes",
+        "Weight": "11.8 g"
+      },
+      "sources": [
+        "https://www.apple.com/de/airtag/"
+      ],
+      "photo": {
+        "page": "https://www.apple.com/de/airtag/"
+      }
+    },
+    {
+      "id": "samsung-magnet-wireless-charger-25w",
+      "subcategory": "accessories",
+      "reuse": "samsung-magnet-wireless-charger-25w"
+    },
+    {
+      "id": "sony-wh-1000xm6",
+      "subcategory": "headphones",
+      "title": "Sony WH-1000XM6 Wireless Noise Cancelling Headphones",
+      "brand": "Sony",
+      "model": "WH-1000XM6",
+      "demoPrice": 449,
+      "specs": {
+        "Type": "Over-ear, wireless",
+        "Noise cancelling": "Adaptive noise cancelling with next-generation processor and adaptive microphone system",
+        "Calls": "Beamforming microphones that isolate your voice",
+        "Connectivity": "LE Audio ready, low latency, Multipoint and Auto Switch",
+        "Design": "Foldable, wider headband, soft vegan leather"
+      },
+      "sources": [
+        "https://www.sony.de/headphones/products/wh-1000xm6"
+      ],
+      "photo": {
+        "page": "https://www.sony.de/headphones/products/wh-1000xm6"
+      }
+    },
+    {
+      "id": "sony-wf-1000xm5",
+      "subcategory": "headphones",
+      "title": "Sony WF-1000XM5 Wireless Noise Cancelling Earbuds",
+      "brand": "Sony",
+      "model": "WF-1000XM5",
+      "demoPrice": 299,
+      "specs": {
+        "Type": "In-ear, true wireless",
+        "Noise cancelling": "Two proprietary processors and two feedback microphones; real-time noise cancelling",
+        "Driver": "Dynamic Driver X",
+        "Fit": "Noise-isolating earbud tips",
+        "Water resistance": "Water-repellent"
+      },
+      "sources": [
+        "https://www.sony.de/headphones/products/wf-1000xm5"
+      ],
+      "photo": {
+        "page": "https://www.sony.de/headphones/products/wf-1000xm5"
+      }
+    },
+    {
+      "id": "tp-link-archer-ax55",
+      "subcategory": "routers",
+      "title": "TP-Link Archer AX55 AX3000 Wi-Fi 6 Router",
+      "brand": "TP-Link",
+      "model": "Archer AX55",
+      "demoPrice": 89,
+      "specs": {
+        "Wi-Fi": "AX3000 dual-band Wi-Fi 6",
+        "Ports": "Gigabit",
+        "Mesh": "EasyMesh and OneMesh support"
+      },
+      "sources": [
+        "https://www.tp-link.com/de/home-networking/wifi-router/archer-ax55/"
+      ],
+      "photo": {
+        "page": "https://www.tp-link.com/de/home-networking/wifi-router/archer-ax55/"
+      }
+    },
+    {
+      "id": "tp-link-deco-x50",
+      "subcategory": "routers",
+      "title": "TP-Link Deco X50 AX3000 Whole Home Mesh Wi-Fi 6 System",
+      "brand": "TP-Link",
+      "model": "Deco X50",
+      "demoPrice": 199,
+      "specs": {
+        "Wi-Fi": "AX3000 Wi-Fi 6 whole-home mesh system",
+        "Package": "Shown as a 2-pack on the official page"
+      },
+      "sources": [
+        "https://www.tp-link.com/de/home-networking/deco/deco-x50/"
+      ],
+      "photo": {
+        "page": "https://www.tp-link.com/de/home-networking/deco/deco-x50/"
+      }
+    },
+    {
+      "id": "apple-watch-series-12",
+      "subcategory": "watches",
+      "reuse": "apple-watch-series-12"
+    },
+    {
+      "id": "samsung-galaxy-watch9-40mm",
+      "subcategory": "watches",
+      "reuse": "samsung-galaxy-watch9-40mm"
+    },
+    {
+      "id": "apple-homepod-mini-2",
+      "subcategory": "soundboxes",
+      "title": "Apple HomePod mini 2",
+      "brand": "Apple",
+      "model": "HomePod mini 2",
+      "demoPrice": 109,
+      "specs": {
+        "Audio": "Full-range driver and two passive radiators; computational audio with real-time tuning",
+        "Microphones": "Three-microphone design for Siri",
+        "Multiroom": "AirPlay multiroom audio",
+        "Wireless": "Wi-Fi 6E (802.11ax), Bluetooth 6, Thread, Ultra Wideband chip",
+        "Weight": "335 g"
+      },
+      "sources": [
+        "https://www.apple.com/de/homepod-mini/specs/"
+      ],
+      "photo": {
+        "page": "https://www.apple.com/de/shop/buy-homepod/homepod-mini"
+      }
+    },
+    {
+      "id": "sony-ult-field-1",
+      "subcategory": "soundboxes",
+      "title": "Sony ULT FIELD 1 Portable Bluetooth Speaker",
+      "brand": "Sony",
+      "model": "ULT FIELD 1 (SRS-ULT10)",
+      "demoPrice": 129,
+      "specs": {
+        "Sound": "ULT POWER SOUND with boosted bass",
+        "Design": "Waterproof, dustproof and shockproof; multi-position strap",
+        "Use": "Portable, indoors and outdoors"
+      },
+      "sources": [
+        "https://www.sony.de/wireless-speakers/products/ult-field-1"
+      ],
+      "photo": {
+        "page": "https://www.sony.de/wireless-speakers/products/ult-field-1"
+      }
+    }
+  ]
+}

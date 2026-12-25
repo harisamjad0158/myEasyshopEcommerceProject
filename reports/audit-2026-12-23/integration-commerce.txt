@@ -1,0 +1,29 @@
+▶ EasyShop commerce integration
+  ✔ IT-19: Add product to shopping cart (21.3277ms)
+  ✔ IT-20: Cart uses authoritative price (8.8353ms)
+  ✔ IT-21: Update cart quantity (27.2486ms)
+  ✔ IT-22: Reject invalid cart quantity (6.0293ms)
+  ✔ IT-23: Reject insufficient cart inventory (14.4361ms)
+  ✔ IT-24: Reject missing checkout idempotency key (24.04ms)
+  ✔ IT-25: Reject invalid idempotency key (7.0463ms)
+  ✔ IT-26: Successful transactional checkout (29.1104ms)
+  ✔ IT-27: Inventory deducted exactly once (8.2724ms)
+  ✔ IT-28: Duplicate checkout returns same order (14.5661ms)
+  ✔ IT-29: Reject conflicting idempotency request (14.9029ms)
+  ✔ IT-30: Shopping cart cleared after checkout (6.3221ms)
+  ✔ IT-31: Cross-user order access rejected (8.6858ms)
+  ✔ IT-32: Cross-user cancellation rejected (8.5506ms)
+  ✔ IT-33: Failed checkout rolls back inventory (54.1293ms)
+  ✔ IT-34: Cancel customer order (13.7416ms)
+  ✔ IT-35: Cancellation restores inventory (6.3451ms)
+  ✔ IT-36: Repeat cancellation cannot inflate stock (17.0198ms)
+  ✔ IT-37: Cancelled order cannot be reopened (14.5232ms)
+✔ EasyShop commerce integration (599.4316ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695.3949

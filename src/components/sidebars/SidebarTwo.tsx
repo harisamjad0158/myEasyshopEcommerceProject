@@ -1,7 +1,8 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import categories from "@/data/categories.json";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, Variants, m } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -81,12 +82,13 @@ type CategoriesType = {
 }[];
 
 const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   const _categories: CategoriesType =
     Object.entries(categories.categories).find((c) =>
-      pathname.includes(c[0])
+      pathname.split("/")[2] === c[0]
     )?.[1] || [];
 
   return (
@@ -99,13 +101,13 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
               <span className="text-2xl">
                 <RiMenuFoldLine />
               </span>
-              <span>Categories</span>
+              <span>{t("Categories")}</span>
             </Button>
           </div>
 
           <AnimatePresence mode="wait">
             {open && (
-              <motion.div
+              <m.div
                 className={`fixed top-0 left-0 h-screen z-50 w-full`}
                 variants={ContainerVariants}
                 initial="hidden"
@@ -117,12 +119,12 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
                   onClick={() => setOpen(false)}
                 />
 
-                <motion.div
+                <m.div
                   variants={itemVariants}
                   className={`max-w-[300px] bg-background px-5 py-7 shadow-card-hover top-0 z-20 relative overflow-auto h-full w-full`}
                 >
                   <div className="flex justify-between items-center mb-3">
-                    <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Categories")}</h2>
                     <Button
                       type="button"
                       className="rounded-full h-10 w-10 p-0 text-xl hover:border-primary hover:text-brand-strong"
@@ -135,7 +137,7 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
 
                   <div className="grid grid-cols-2 gap-3">
                     {_categories.map((c) => (
-                      <motion.div variants={item} key={c.name}>
+                      <m.div variants={item} key={c.name}>
                         <Link
                           href={c.search_link}
                           className={`${
@@ -147,17 +149,17 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
                         >
                           <Image
                             src={c?.img || ""}
-                            alt={c.name}
+                            alt={t(c.name)}
                             width={50}
                             height={50}
                           />
-                          <p>{c.name}</p>
+                          <p>{t(c.name)}</p>
                         </Link>
-                      </motion.div>
+                      </m.div>
                     ))}
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>
         </>
@@ -170,7 +172,7 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
             <aside
               className={`w-[250px] rounded-xl border border-border bg-card p-5 overflow-auto max-h-[calc(100vh-170px)]`}
             >
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Categories</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">{t("Categories")}</h2>
               <div className="grid grid-cols-2 gap-3">
                 {_categories.map((item) => (
                   <Link
@@ -185,11 +187,11 @@ const SidebarTwo = ({ isMobile = false }: SidebarTwoProps) => {
                   >
                     <Image
                       src={item?.img || ""}
-                      alt={item.name}
+                      alt={t(item.name)}
                       width={50}
                       height={50}
                     />
-                    <p>{item.name}</p>
+                    <p>{t(item.name)}</p>
                   </Link>
                 ))}
               </div>

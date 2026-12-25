@@ -1,0 +1,2049 @@
+{
+  "catalogVersion": "2026-12-22",
+  "note": "Real product names with general descriptions only. Unbranded items are generic. Prices and stock are demonstration values; images are EasyShop illustrations.",
+  "products": [
+    {
+      "id": "dior-sauvage",
+      "shop": "perfume",
+      "categories": [
+        "men",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#1f2f4d"
+      },
+      "demoPrice": 109,
+      "title": "Dior Sauvage Eau de Toilette 100 ml",
+      "titleDe": "Dior Sauvage Eau de Toilette 100 ml",
+      "sizes": [],
+      "description": "Eau de toilette for men.",
+      "descriptionDe": "Eau de Toilette für Herren.",
+      "brand": "Dior"
+    },
+    {
+      "id": "armani-acqua-di-gio",
+      "shop": "perfume",
+      "categories": [
+        "men",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#a9cbd6"
+      },
+      "demoPrice": 95,
+      "title": "Giorgio Armani Acqua di Giò Eau de Toilette 100 ml",
+      "titleDe": "Giorgio Armani Acqua di Giò Eau de Toilette 100 ml",
+      "sizes": [],
+      "description": "Eau de toilette for men.",
+      "descriptionDe": "Eau de Toilette für Herren.",
+      "brand": "Giorgio Armani"
+    },
+    {
+      "id": "hugo-boss-bottled",
+      "shop": "perfume",
+      "categories": [
+        "men",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#c9a56a"
+      },
+      "demoPrice": 72,
+      "title": "BOSS Bottled Eau de Toilette 100 ml",
+      "titleDe": "BOSS Bottled Eau de Toilette 100 ml",
+      "sizes": [],
+      "description": "Eau de toilette for men.",
+      "descriptionDe": "Eau de Toilette für Herren.",
+      "brand": "Hugo Boss"
+    },
+    {
+      "id": "davidoff-cool-water",
+      "shop": "perfume",
+      "categories": [
+        "men",
+        "budget"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#2a72b8"
+      },
+      "demoPrice": 34,
+      "title": "Davidoff Cool Water Eau de Toilette 75 ml",
+      "titleDe": "Davidoff Cool Water Eau de Toilette 75 ml",
+      "sizes": [],
+      "description": "Eau de toilette for men in the lower price range.",
+      "descriptionDe": "Eau de Toilette für Herren in der günstigen Preisklasse.",
+      "brand": "Davidoff"
+    },
+    {
+      "id": "adidas-dynamic-pulse",
+      "shop": "perfume",
+      "categories": [
+        "men",
+        "budget"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#d9592f"
+      },
+      "demoPrice": 12,
+      "title": "adidas Dynamic Pulse Eau de Toilette 100 ml",
+      "titleDe": "adidas Dynamic Pulse Eau de Toilette 100 ml",
+      "sizes": [],
+      "description": "Eau de toilette for men in the lower price range.",
+      "descriptionDe": "Eau de Toilette für Herren in der günstigen Preisklasse.",
+      "brand": "adidas"
+    },
+    {
+      "id": "ysl-libre",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#d8a24a"
+      },
+      "demoPrice": 118,
+      "title": "Yves Saint Laurent Libre Eau de Parfum 50 ml",
+      "titleDe": "Yves Saint Laurent Libre Eau de Parfum 50 ml",
+      "sizes": [],
+      "description": "Eau de parfum for women.",
+      "descriptionDe": "Eau de Parfum für Damen.",
+      "brand": "Yves Saint Laurent"
+    },
+    {
+      "id": "lancome-la-vie-est-belle",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#efb7a8"
+      },
+      "demoPrice": 112,
+      "title": "Lancôme La Vie est Belle Eau de Parfum 50 ml",
+      "titleDe": "Lancôme La Vie est Belle Eau de Parfum 50 ml",
+      "sizes": [],
+      "description": "Eau de parfum for women.",
+      "descriptionDe": "Eau de Parfum für Damen.",
+      "brand": "Lancôme"
+    },
+    {
+      "id": "prada-paradoxe",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#f1c9b5"
+      },
+      "demoPrice": 115,
+      "title": "Prada Paradoxe Eau de Parfum 50 ml",
+      "titleDe": "Prada Paradoxe Eau de Parfum 50 ml",
+      "sizes": [],
+      "description": "Eau de parfum for women.",
+      "descriptionDe": "Eau de Parfum für Damen.",
+      "brand": "Prada"
+    },
+    {
+      "id": "chanel-no-5",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "luxury"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#ecd9a0"
+      },
+      "demoPrice": 135,
+      "title": "Chanel N°5 Eau de Parfum 50 ml",
+      "titleDe": "Chanel N°5 Eau de Parfum 50 ml",
+      "sizes": [],
+      "description": "Eau de parfum for women.",
+      "descriptionDe": "Eau de Parfum für Damen.",
+      "brand": "Chanel"
+    },
+    {
+      "id": "elizabeth-arden-green-tea",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "budget"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#b9d58a"
+      },
+      "demoPrice": 18,
+      "title": "Elizabeth Arden Green Tea 100 ml",
+      "titleDe": "Elizabeth Arden Green Tea 100 ml",
+      "sizes": [],
+      "description": "Fragrance spray for women in the lower price range.",
+      "descriptionDe": "Duftspray für Damen in der günstigen Preisklasse.",
+      "brand": "Elizabeth Arden"
+    },
+    {
+      "id": "britney-spears-fantasy",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "budget"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#e066a6"
+      },
+      "demoPrice": 22,
+      "title": "Britney Spears Fantasy Eau de Parfum 100 ml",
+      "titleDe": "Britney Spears Fantasy Eau de Parfum 100 ml",
+      "sizes": [],
+      "description": "Eau de parfum for women in the lower price range.",
+      "descriptionDe": "Eau de Parfum für Damen in der günstigen Preisklasse.",
+      "brand": "Britney Spears"
+    },
+    {
+      "id": "calvin-klein-ck-one",
+      "shop": "perfume",
+      "categories": [
+        "women",
+        "men",
+        "budget"
+      ],
+      "illustration": {
+        "kind": "perfume",
+        "color": "#dfe6e4"
+      },
+      "demoPrice": 39,
+      "title": "Calvin Klein CK One Eau de Toilette 100 ml",
+      "titleDe": "Calvin Klein CK One Eau de Toilette 100 ml",
+      "sizes": [],
+      "description": "Unisex eau de toilette.",
+      "descriptionDe": "Unisex Eau de Toilette.",
+      "brand": "Calvin Klein"
+    },
+    {
+      "id": "mens-summer-sandals",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "summer"
+      ],
+      "illustration": {
+        "kind": "sandal",
+        "color": "#7a4a2b"
+      },
+      "demoPrice": 39,
+      "title": "Men's Summer Sandals",
+      "titleDe": "Herren-Sommersandalen",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Open sandals with two straps for warm days.",
+      "descriptionDe": "Offene Sandalen mit zwei Riemen für warme Tage."
+    },
+    {
+      "id": "womens-summer-sandals",
+      "shop": "shoes",
+      "categories": [
+        "women",
+        "summer"
+      ],
+      "illustration": {
+        "kind": "sandal",
+        "color": "#d98f8f"
+      },
+      "demoPrice": 37,
+      "title": "Women's Summer Sandals",
+      "titleDe": "Damen-Sommersandalen",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Light open sandals for warm days.",
+      "descriptionDe": "Leichte offene Sandalen für warme Tage."
+    },
+    {
+      "id": "kids-summer-sandals",
+      "shop": "shoes",
+      "categories": [
+        "kids",
+        "summer"
+      ],
+      "illustration": {
+        "kind": "sandal",
+        "color": "#3f8ec7"
+      },
+      "demoPrice": 24,
+      "title": "Kids' Summer Sandals",
+      "titleDe": "Kinder-Sommersandalen",
+      "sizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "description": "Open sandals for children.",
+      "descriptionDe": "Offene Sandalen für Kinder."
+    },
+    {
+      "id": "mens-winter-boots",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "winter"
+      ],
+      "illustration": {
+        "kind": "boot",
+        "color": "#5b3b26"
+      },
+      "demoPrice": 99,
+      "title": "Men's Lined Winter Boots",
+      "titleDe": "Gefütterte Herren-Winterstiefel",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Lined lace-up boots for cold days.",
+      "descriptionDe": "Gefütterte Schnürstiefel für kalte Tage."
+    },
+    {
+      "id": "womens-winter-boots",
+      "shop": "shoes",
+      "categories": [
+        "women",
+        "winter"
+      ],
+      "illustration": {
+        "kind": "boot",
+        "color": "#8a6f5a"
+      },
+      "demoPrice": 95,
+      "title": "Women's Lined Winter Boots",
+      "titleDe": "Gefütterte Damen-Winterstiefel",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Lined lace-up boots for cold days.",
+      "descriptionDe": "Gefütterte Schnürstiefel für kalte Tage."
+    },
+    {
+      "id": "kids-winter-boots",
+      "shop": "shoes",
+      "categories": [
+        "kids",
+        "winter"
+      ],
+      "illustration": {
+        "kind": "boot",
+        "color": "#35577d"
+      },
+      "demoPrice": 49,
+      "title": "Kids' Winter Boots",
+      "titleDe": "Kinder-Winterstiefel",
+      "sizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "description": "Lined boots for children.",
+      "descriptionDe": "Gefütterte Stiefel für Kinder."
+    },
+    {
+      "id": "mens-running-shoes",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "sports"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#2563a8"
+      },
+      "demoPrice": 79,
+      "title": "Men's Running Shoes",
+      "titleDe": "Herren-Laufschuhe",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Lace-up running shoes with a cushioned sole.",
+      "descriptionDe": "Laufschuhe zum Schnüren mit gedämpfter Sohle."
+    },
+    {
+      "id": "womens-running-shoes",
+      "shop": "shoes",
+      "categories": [
+        "women",
+        "sports"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#d3568b"
+      },
+      "demoPrice": 79,
+      "title": "Women's Running Shoes",
+      "titleDe": "Damen-Laufschuhe",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Lace-up running shoes with a cushioned sole.",
+      "descriptionDe": "Laufschuhe zum Schnüren mit gedämpfter Sohle."
+    },
+    {
+      "id": "mens-gym-shoes",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "gym",
+        "sports"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#30343b"
+      },
+      "demoPrice": 69,
+      "title": "Men's Gym Training Shoes",
+      "titleDe": "Herren-Fitnessschuhe",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Training shoes for the gym.",
+      "descriptionDe": "Trainingsschuhe für das Fitnessstudio."
+    },
+    {
+      "id": "womens-gym-shoes",
+      "shop": "shoes",
+      "categories": [
+        "women",
+        "gym",
+        "sports"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#5bb3a6"
+      },
+      "demoPrice": 69,
+      "title": "Women's Gym Training Shoes",
+      "titleDe": "Damen-Fitnessschuhe",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Training shoes for the gym.",
+      "descriptionDe": "Trainingsschuhe für das Fitnessstudio."
+    },
+    {
+      "id": "mens-casual-sneakers",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "casual"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#c8ccd2"
+      },
+      "demoPrice": 59,
+      "title": "Men's Casual Sneakers",
+      "titleDe": "Herren-Freizeitsneaker",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Everyday lace-up sneakers.",
+      "descriptionDe": "Sneaker zum Schnüren für jeden Tag."
+    },
+    {
+      "id": "womens-casual-sneakers",
+      "shop": "shoes",
+      "categories": [
+        "women",
+        "casual"
+      ],
+      "illustration": {
+        "kind": "sneaker",
+        "color": "#e8d3c0"
+      },
+      "demoPrice": 59,
+      "title": "Women's Casual Sneakers",
+      "titleDe": "Damen-Freizeitsneaker",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Everyday lace-up sneakers.",
+      "descriptionDe": "Sneaker zum Schnüren für jeden Tag."
+    },
+    {
+      "id": "mens-casual-loafers",
+      "shop": "shoes",
+      "categories": [
+        "men",
+        "casual"
+      ],
+      "illustration": {
+        "kind": "loafer",
+        "color": "#6b4026"
+      },
+      "demoPrice": 75,
+      "title": "Men's Casual Loafers",
+      "titleDe": "Herren-Loafer",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "description": "Slip-on loafers without laces.",
+      "descriptionDe": "Loafer zum Hineinschlüpfen, ohne Schnürsenkel."
+    },
+    {
+      "id": "sports-socks",
+      "shop": "shoes",
+      "categories": [
+        "socks",
+        "sports",
+        "gym"
+      ],
+      "illustration": {
+        "kind": "socks",
+        "color": "#3b82c4"
+      },
+      "demoPrice": 14,
+      "title": "Sports Socks (3 pairs)",
+      "titleDe": "Sportsocken (3 Paar)",
+      "sizes": [
+        "36-40",
+        "41-45"
+      ],
+      "description": "Three pairs of ribbed sports socks.",
+      "descriptionDe": "Drei Paar gerippte Sportsocken."
+    },
+    {
+      "id": "winter-socks",
+      "shop": "shoes",
+      "categories": [
+        "socks",
+        "winter"
+      ],
+      "illustration": {
+        "kind": "socks",
+        "color": "#a33c3c"
+      },
+      "demoPrice": 16,
+      "title": "Warm Winter Socks (2 pairs)",
+      "titleDe": "Warme Wintersocken (2 Paar)",
+      "sizes": [
+        "36-40",
+        "41-45"
+      ],
+      "description": "Two pairs of thick winter socks.",
+      "descriptionDe": "Zwei Paar dicke Wintersocken."
+    },
+    {
+      "id": "casual-socks",
+      "shop": "shoes",
+      "categories": [
+        "socks",
+        "casual"
+      ],
+      "illustration": {
+        "kind": "socks",
+        "color": "#4a4f58"
+      },
+      "demoPrice": 15,
+      "title": "Casual Socks (5 pairs)",
+      "titleDe": "Freizeitsocken (5 Paar)",
+      "sizes": [
+        "36-40",
+        "41-45"
+      ],
+      "description": "Five pairs of everyday socks.",
+      "descriptionDe": "Fünf Paar Socken für jeden Tag."
+    },
+    {
+      "id": "sports-headband",
+      "shop": "shoes",
+      "categories": [
+        "headbands",
+        "sports",
+        "gym"
+      ],
+      "illustration": {
+        "kind": "headband",
+        "color": "#e0622f"
+      },
+      "demoPrice": 9,
+      "title": "Sports Headband",
+      "titleDe": "Sport-Stirnband",
+      "sizes": [],
+      "description": "Elastic headband that keeps sweat off your face.",
+      "descriptionDe": "Elastisches Stirnband, das den Schweiß aus dem Gesicht hält."
+    },
+    {
+      "id": "winter-headband",
+      "shop": "shoes",
+      "categories": [
+        "headbands",
+        "winter"
+      ],
+      "illustration": {
+        "kind": "headband",
+        "color": "#5d6f91"
+      },
+      "demoPrice": 15,
+      "title": "Warm Winter Headband",
+      "titleDe": "Warmes Winter-Stirnband",
+      "sizes": [],
+      "description": "Thick headband that covers the ears.",
+      "descriptionDe": "Dickes Stirnband, das die Ohren bedeckt."
+    },
+    {
+      "id": "sports-wristbands",
+      "shop": "shoes",
+      "categories": [
+        "wristbands",
+        "sports",
+        "gym"
+      ],
+      "illustration": {
+        "kind": "wristband",
+        "color": "#2f9e63"
+      },
+      "demoPrice": 8,
+      "title": "Sports Wristbands (2 pieces)",
+      "titleDe": "Schweißbänder für die Hand (2 Stück)",
+      "sizes": [],
+      "description": "Two elastic sweatbands for the wrist.",
+      "descriptionDe": "Zwei elastische Schweißbänder für das Handgelenk."
+    },
+    {
+      "id": "mens-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "men",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "jacket",
+        "color": "#2c2320"
+      },
+      "demoPrice": 189,
+      "title": "Men's Leather Jacket",
+      "titleDe": "Herren-Lederjacke",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "description": "Leather jacket with a front zip.",
+      "descriptionDe": "Lederjacke mit Reißverschluss."
+    },
+    {
+      "id": "womens-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "jacket",
+        "color": "#7b2f2a"
+      },
+      "demoPrice": 179,
+      "title": "Women's Leather Jacket",
+      "titleDe": "Damen-Lederjacke",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Leather jacket with a front zip.",
+      "descriptionDe": "Lederjacke mit Reißverschluss."
+    },
+    {
+      "id": "kids-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "kids",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "jacket",
+        "color": "#6b4529"
+      },
+      "demoPrice": 99,
+      "title": "Kids' Leather Jacket",
+      "titleDe": "Kinder-Lederjacke",
+      "sizes": [
+        "116",
+        "128",
+        "140",
+        "152"
+      ],
+      "description": "Leather jacket for children with a front zip.",
+      "descriptionDe": "Lederjacke für Kinder mit Reißverschluss."
+    },
+    {
+      "id": "mens-winter-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "men",
+        "winter-jackets",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "winterjacket",
+        "color": "#4a3021"
+      },
+      "demoPrice": 249,
+      "title": "Men's Lined Winter Leather Jacket",
+      "titleDe": "Gefütterte Herren-Winterlederjacke",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "description": "Lined leather jacket with a warm collar.",
+      "descriptionDe": "Gefütterte Lederjacke mit warmem Kragen."
+    },
+    {
+      "id": "womens-winter-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "winter-jackets",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "winterjacket",
+        "color": "#8a5a3b"
+      },
+      "demoPrice": 239,
+      "title": "Women's Lined Winter Leather Jacket",
+      "titleDe": "Gefütterte Damen-Winterlederjacke",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Lined leather jacket with a warm collar.",
+      "descriptionDe": "Gefütterte Lederjacke mit warmem Kragen."
+    },
+    {
+      "id": "kids-winter-leather-jacket",
+      "shop": "leather",
+      "categories": [
+        "kids",
+        "winter-jackets",
+        "jackets"
+      ],
+      "illustration": {
+        "kind": "winterjacket",
+        "color": "#5a3a52"
+      },
+      "demoPrice": 129,
+      "title": "Kids' Lined Winter Leather Jacket",
+      "titleDe": "Gefütterte Kinder-Winterlederjacke",
+      "sizes": [
+        "116",
+        "128",
+        "140",
+        "152"
+      ],
+      "description": "Lined leather jacket for children.",
+      "descriptionDe": "Gefütterte Lederjacke für Kinder."
+    },
+    {
+      "id": "womens-leather-purse",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "purses"
+      ],
+      "illustration": {
+        "kind": "purse",
+        "color": "#a4502f"
+      },
+      "demoPrice": 89,
+      "title": "Women's Leather Purse",
+      "titleDe": "Damen-Lederhandtasche",
+      "sizes": [],
+      "description": "Leather handbag with a shoulder strap.",
+      "descriptionDe": "Lederhandtasche mit Schulterriemen."
+    },
+    {
+      "id": "womens-small-leather-purse",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "purses"
+      ],
+      "illustration": {
+        "kind": "purse",
+        "color": "#2a2527"
+      },
+      "demoPrice": 59,
+      "title": "Women's Small Leather Purse",
+      "titleDe": "Kleine Damen-Lederhandtasche",
+      "sizes": [],
+      "description": "Small leather handbag for the essentials.",
+      "descriptionDe": "Kleine Lederhandtasche für das Nötigste."
+    },
+    {
+      "id": "kids-leather-purse",
+      "shop": "leather",
+      "categories": [
+        "kids",
+        "purses"
+      ],
+      "illustration": {
+        "kind": "purse",
+        "color": "#c76a86"
+      },
+      "demoPrice": 35,
+      "title": "Kids' Leather Purse",
+      "titleDe": "Kinder-Lederhandtasche",
+      "sizes": [],
+      "description": "Small leather bag for children.",
+      "descriptionDe": "Kleine Ledertasche für Kinder."
+    },
+    {
+      "id": "mens-leather-wallet",
+      "shop": "leather",
+      "categories": [
+        "men",
+        "wallets"
+      ],
+      "illustration": {
+        "kind": "wallet",
+        "color": "#4b2e1e"
+      },
+      "demoPrice": 39,
+      "title": "Men's Leather Wallet",
+      "titleDe": "Herren-Ledergeldbörse",
+      "sizes": [],
+      "description": "Folding leather wallet for cards and notes.",
+      "descriptionDe": "Klappbare Ledergeldbörse für Karten und Scheine."
+    },
+    {
+      "id": "womens-leather-wallet",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "wallets"
+      ],
+      "illustration": {
+        "kind": "wallet",
+        "color": "#9c3444"
+      },
+      "demoPrice": 45,
+      "title": "Women's Leather Wallet",
+      "titleDe": "Damen-Ledergeldbörse",
+      "sizes": [],
+      "description": "Leather wallet for cards, notes and coins.",
+      "descriptionDe": "Ledergeldbörse für Karten, Scheine und Münzen."
+    },
+    {
+      "id": "kids-leather-wallet",
+      "shop": "leather",
+      "categories": [
+        "kids",
+        "wallets"
+      ],
+      "illustration": {
+        "kind": "wallet",
+        "color": "#3d6f9e"
+      },
+      "demoPrice": 19,
+      "title": "Kids' Leather Wallet",
+      "titleDe": "Kinder-Ledergeldbörse",
+      "sizes": [],
+      "description": "Small leather wallet for children.",
+      "descriptionDe": "Kleine Ledergeldbörse für Kinder."
+    },
+    {
+      "id": "mens-leather-belt",
+      "shop": "leather",
+      "categories": [
+        "men",
+        "belts"
+      ],
+      "illustration": {
+        "kind": "belt",
+        "color": "#2b211c"
+      },
+      "demoPrice": 35,
+      "title": "Men's Leather Belt",
+      "titleDe": "Herren-Ledergürtel",
+      "sizes": [
+        "90 cm",
+        "100 cm",
+        "110 cm",
+        "120 cm"
+      ],
+      "description": "Leather belt with a metal buckle.",
+      "descriptionDe": "Ledergürtel mit Metallschnalle."
+    },
+    {
+      "id": "womens-leather-belt",
+      "shop": "leather",
+      "categories": [
+        "women",
+        "belts"
+      ],
+      "illustration": {
+        "kind": "belt",
+        "color": "#a4633a"
+      },
+      "demoPrice": 32,
+      "title": "Women's Leather Belt",
+      "titleDe": "Damen-Ledergürtel",
+      "sizes": [
+        "75 cm",
+        "85 cm",
+        "95 cm",
+        "105 cm"
+      ],
+      "description": "Leather belt with a metal buckle.",
+      "descriptionDe": "Ledergürtel mit Metallschnalle."
+    },
+    {
+      "id": "kids-leather-belt",
+      "shop": "leather",
+      "categories": [
+        "kids",
+        "belts"
+      ],
+      "illustration": {
+        "kind": "belt",
+        "color": "#6b4a2e"
+      },
+      "demoPrice": 19,
+      "title": "Kids' Leather Belt",
+      "titleDe": "Kinder-Ledergürtel",
+      "sizes": [
+        "60 cm",
+        "70 cm",
+        "80 cm"
+      ],
+      "description": "Leather belt for children.",
+      "descriptionDe": "Ledergürtel für Kinder."
+    },
+    {
+      "id": "playstation-5",
+      "shop": "gaming",
+      "categories": [
+        "playstation-5",
+        "consoles"
+      ],
+      "illustration": {
+        "kind": "console5",
+        "color": "#f4f5f7"
+      },
+      "demoPrice": 549,
+      "title": "PlayStation 5 Console (Disc)",
+      "titleDe": "PlayStation 5 Konsole (Disc)",
+      "sizes": [],
+      "description": "PS5 console with a disc drive.",
+      "descriptionDe": "PS5-Konsole mit Disc-Laufwerk.",
+      "brand": "Sony"
+    },
+    {
+      "id": "playstation-5-digital",
+      "shop": "gaming",
+      "categories": [
+        "playstation-5",
+        "consoles"
+      ],
+      "illustration": {
+        "kind": "console5",
+        "color": "#e3e6ec"
+      },
+      "demoPrice": 499,
+      "title": "PlayStation 5 Digital Edition",
+      "titleDe": "PlayStation 5 Digital Edition",
+      "sizes": [],
+      "description": "PS5 console without a disc drive, for downloaded games.",
+      "descriptionDe": "PS5-Konsole ohne Disc-Laufwerk, für heruntergeladene Spiele.",
+      "brand": "Sony"
+    },
+    {
+      "id": "playstation-4",
+      "shop": "gaming",
+      "categories": [
+        "playstation-4",
+        "consoles"
+      ],
+      "illustration": {
+        "kind": "console4",
+        "color": "#25272d"
+      },
+      "demoPrice": 249,
+      "title": "PlayStation 4 Slim Console",
+      "titleDe": "PlayStation 4 Slim Konsole",
+      "sizes": [],
+      "description": "PS4 console with a disc drive.",
+      "descriptionDe": "PS4-Konsole mit Disc-Laufwerk.",
+      "brand": "Sony"
+    },
+    {
+      "id": "xbox-series-x",
+      "shop": "gaming",
+      "categories": [
+        "xbox",
+        "consoles"
+      ],
+      "illustration": {
+        "kind": "xboxx",
+        "color": "#1c1e20"
+      },
+      "demoPrice": 599,
+      "title": "Xbox Series X Console",
+      "titleDe": "Xbox Series X Konsole",
+      "sizes": [],
+      "description": "Xbox console with a disc drive.",
+      "descriptionDe": "Xbox-Konsole mit Disc-Laufwerk.",
+      "brand": "Microsoft"
+    },
+    {
+      "id": "xbox-series-s",
+      "shop": "gaming",
+      "categories": [
+        "xbox",
+        "consoles"
+      ],
+      "illustration": {
+        "kind": "xboxs",
+        "color": "#eceef1"
+      },
+      "demoPrice": 399,
+      "title": "Xbox Series S Console",
+      "titleDe": "Xbox Series S Konsole",
+      "sizes": [],
+      "description": "Compact Xbox console for downloaded games.",
+      "descriptionDe": "Kompakte Xbox-Konsole für heruntergeladene Spiele.",
+      "brand": "Microsoft"
+    },
+    {
+      "id": "dualsense-controller",
+      "shop": "gaming",
+      "categories": [
+        "playstation-5",
+        "controllers",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "controller",
+        "color": "#eef0f4"
+      },
+      "demoPrice": 75,
+      "title": "DualSense Wireless Controller (PS5)",
+      "titleDe": "DualSense Wireless-Controller (PS5)",
+      "sizes": [],
+      "description": "Wireless controller for PlayStation 5.",
+      "descriptionDe": "Kabelloser Controller für PlayStation 5.",
+      "brand": "Sony"
+    },
+    {
+      "id": "dualshock-4-controller",
+      "shop": "gaming",
+      "categories": [
+        "playstation-4",
+        "controllers",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "controller",
+        "color": "#2b2f38"
+      },
+      "demoPrice": 59,
+      "title": "DualShock 4 Wireless Controller (PS4)",
+      "titleDe": "DualShock 4 Wireless-Controller (PS4)",
+      "sizes": [],
+      "description": "Wireless controller for PlayStation 4.",
+      "descriptionDe": "Kabelloser Controller für PlayStation 4.",
+      "brand": "Sony"
+    },
+    {
+      "id": "xbox-wireless-controller",
+      "shop": "gaming",
+      "categories": [
+        "xbox",
+        "controllers",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "controller",
+        "color": "#3a8f3f"
+      },
+      "demoPrice": 65,
+      "title": "Xbox Wireless Controller",
+      "titleDe": "Xbox Wireless-Controller",
+      "sizes": [],
+      "description": "Wireless controller for Xbox Series X and S.",
+      "descriptionDe": "Kabelloser Controller für Xbox Series X und S.",
+      "brand": "Microsoft"
+    },
+    {
+      "id": "dualsense-charging-station",
+      "shop": "gaming",
+      "categories": [
+        "playstation-5",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "dock",
+        "color": "#e9ebf0"
+      },
+      "demoPrice": 35,
+      "title": "DualSense Charging Station",
+      "titleDe": "DualSense-Ladestation",
+      "sizes": [],
+      "description": "Charges two DualSense controllers at the same time.",
+      "descriptionDe": "Lädt zwei DualSense-Controller gleichzeitig.",
+      "brand": "Sony"
+    },
+    {
+      "id": "xbox-wireless-headset",
+      "shop": "gaming",
+      "categories": [
+        "xbox",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "headset",
+        "color": "#26292c"
+      },
+      "demoPrice": 109,
+      "title": "Xbox Wireless Headset",
+      "titleDe": "Xbox Wireless Headset",
+      "sizes": [],
+      "description": "Wireless gaming headset with a microphone.",
+      "descriptionDe": "Kabelloses Gaming-Headset mit Mikrofon.",
+      "brand": "Microsoft"
+    },
+    {
+      "id": "gaming-headset",
+      "shop": "gaming",
+      "categories": [
+        "playstation-5",
+        "playstation-4",
+        "accessories"
+      ],
+      "illustration": {
+        "kind": "headset",
+        "color": "#3157a5"
+      },
+      "demoPrice": 39,
+      "title": "Wired Gaming Headset",
+      "titleDe": "Gaming-Headset mit Kabel",
+      "sizes": [],
+      "description": "Headset with a microphone and 3.5 mm plug.",
+      "descriptionDe": "Headset mit Mikrofon und 3,5-mm-Stecker."
+    },
+    {
+      "id": "gta-6-ps5",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-5"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#c04f8f"
+      },
+      "demoPrice": 79,
+      "title": "Grand Theft Auto VI (PS5)",
+      "titleDe": "Grand Theft Auto VI (PS5)",
+      "sizes": [],
+      "description": "Action game for PlayStation 5, released in 2026.",
+      "descriptionDe": "Actionspiel für PlayStation 5, erschienen 2026.",
+      "brand": "Rockstar Games"
+    },
+    {
+      "id": "gta-6-xbox",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "xbox"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#d0743c"
+      },
+      "demoPrice": 79,
+      "title": "Grand Theft Auto VI (Xbox Series X/S)",
+      "titleDe": "Grand Theft Auto VI (Xbox Series X/S)",
+      "sizes": [],
+      "description": "Action game for Xbox Series X and S, released in 2026.",
+      "descriptionDe": "Actionspiel für Xbox Series X und S, erschienen 2026.",
+      "brand": "Rockstar Games"
+    },
+    {
+      "id": "resident-evil-requiem-ps5",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-5"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#6b1f22"
+      },
+      "demoPrice": 69,
+      "title": "Resident Evil Requiem (PS5)",
+      "titleDe": "Resident Evil Requiem (PS5)",
+      "sizes": [],
+      "description": "Horror game for PlayStation 5, released in 2026.",
+      "descriptionDe": "Horrorspiel für PlayStation 5, erschienen 2026.",
+      "brand": "Capcom"
+    },
+    {
+      "id": "007-first-light-ps5",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-5"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#26384f"
+      },
+      "demoPrice": 69,
+      "title": "007 First Light (PS5)",
+      "titleDe": "007 First Light (PS5)",
+      "sizes": [],
+      "description": "James Bond action game for PlayStation 5, released in 2026.",
+      "descriptionDe": "James-Bond-Actionspiel für PlayStation 5, erschienen 2026.",
+      "brand": "IO Interactive"
+    },
+    {
+      "id": "crimson-desert-ps5",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-5"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#9c3a26"
+      },
+      "demoPrice": 69,
+      "title": "Crimson Desert (PS5)",
+      "titleDe": "Crimson Desert (PS5)",
+      "sizes": [],
+      "description": "Action adventure for PlayStation 5, released in 2026.",
+      "descriptionDe": "Action-Adventure für PlayStation 5, erschienen 2026.",
+      "brand": "Pearl Abyss"
+    },
+    {
+      "id": "nba-2k27-xbox",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "xbox"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#cf5a24"
+      },
+      "demoPrice": 69,
+      "title": "NBA 2K27 (Xbox Series X/S)",
+      "titleDe": "NBA 2K27 (Xbox Series X/S)",
+      "sizes": [],
+      "description": "Basketball game for Xbox Series X and S, released in 2026.",
+      "descriptionDe": "Basketballspiel für Xbox Series X und S, erschienen 2026.",
+      "brand": "2K"
+    },
+    {
+      "id": "forza-horizon-6-xbox",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "xbox"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#2f86a6"
+      },
+      "demoPrice": 69,
+      "title": "Forza Horizon 6 (Xbox Series X/S)",
+      "titleDe": "Forza Horizon 6 (Xbox Series X/S)",
+      "sizes": [],
+      "description": "Racing game for Xbox Series X and S, released in 2026.",
+      "descriptionDe": "Rennspiel für Xbox Series X und S, erschienen 2026.",
+      "brand": "Xbox Game Studios"
+    },
+    {
+      "id": "gta-5-ps4",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-4"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#4c7a3d"
+      },
+      "demoPrice": 29,
+      "title": "Grand Theft Auto V (PS4)",
+      "titleDe": "Grand Theft Auto V (PS4)",
+      "sizes": [],
+      "description": "Action game for PlayStation 4.",
+      "descriptionDe": "Actionspiel für PlayStation 4.",
+      "brand": "Rockstar Games"
+    },
+    {
+      "id": "god-of-war-ragnarok-ps4",
+      "shop": "gaming",
+      "categories": [
+        "games",
+        "playstation-4"
+      ],
+      "illustration": {
+        "kind": "game",
+        "color": "#4b6f8c"
+      },
+      "demoPrice": 39,
+      "title": "God of War Ragnarök (PS4)",
+      "titleDe": "God of War Ragnarök (PS4)",
+      "sizes": [],
+      "description": "Action adventure for PlayStation 4.",
+      "descriptionDe": "Action-Adventure für PlayStation 4.",
+      "brand": "Sony"
+    },
+    {
+      "id": "logitech-z207",
+      "shop": "computer",
+      "categories": [
+        "computer-speakers"
+      ],
+      "illustration": {
+        "kind": "speakers",
+        "color": "#2a2d33"
+      },
+      "demoPrice": 59,
+      "title": "Logitech Z207 Bluetooth Computer Speakers",
+      "titleDe": "Logitech Z207 Bluetooth-PC-Lautsprecher",
+      "sizes": [],
+      "description": "Pair of computer speakers with Bluetooth.",
+      "descriptionDe": "PC-Lautsprecherpaar mit Bluetooth.",
+      "brand": "Logitech"
+    },
+    {
+      "id": "creative-pebble-v3",
+      "shop": "computer",
+      "categories": [
+        "computer-speakers"
+      ],
+      "illustration": {
+        "kind": "speakers",
+        "color": "#e6e6ea"
+      },
+      "demoPrice": 45,
+      "title": "Creative Pebble V3 USB-C Speakers",
+      "titleDe": "Creative Pebble V3 USB-C-Lautsprecher",
+      "sizes": [],
+      "description": "Pair of compact desktop speakers with USB-C.",
+      "descriptionDe": "Kompaktes Lautsprecherpaar für den Schreibtisch mit USB-C.",
+      "brand": "Creative"
+    },
+    {
+      "id": "jbl-flip-7",
+      "shop": "computer",
+      "categories": [
+        "portable-speakers"
+      ],
+      "illustration": {
+        "kind": "portable",
+        "color": "#c2352f"
+      },
+      "demoPrice": 129,
+      "title": "JBL Flip 7 Portable Speaker",
+      "titleDe": "JBL Flip 7 tragbarer Lautsprecher",
+      "sizes": [],
+      "description": "Portable Bluetooth speaker with a battery.",
+      "descriptionDe": "Tragbarer Bluetooth-Lautsprecher mit Akku.",
+      "brand": "JBL"
+    },
+    {
+      "id": "jbl-go-4",
+      "shop": "computer",
+      "categories": [
+        "portable-speakers"
+      ],
+      "illustration": {
+        "kind": "portable",
+        "color": "#2f6fb0"
+      },
+      "demoPrice": 45,
+      "title": "JBL Go 4 Portable Speaker",
+      "titleDe": "JBL Go 4 tragbarer Lautsprecher",
+      "sizes": [],
+      "description": "Small portable Bluetooth speaker with a battery.",
+      "descriptionDe": "Kleiner tragbarer Bluetooth-Lautsprecher mit Akku.",
+      "brand": "JBL"
+    },
+    {
+      "id": "epson-ecotank-et-4950",
+      "shop": "computer",
+      "categories": [
+        "printers"
+      ],
+      "illustration": {
+        "kind": "printer",
+        "color": "#2c2f36"
+      },
+      "demoPrice": 399,
+      "title": "Epson EcoTank ET-4950 Printer",
+      "titleDe": "Epson EcoTank ET-4950 Drucker",
+      "sizes": [],
+      "description": "All-in-one ink tank printer that prints, scans and copies.",
+      "descriptionDe": "Multifunktionsdrucker mit Tintentank: drucken, scannen, kopieren.",
+      "brand": "Epson"
+    },
+    {
+      "id": "hp-smart-tank-5100",
+      "shop": "computer",
+      "categories": [
+        "printers"
+      ],
+      "illustration": {
+        "kind": "printer",
+        "color": "#dfe3e8"
+      },
+      "demoPrice": 199,
+      "title": "HP Smart Tank 5100 Printer",
+      "titleDe": "HP Smart Tank 5100 Drucker",
+      "sizes": [],
+      "description": "All-in-one ink tank printer that prints, scans and copies.",
+      "descriptionDe": "Multifunktionsdrucker mit Tintentank: drucken, scannen, kopieren.",
+      "brand": "HP"
+    },
+    {
+      "id": "canon-pixma-ts6520",
+      "shop": "computer",
+      "categories": [
+        "printers"
+      ],
+      "illustration": {
+        "kind": "printer",
+        "color": "#f0f1f4"
+      },
+      "demoPrice": 99,
+      "title": "Canon PIXMA TS6520 Printer",
+      "titleDe": "Canon PIXMA TS6520 Drucker",
+      "sizes": [],
+      "description": "All-in-one inkjet printer that prints, scans and copies.",
+      "descriptionDe": "Tintenstrahl-Multifunktionsdrucker: drucken, scannen, kopieren.",
+      "brand": "Canon"
+    },
+    {
+      "id": "canon-lide-300",
+      "shop": "computer",
+      "categories": [
+        "scanners"
+      ],
+      "illustration": {
+        "kind": "scanner",
+        "color": "#33363d"
+      },
+      "demoPrice": 79,
+      "title": "Canon CanoScan LiDE 300 Scanner",
+      "titleDe": "Canon CanoScan LiDE 300 Scanner",
+      "sizes": [],
+      "description": "Slim A4 flatbed scanner powered over USB.",
+      "descriptionDe": "Schlanker A4-Flachbettscanner mit Stromversorgung über USB.",
+      "brand": "Canon"
+    },
+    {
+      "id": "canon-lide-400",
+      "shop": "computer",
+      "categories": [
+        "scanners"
+      ],
+      "illustration": {
+        "kind": "scanner",
+        "color": "#45494f"
+      },
+      "demoPrice": 99,
+      "title": "Canon CanoScan LiDE 400 Scanner",
+      "titleDe": "Canon CanoScan LiDE 400 Scanner",
+      "sizes": [],
+      "description": "Slim A4 flatbed scanner powered over USB-C.",
+      "descriptionDe": "Schlanker A4-Flachbettscanner mit Stromversorgung über USB-C.",
+      "brand": "Canon"
+    },
+    {
+      "id": "logitech-mx-master-3s",
+      "shop": "computer",
+      "categories": [
+        "computer-accessories"
+      ],
+      "illustration": {
+        "kind": "mouse",
+        "color": "#3a3d42"
+      },
+      "demoPrice": 99,
+      "title": "Logitech MX Master 3S Mouse",
+      "titleDe": "Logitech MX Master 3S Maus",
+      "sizes": [],
+      "description": "Wireless mouse for computers.",
+      "descriptionDe": "Kabellose Computermaus.",
+      "brand": "Logitech"
+    },
+    {
+      "id": "logitech-k380",
+      "shop": "computer",
+      "categories": [
+        "computer-accessories"
+      ],
+      "illustration": {
+        "kind": "keyboard",
+        "color": "#5d6b80"
+      },
+      "demoPrice": 45,
+      "title": "Logitech K380 Bluetooth Keyboard",
+      "titleDe": "Logitech K380 Bluetooth-Tastatur",
+      "sizes": [],
+      "description": "Compact wireless keyboard.",
+      "descriptionDe": "Kompakte kabellose Tastatur.",
+      "brand": "Logitech"
+    },
+    {
+      "id": "logitech-c920",
+      "shop": "computer",
+      "categories": [
+        "computer-accessories"
+      ],
+      "illustration": {
+        "kind": "webcam",
+        "color": "#26282d"
+      },
+      "demoPrice": 75,
+      "title": "Logitech C920 HD Webcam",
+      "titleDe": "Logitech C920 HD-Webcam",
+      "sizes": [],
+      "description": "Webcam with Full HD video.",
+      "descriptionDe": "Webcam mit Full-HD-Video.",
+      "brand": "Logitech"
+    },
+    {
+      "id": "usb-c-hub",
+      "shop": "computer",
+      "categories": [
+        "computer-accessories"
+      ],
+      "illustration": {
+        "kind": "hub",
+        "color": "#8d949f"
+      },
+      "demoPrice": 35,
+      "title": "USB-C Hub (6-in-1)",
+      "titleDe": "USB-C-Hub (6-in-1)",
+      "sizes": [],
+      "description": "Adds more ports to a laptop over USB-C.",
+      "descriptionDe": "Erweitert den Laptop über USB-C um weitere Anschlüsse."
+    },
+    {
+      "id": "laptop-stand",
+      "shop": "computer",
+      "categories": [
+        "computer-accessories"
+      ],
+      "illustration": {
+        "kind": "stand",
+        "color": "#a5abb5"
+      },
+      "demoPrice": 29,
+      "title": "Aluminium Laptop Stand",
+      "titleDe": "Laptopständer aus Aluminium",
+      "sizes": [],
+      "description": "Raises your laptop to a comfortable height.",
+      "descriptionDe": "Bringt den Laptop auf eine angenehme Höhe."
+    },
+    {
+      "id": "anker-maggo-10k-slim",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "power-banks"
+      ],
+      "illustration": {
+        "kind": "powerbank",
+        "color": "#23262b"
+      },
+      "demoPrice": 59,
+      "title": "Anker MagGo Power Bank 10,000 mAh (Slim)",
+      "titleDe": "Anker MagGo Powerbank 10.000 mAh (Slim)",
+      "sizes": [],
+      "description": "Magnetic power bank with 10,000 mAh capacity, wireless charging and USB-C.",
+      "descriptionDe": "Magnetische Powerbank mit 10.000 mAh, kabellosem Laden und USB-C.",
+      "brand": "Anker"
+    },
+    {
+      "id": "anker-maggo-10k",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "power-banks"
+      ],
+      "illustration": {
+        "kind": "powerbank",
+        "color": "#e8eaee"
+      },
+      "demoPrice": 79,
+      "title": "Anker MagGo Power Bank 10,000 mAh",
+      "titleDe": "Anker MagGo Powerbank 10.000 mAh",
+      "sizes": [],
+      "description": "Magnetic power bank with 10,000 mAh capacity and up to 15 W wireless output.",
+      "descriptionDe": "Magnetische Powerbank mit 10.000 mAh und bis zu 15 W kabelloser Leistung.",
+      "brand": "Anker"
+    },
+    {
+      "id": "anker-737-power-bank",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "power-banks"
+      ],
+      "illustration": {
+        "kind": "powerbank",
+        "color": "#30353d"
+      },
+      "demoPrice": 109,
+      "title": "Anker 737 Power Bank 24,000 mAh",
+      "titleDe": "Anker 737 Powerbank 24.000 mAh",
+      "sizes": [],
+      "description": "Large power bank with 24,000 mAh capacity for phones and laptops.",
+      "descriptionDe": "Große Powerbank mit 24.000 mAh für Handys und Laptops.",
+      "brand": "Anker"
+    },
+    {
+      "id": "usb-c-cable",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "cables"
+      ],
+      "illustration": {
+        "kind": "cable",
+        "color": "#2b2f36"
+      },
+      "demoPrice": 12,
+      "title": "USB-C to USB-C Charging and Data Cable (1 m)",
+      "titleDe": "USB-C-auf-USB-C Lade- und Datenkabel (1 m)",
+      "sizes": [],
+      "description": "Cable for charging and data transfer, 1 metre.",
+      "descriptionDe": "Kabel zum Laden und zur Datenübertragung, 1 Meter."
+    },
+    {
+      "id": "usb-a-usb-c-cable",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "cables"
+      ],
+      "illustration": {
+        "kind": "cable",
+        "color": "#c43d3d"
+      },
+      "demoPrice": 9,
+      "title": "USB-A to USB-C Charging and Data Cable (1 m)",
+      "titleDe": "USB-A-auf-USB-C Lade- und Datenkabel (1 m)",
+      "sizes": [],
+      "description": "Cable for charging and data transfer, 1 metre.",
+      "descriptionDe": "Kabel zum Laden und zur Datenübertragung, 1 Meter."
+    },
+    {
+      "id": "usb-c-lightning-cable",
+      "shop": "mobile-electronics",
+      "categories": [
+        "mobile-accessories",
+        "cables"
+      ],
+      "illustration": {
+        "kind": "cable",
+        "color": "#d9dce2"
+      },
+      "demoPrice": 15,
+      "title": "USB-C to Lightning Charging and Data Cable (1 m)",
+      "titleDe": "USB-C-auf-Lightning Lade- und Datenkabel (1 m)",
+      "sizes": [],
+      "description": "Cable for iPhones with a Lightning port, 1 metre.",
+      "descriptionDe": "Kabel für iPhones mit Lightning-Anschluss, 1 Meter."
+    },
+    {
+      "id": "spider-man-brand-new-day",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "action",
+        "family"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#a8232b"
+      },
+      "demoPrice": 29,
+      "title": "Spider-Man: Brand New Day (Blu-ray)",
+      "titleDe": "Spider-Man: Brand New Day (Blu-ray)",
+      "sizes": [],
+      "description": "Superhero film from 2026 on Blu-ray.",
+      "descriptionDe": "Superheldenfilm von 2026 auf Blu-ray."
+    },
+    {
+      "id": "super-mario-galaxy-movie",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "family"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#2f62b5"
+      },
+      "demoPrice": 24,
+      "title": "The Super Mario Galaxy Movie (Blu-ray)",
+      "titleDe": "Der Super Mario Galaxy Film (Blu-ray)",
+      "sizes": [],
+      "description": "Animated film from 2026 on Blu-ray.",
+      "descriptionDe": "Animationsfilm von 2026 auf Blu-ray."
+    },
+    {
+      "id": "project-hail-mary",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "science-fiction"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#c98a2b"
+      },
+      "demoPrice": 24,
+      "title": "Project Hail Mary (Blu-ray)",
+      "titleDe": "Der Astronaut – Project Hail Mary (Blu-ray)",
+      "sizes": [],
+      "description": "Science fiction film from 2026 on Blu-ray.",
+      "descriptionDe": "Science-Fiction-Film von 2026 auf Blu-ray."
+    },
+    {
+      "id": "the-odyssey",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "action"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#4a5a63"
+      },
+      "demoPrice": 29,
+      "title": "The Odyssey (Blu-ray)",
+      "titleDe": "Die Odyssee (Blu-ray)",
+      "sizes": [],
+      "description": "Epic adventure film from 2026 on Blu-ray.",
+      "descriptionDe": "Abenteuerepos von 2026 auf Blu-ray."
+    },
+    {
+      "id": "how-to-rob-a-bank",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "action"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#3d6b54"
+      },
+      "demoPrice": 24,
+      "title": "How to Rob a Bank (Blu-ray)",
+      "titleDe": "How to Rob a Bank (Blu-ray)",
+      "sizes": [],
+      "description": "Film from 2026 on Blu-ray.",
+      "descriptionDe": "Film von 2026 auf Blu-ray."
+    },
+    {
+      "id": "forgotten-island",
+      "shop": "movies",
+      "categories": [
+        "new-releases",
+        "family"
+      ],
+      "illustration": {
+        "kind": "movie",
+        "color": "#1f8a8a"
+      },
+      "demoPrice": 24,
+      "title": "Forgotten Island (Blu-ray)",
+      "titleDe": "Forgotten Island (Blu-ray)",
+      "sizes": [],
+      "description": "Animated film from 2026 on Blu-ray.",
+      "descriptionDe": "Animationsfilm von 2026 auf Blu-ray."
+    },
+    {
+      "id": "novel-pride-and-prejudice",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "literature"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#8d3b52"
+      },
+      "demoPrice": 12,
+      "title": "Pride and Prejudice (Jane Austen)",
+      "titleDe": "Stolz und Vorurteil (Jane Austen)",
+      "sizes": [],
+      "description": "Classic novel, first published in 1813.",
+      "descriptionDe": "Klassischer Roman, erstmals erschienen 1813."
+    },
+    {
+      "id": "novel-dracula",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "horror-fiction"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#4d1518"
+      },
+      "demoPrice": 11,
+      "title": "Dracula (Bram Stoker)",
+      "titleDe": "Dracula (Bram Stoker)",
+      "sizes": [],
+      "description": "Classic horror novel, first published in 1897.",
+      "descriptionDe": "Klassischer Schauerroman, erstmals erschienen 1897."
+    },
+    {
+      "id": "novel-great-gatsby",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "literature"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#1d4d5c"
+      },
+      "demoPrice": 11,
+      "title": "The Great Gatsby (F. Scott Fitzgerald)",
+      "titleDe": "Der große Gatsby (F. Scott Fitzgerald)",
+      "sizes": [],
+      "description": "Classic novel, first published in 1925.",
+      "descriptionDe": "Klassischer Roman, erstmals erschienen 1925."
+    },
+    {
+      "id": "novel-1984",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "science-fiction"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#33383f"
+      },
+      "demoPrice": 13,
+      "title": "1984 (George Orwell)",
+      "titleDe": "1984 (George Orwell)",
+      "sizes": [],
+      "description": "Novel, first published in 1949.",
+      "descriptionDe": "Roman, erstmals erschienen 1949."
+    },
+    {
+      "id": "novel-the-trial",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "literature"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#6d5b2f"
+      },
+      "demoPrice": 12,
+      "title": "The Trial (Franz Kafka)",
+      "titleDe": "Der Prozess (Franz Kafka)",
+      "sizes": [],
+      "description": "Classic novel, first published in 1925.",
+      "descriptionDe": "Klassischer Roman, erstmals erschienen 1925."
+    },
+    {
+      "id": "novel-frankenstein",
+      "shop": "books",
+      "categories": [
+        "novels",
+        "horror-fiction"
+      ],
+      "illustration": {
+        "kind": "novel",
+        "color": "#35523c"
+      },
+      "demoPrice": 11,
+      "title": "Frankenstein (Mary Shelley)",
+      "titleDe": "Frankenstein (Mary Shelley)",
+      "sizes": [],
+      "description": "Classic novel, first published in 1818.",
+      "descriptionDe": "Klassischer Roman, erstmals erschienen 1818."
+    },
+    {
+      "id": "magazine-national-geographic",
+      "shop": "books",
+      "categories": [
+        "magazines"
+      ],
+      "illustration": {
+        "kind": "magazine",
+        "color": "#e0b020"
+      },
+      "demoPrice": 8,
+      "title": "National Geographic (single issue)",
+      "titleDe": "National Geographic (Einzelheft)",
+      "sizes": [],
+      "description": "Magazine about nature, science and travel.",
+      "descriptionDe": "Zeitschrift über Natur, Wissenschaft und Reisen."
+    },
+    {
+      "id": "magazine-time",
+      "shop": "books",
+      "categories": [
+        "magazines"
+      ],
+      "illustration": {
+        "kind": "magazine",
+        "color": "#b3242b"
+      },
+      "demoPrice": 8,
+      "title": "TIME (single issue)",
+      "titleDe": "TIME (Einzelheft)",
+      "sizes": [],
+      "description": "News magazine.",
+      "descriptionDe": "Nachrichtenmagazin."
+    },
+    {
+      "id": "magazine-vogue",
+      "shop": "books",
+      "categories": [
+        "magazines"
+      ],
+      "illustration": {
+        "kind": "magazine",
+        "color": "#d8a0b4"
+      },
+      "demoPrice": 9,
+      "title": "Vogue (single issue)",
+      "titleDe": "Vogue (Einzelheft)",
+      "sizes": [],
+      "description": "Fashion magazine.",
+      "descriptionDe": "Modezeitschrift."
+    },
+    {
+      "id": "magazine-geo",
+      "shop": "books",
+      "categories": [
+        "magazines"
+      ],
+      "illustration": {
+        "kind": "magazine",
+        "color": "#3a8a4f"
+      },
+      "demoPrice": 9,
+      "title": "GEO (single issue)",
+      "titleDe": "GEO (Einzelheft)",
+      "sizes": [],
+      "description": "Magazine about nature and knowledge, in German.",
+      "descriptionDe": "Magazin über Natur und Wissen."
+    },
+    {
+      "id": "magazine-der-spiegel",
+      "shop": "books",
+      "categories": [
+        "magazines"
+      ],
+      "illustration": {
+        "kind": "magazine",
+        "color": "#d2542a"
+      },
+      "demoPrice": 7,
+      "title": "Der Spiegel (single issue)",
+      "titleDe": "Der Spiegel (Einzelheft)",
+      "sizes": [],
+      "description": "News magazine, in German.",
+      "descriptionDe": "Nachrichtenmagazin."
+    }
+  ]
+}

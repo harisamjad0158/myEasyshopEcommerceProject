@@ -372,3 +372,71 @@ input[type=number] {
 .dark .es-product-img {
   mix-blend-mode: normal;
 }
+
+/*
+ * Image well: product photos and illustrations have light backgrounds, so in
+ * dark mode they sit on a soft light surface instead of showing as glaring
+ * white boxes on a dark card.
+ */
+.es-image-well {
+  background-color: #f5f6f8;
+}
+.dark .es-image-well {
+  background-color: #e4e7ec;
+}
+/* Inside a light well the white photo background can blend in dark mode too. */
+.dark .es-image-well .es-product-img {
+  mix-blend-mode: multiply;
+}
+.dark .es-image-well img {
+  filter: brightness(0.96);
+}
+
+/* Desktop magnifier: hovering a product photo enlarges the spot under the mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .es-magnify:hover img {
+    transform: scale(2);
+    transform-origin: var(--mx, 50%) var(--my, 50%);
+  }
+}
+
+/* Depth and motion. Only transforms, so nothing shifts the layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .es-magnify img {
+    transition: transform 200ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .es-tilt {
+      transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+    }
+
+    .es-tilt:hover {
+      transform: perspective(900px) rotateX(2.5deg) translateY(-4px);
+    }
+  }
+
+  .es-float {
+    animation: es-float 6s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .es-rise {
+      animation: es-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes es-float {
+  to {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes es-rise {
+  from {
+    transform: translateY(28px);
+  }
+}

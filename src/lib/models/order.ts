@@ -4,6 +4,9 @@ export interface IOrderItem {
   product: string;
   quantity: number;
   price: number;
+  /** Chosen size and colour, so the right variant is shipped. */
+  size?: string;
+  color?: string;
 }
 
 export interface IOrder {
@@ -27,6 +30,11 @@ export interface IOrder {
   requestFingerprint?: string;
   paymentMethod: string;
   paymentStatus: string;
+  paypalOrderId?: string;
+  paypalCaptureId?: string;
+  paidAt?: Date;
+  /** Removed from the customer's own order list; the record is kept. */
+  hiddenByCustomer?: boolean;
 }
 
 const orderItemSchema = new mongoose.Schema<IOrderItem>({
@@ -54,7 +62,9 @@ const orderItemSchema = new mongoose.Schema<IOrderItem>({
         validator: Number.isFinite,
         message: 'Price must be finite'
       }
-    }
+    },
+  size: { type: String, maxlength: 60 },
+  color: { type: String, maxlength: 60 }
 }, { _id: false });
 
 const orderSchema = new mongoose.Schema<IOrder>({
@@ -137,6 +147,22 @@ const orderSchema = new mongoose.Schema<IOrder>({
     required: true,
     enum: ['pending', 'paid', 'failed'],
     default: 'pending'
+  },
+  // PayPal: set by the server only (create / capture), never from client input.
+  paypalOrderId: {
+    type: String,
+    maxlength: 36,
+    match: /^[A-Z0-9]+$/,
+  },
+  paypalCaptureId: {
+    type: String,
+    maxlength: 64,
+  },
+  paidAt: {
+    type: Date,
+  },
+  hiddenByCustomer: {
+    type: Boolean,
   }
 }, {
   timestamps: true,
@@ -152,6 +178,11 @@ orderSchema.index(
       idempotencyKey: { $type: 'string' },
     },
   },
+);
+
+orderSchema.index(
+  { paypalOrderId: 1 },
+  { unique: true, sparse: true, name: 'unique_paypal_order' },
 );
 
 const Order: mongoose.Model<IOrder> =

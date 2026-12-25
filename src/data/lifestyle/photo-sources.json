@@ -1,0 +1,139 @@
+{
+  "note": "Official manufacturer page per branded product. Pages that refuse automated requests are left alone; those products keep their illustration. \"skip\" records why an official picture was not used.",
+  "products": {
+    "playstation-5": {
+      "page": "https://www.playstation.com/de-de/ps5/"
+    },
+    "playstation-5-digital": {
+      "page": "https://www.playstation.com/de-de/ps5/buy-now/",
+      "skip": "picture shows both console models"
+    },
+    "playstation-4": {
+      "page": "https://www.playstation.com/de-de/ps4/"
+    },
+    "dualsense-controller": {
+      "page": "https://www.playstation.com/de-de/accessories/dualsense-wireless-controller/"
+    },
+    "dualshock-4-controller": {
+      "page": "https://www.playstation.com/de-de/accessories/dualshock-4-wireless-controller/"
+    },
+    "dualsense-charging-station": {
+      "page": "https://www.playstation.com/de-de/accessories/dualsense-charging-station/",
+      "extra": [
+        "https://gmedia.playstation.com/is/image/SIEPDC/ChargingStation-Standalone-16x9-01-28feb26$en?$native--t$",
+        "https://gmedia.playstation.com/is/image/SIEPDC/ChargingStation-3D-16x9-01-28feb26$en?$native--t$"
+      ]
+    },
+    "xbox-series-x": {
+      "page": "https://www.xbox.com/de-DE/consoles/xbox-series-x"
+    },
+    "xbox-series-s": {
+      "page": "https://www.xbox.com/de-DE/consoles/xbox-series-s"
+    },
+    "xbox-wireless-controller": {
+      "page": "https://www.xbox.com/de-DE/accessories/controllers/xbox-wireless-controller"
+    },
+    "xbox-wireless-headset": {
+      "page": "https://www.xbox.com/de-DE/accessories/headsets/xbox-wireless-headset"
+    },
+    "gta-6-ps5": {
+      "page": "https://www.playstation.com/de-de/games/grand-theft-auto-vi/",
+      "skip": "picture is the Ultimate Edition"
+    },
+    "resident-evil-requiem-ps5": {
+      "page": "https://www.playstation.com/de-de/games/resident-evil-requiem/"
+    },
+    "007-first-light-ps5": {
+      "page": "https://www.playstation.com/de-de/games/007-first-light/"
+    },
+    "crimson-desert-ps5": {
+      "page": "https://www.playstation.com/de-de/games/crimson-desert/",
+      "skip": "picture is the Enhanced edition"
+    },
+    "gta-5-ps4": {
+      "page": "https://www.playstation.com/de-de/games/grand-theft-auto-v/",
+      "skip": "picture is a card bundle"
+    },
+    "god-of-war-ragnarok-ps4": {
+      "page": "https://www.playstation.com/de-de/games/god-of-war-ragnarok/",
+      "skip": "picture is 20th anniversary artwork without the game title"
+    },
+    "forza-horizon-6-xbox": {
+      "page": "https://www.xbox.com/de-DE/games/forza-horizon-6"
+    },
+    "logitech-z207": {
+      "page": "https://www.logitech.com/de-de/products/speakers/z207-stereo-speakers-bluetooth.html",
+      "extra": [
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-2.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-3.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-4.png",
+        "https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/speakers/z207/gallery/z207-black-gallery-5.png"
+      ]
+    },
+    "logitech-mx-master-3s": {
+      "page": "https://www.logitech.com/de-de/products/mice/mx-master-3s.html"
+    },
+    "logitech-k380": {
+      "page": "https://www.logitech.com/de-de/products/keyboards/k380-multi-device.html",
+      "skip": "page shows the newer K380s"
+    },
+    "logitech-c920": {
+      "page": "https://www.logitech.com/de-de/products/webcams/c920-pro-hd-webcam.html",
+      "skip": "page shows the C920s, a different model"
+    },
+    "creative-pebble-v3": {
+      "page": "https://de.creative.com/p/speakers/creative-pebble-v3"
+    },
+    "jbl-flip-7": {
+      "page": "https://de.jbl.com/bluetooth-lautsprecher/FLIP-7.html"
+    },
+    "jbl-go-4": {
+      "page": "https://de.jbl.com/bluetooth-lautsprecher/GO-4.html"
+    },
+    "canon-lide-300": {
+      "page": "https://www.canon.de/scanners/canoscan-lide-300/",
+      "image": "https://cdn.media.amplience.net/i/canon/canoscan_lide_300-frt_352cef0002d04826906c68da79a8a6f2"
+    },
+    "canon-lide-400": {
+      "page": "https://www.canon.de/scanners/canoscan-lide-400/",
+      "image": "https://cdn.media.amplience.net/i/canon/canoscan_lide_400-frt_22e6f58ecdf549179999eb66d6ee8f72"
+    },
+    "epson-ecotank-et-4950": {
+      "page": "https://www.epson.de/de_DE/produkte/drucker/ecotank/ecotank-et-4950/p/40890"
+    },
+    "anker-737-power-bank": {
+      "page": "https://www.anker.com/products/a1289"
+    },
+    "anker-maggo-10k-slim": {
+      "page": "https://www.anker.com/products/a1664"
+    },
+    "anker-maggo-10k": {
+      "page": "https://www.anker.com/products/a1654"
+    },
+    "dior-sauvage": {
+      "page": "https://www.dior.com/en_int/beauty/products/sauvage-eau-de-toilette-Y0685240.html",
+      "fit": "cover"
+    },
+    "chanel-no-5": {
+      "page": "https://www.chanel.com/de/parfum/p/125530/n5-eau-de-parfum-zerstauber/"
+    },
+    "ysl-libre": {
+      "page": "https://www.yslbeauty.de/parfum/damenparfum/libre/libre-eau-de-parfum/WW-50424YSL.html"
+    },
+    "lancome-la-vie-est-belle": {
+      "page": "https://www.lancome.de/parfum/la-vie-est-belle/"
+    },
+    "armani-acqua-di-gio": {
+      "page": "https://www.armanibeauty.de/parfum/herrenduefte/acqua-di-gio/"
+    },
+    "prada-paradoxe": {
+      "page": "https://www.prada-beauty.com/fragrances/paradoxe"
+    },
+    "hugo-boss-bottled": {
+      "page": "https://www.hugoboss.com/de/boss-bottled-eau-de-toilette-100-ml/hbeu58006005_999.html"
+    },
+    "calvin-klein-ck-one": {
+      "page": "https://www.calvinklein.de/ck-one-100-ml-eau-de-toilette"
+    }
+  }
+}

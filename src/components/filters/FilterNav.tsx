@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { ReactNode, Suspense } from "react";
 import ShopSelect from "../ShopSelect";
 import ClearFilter from "./ClearFilter";
@@ -30,7 +31,11 @@ const FilterNav = ({
   usePrice,
   useColor,
   sidebar,
+  ...rest
 }: FilterOptions) => {
+  const t = useT();
+  const sortingOptions =
+    "sortingOptions" in rest ? rest.sortingOptions?.sortingOptions : undefined;
   return (
     <Suspense
       fallback={
@@ -44,14 +49,14 @@ const FilterNav = ({
       <div
         className="w-full border-b border-border pb-4"
         role="toolbar"
-        aria-label="Filter and sort products"
+        aria-label={t("Filter and sort products")}
       >
         <div className="hidden flex-wrap items-center justify-end gap-3 sm:flex">
           {useClear && <ClearFilter />}
           {sidebar}
           {useColor && <FilterByColors />}
           {usePrice && <FilterByPrize />}
-          {useSortBy && <SortBy />}
+          {useSortBy && <SortBy sortingOptions={sortingOptions} />}
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:hidden">

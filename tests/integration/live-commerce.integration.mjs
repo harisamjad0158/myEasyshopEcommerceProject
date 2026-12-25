@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 
-const BASE = "http://127.0.0.1:3000";
+const BASE = process.env.INTEGRATION_BASE_URL ?? "http://127.0.0.1:3000";
 
 async function request(
     path,

@@ -1,23 +1,89 @@
 [
-  { "title": "gadgets", "icon": "/icons/gadgets.png", "url": "shops/gadgets" },
-  { "title": "grocery", "icon": "/icons/grocery.png", "url": "shops/grocery" },
-  { "title": "bakery", "icon": "/icons/bakery.png", "url": "shops/bakery" },
+  {
+    "title": "gadgets",
+    "icon": "/icons/gadgets.png",
+    "url": "shops/gadgets"
+  },
+  {
+    "title": "grocery",
+    "icon": "/icons/grocery.png",
+    "url": "shops/grocery"
+  },
+  {
+    "title": "bakery",
+    "icon": "/icons/bakery.png",
+    "url": "shops/bakery"
+  },
   {
     "title": "clothing",
     "icon": "/icons/clothing.png",
     "url": "shops/clothing"
   },
-  { "title": "makeup", "icon": "/icons/makeup.png", "url": "shops/makeup" },
-  { "title": "bags", "icon": "/icons/bag.png", "url": "shops/bags" },
+  {
+    "title": "makeup",
+    "icon": "/icons/makeup.png",
+    "url": "shops/makeup"
+  },
+  {
+    "title": "bags",
+    "icon": "/icons/bag.png",
+    "url": "shops/bags"
+  },
   {
     "title": "furniture",
     "icon": "/icons/furniture.png",
     "url": "shops/furniture"
   },
-  { "title": "books", "icon": "/icons/books.png", "url": "shops/books" },
+  {
+    "title": "books",
+    "icon": "/icons/books.png",
+    "url": "shops/books"
+  },
   {
     "title": "medicine",
     "icon": "/icons/medicine.png",
     "url": "shops/medicine"
+  },
+  {
+    "title": "mobile-electronics",
+    "label": "Mobiles & Electronics",
+    "icon": "/electronics/photos/samsung-galaxy-s26-ultra.webp",
+    "url": "shops/mobile-electronics"
+  },
+  {
+    "title": "perfume",
+    "label": "Perfume",
+    "icon": "/lifestyle/ysl-libre.webp",
+    "url": "shops/perfume"
+  },
+  {
+    "title": "shoes",
+    "label": "Shoes",
+    "icon": "/lifestyle/mens-running-shoes.webp",
+    "url": "shops/shoes"
+  },
+  {
+    "title": "leather",
+    "label": "Leather",
+    "icon": "/lifestyle/mens-leather-jacket.webp",
+    "url": "shops/leather"
+  },
+  {
+    "title": "gaming",
+    "label": "Gaming",
+    "icon": "/lifestyle/dualsense-controller.webp",
+    "url": "shops/gaming"
+  },
+  {
+    "title": "computer",
+    "label": "Computer",
+    "icon": "/lifestyle/hp-smart-tank-5100.webp",
+    "url": "shops/computer"
+  },
+  {
+    "title": "movies",
+    "label": "Movies",
+    "icon": "/lifestyle/super-mario-galaxy-movie.webp",
+    "url": "shops/movies"
   }
 ]

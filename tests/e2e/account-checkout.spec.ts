@@ -83,6 +83,9 @@ test.describe.serial("Account and checkout journey", () => {
 
     // validation: payment method required, then addresses required
     await expect(page.getByTestId("place-order")).toBeDisabled();
+    // Two payment options; PayPal stays unavailable until the server has PayPal credentials.
+    await expect(page.getByTestId("payment-paypal")).toBeDisabled();
+    await expect(page.getByText("PayPal is not available on this server yet")).toBeVisible();
     await page.getByTestId("payment-cod").check();
     await page.getByTestId("place-order").click();
     await expect(page.getByTestId("checkout-error")).toContainText("Please fill in both shipping and billing addresses");

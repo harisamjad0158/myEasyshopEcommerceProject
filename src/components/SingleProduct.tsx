@@ -1,3 +1,9 @@
+"use client";
+
+import { handleColorChange, handleSizeChange } from "@/lib/features/cart/cartSlice";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { useLocale, useT } from "@/lib/i18n/client";
 import { formatPrice, shopLabel } from "@/lib/storefront";
 import { EmblaOptionsType } from "embla-carousel";
 import { ChevronRight, PackageCheck, Wallet } from "lucide-react";
@@ -8,6 +14,9 @@ import Counter from "./Counter";
 import RatingStar from "./RatingStar";
 import SelectVariants from "./SelectVariants";
 import ProductImageSlider from "./sliders/ProductImageSlider";
+import ElectronicsDetails from "./electronics/ElectronicsDetails";
+import ElectronicsVariants from "./electronics/ElectronicsVariants";
+import { ELECTRONICS_SLUG, electronicsCategoryLabel } from "@/lib/electronics";
 
 type SingleProductProps = {
   product: SingleProductType;
@@ -16,6 +25,8 @@ type SingleProductProps = {
 const OPTIONS: EmblaOptionsType = {};
 
 const SingleProduct = ({ product }: SingleProductProps) => {
+  const t = useT();
+  const locale = useLocale();
   const {
     _id,
     title,
@@ -27,40 +38,46 @@ const SingleProduct = ({ product }: SingleProductProps) => {
     rating,
   } = product;
 
+  // A choice made on another product must not carry over to this one.
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(handleColorChange(undefined));
+    dispatch(handleSizeChange(undefined));
+  }, [_id, dispatch]);
+
+  const isElectronics = shop_category === ELECTRONICS_SLUG;
   const hasColors = Array.isArray(product.colors) && product.colors.length > 0;
   const hasSizes = Array.isArray(product.sizes) && product.sizes.length > 0;
-  const needsVariants = shop_category === "clothing";
-  const variantsUnavailable = needsVariants && (!hasColors || !hasSizes);
   const hasOldPrice =
     typeof product.oldPrice === "number" && product.oldPrice > price;
   const inStock = typeof product.amount === "number" && product.amount > 0;
 
   return (
     <div className="es-container pb-12 pt-6">
-      <nav aria-label="Breadcrumb">
+      <nav aria-label={t("Breadcrumb")}>
         <ol className="flex flex-wrap items-center gap-1.5 text-sm text-foreground/70">
           <li>
             <Link href="/" className="hover:text-foreground">
-              Home
+              {t("Home")}
             </Link>
           </li>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <li>
             <Link href={`/shops/${shop_category}`} className="hover:text-foreground">
-              {shopLabel(shop_category)}
+              {t(shopLabel(shop_category))}
             </Link>
           </li>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <li aria-current="page" className="line-clamp-1 font-medium text-foreground">
-            {title}
+            {t(title)}
           </li>
         </ol>
       </nav>
 
       <div className="mt-6 grid gap-8 md:grid-cols-2 lg:gap-14">
         <div className="product-gallery w-full">
-          <div className="rounded-2xl bg-secondary p-4 sm:p-6">
-            <ProductImageSlider images={image} options={OPTIONS} />
+          <div className="es-image-well rounded-2xl p-4 sm:p-6">
+            <ProductImageSlider title={t(title)} images={image} options={OPTIONS} />
           </div>
         </div>
 
@@ -69,11 +86,13 @@ const SingleProduct = ({ product }: SingleProductProps) => {
             href={`/shops/${shop_category}`}
             className="es-eyebrow hover:underline"
           >
-            {shopLabel(shop_category)}
+            {isElectronics && product.brand
+              ? `${product.brand} · ${t(shopLabel(shop_category))}`
+              : t(shopLabel(shop_category))}
           </Link>
           <div className="mt-2 flex items-start justify-between gap-4">
             <h1 className="text-2xl font-semibold leading-tight sm:text-3xl">
-              {title}
+              {t(title)}
             </h1>
             <AddToWishlist product={product} />
           </div>
@@ -82,7 +101,7 @@ const SingleProduct = ({ product }: SingleProductProps) => {
             <div className="mt-3 flex items-center gap-2">
               <RatingStar ratingNumber={rating} className="text-base" />
               <span className="text-sm text-muted-foreground">
-                {rating.toFixed(1)} out of 5
+                {rating.toFixed(1)} {t("out of 5")}
               </span>
             </div>
           )}
@@ -93,13 +112,18 @@ const SingleProduct = ({ product }: SingleProductProps) => {
             </p>
             {hasOldPrice && (
               <del className="text-base text-muted-foreground">
-                <span className="sr-only">Was </span>
+                <span className="sr-only">{t("Was")} </span>
                 {formatPrice(product.oldPrice)}
               </del>
             )}
-            {unit_of_measure && (
+            {unit_of_measure && !isElectronics && (
               <span className="text-sm text-muted-foreground">
-                per {unit_of_measure}
+                {t("per")} {t(unit_of_measure)}
+              </span>
+            )}
+            {isElectronics && product.isDemoPrice && (
+              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-foreground/80">
+                {t("Demo price")}
               </span>
             )}
           </div>
@@ -114,27 +138,38 @@ const SingleProduct = ({ product }: SingleProductProps) => {
               aria-hidden="true"
             />
             {inStock
-              ? `In stock · ${product.amount} ${unit_of_measure || "units"} available`
-              : "Out of stock"}
+              ? t("In stock · {amount} {v} available", { amount: product.amount, v: t(unit_of_measure || "units") })
+              : t("Out of stock")}
+            {isElectronics && product.isDemoStock && (
+              <span className="font-normal text-muted-foreground">{t("(demo stock)")}</span>
+            )}
           </p>
 
           {product?.description && (
             <p className="mt-5 leading-relaxed text-foreground/80">
-              {product.description}
+              {locale === "de" && product.descriptionDe ? product.descriptionDe : t(product.description)}
             </p>
           )}
 
-          {(hasColors || hasSizes) && (
+          {isElectronics && (hasColors || hasSizes) && (
+            <ElectronicsVariants
+              productId={_id}
+              colors={product.colors}
+              storage={product.sizes}
+            />
+          )}
+
+          {!isElectronics && (hasColors || hasSizes) && (
             <div className="mt-6 flex flex-wrap gap-4">
               {hasColors && (
                 <div>
-                  <p className="mb-1.5 text-sm font-medium">Colour</p>
+                  <p className="mb-1.5 text-sm font-medium">{t("Colour")}</p>
                   <SelectVariants colors={product.colors} productId={_id} />
                 </div>
               )}
               {hasSizes && (
                 <div>
-                  <p className="mb-1.5 text-sm font-medium">Size</p>
+                  <p className="mb-1.5 text-sm font-medium">{t("Size")}</p>
                   <SelectVariants sizes={product.sizes} productId={_id} />
                 </div>
               )}
@@ -143,7 +178,7 @@ const SingleProduct = ({ product }: SingleProductProps) => {
 
           <div className="mt-6 border-t border-border pt-6">
             <p className="mb-2 text-sm font-medium" id="qty-label">
-              Quantity
+              {t("Quantity")}
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Counter
@@ -163,50 +198,47 @@ const SingleProduct = ({ product }: SingleProductProps) => {
                 product={{
                   _id,
                   title,
-                  description: product.description || "",
+                  description: t(product.description) || "",
                   price,
                   categories: product.categories || [],
                   image,
                   unit_of_measure,
                   shop_category,
+                  colors: product.colors,
+                  sizes: product.sizes,
                 }}
               />
             </div>
-            {variantsUnavailable && (
-              <p className="mt-3 text-sm text-foreground/70" role="note">
-                This item needs a colour and size before it can be added to the
-                cart, and none are listed for it yet.
-              </p>
-            )}
           </div>
 
           <ul className="mt-6 grid gap-3 rounded-xl border border-border p-4 text-sm sm:grid-cols-2">
             <li className="flex items-center gap-2.5">
               <Wallet className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              Cash on delivery
+              {t("Cash on delivery")}
             </li>
             <li className="flex items-center gap-2.5">
               <PackageCheck className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              Tracked in your order history
+              {t("Tracked in your order history")}
             </li>
           </ul>
 
           {categories?.length > 0 && (
             <p className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-medium">Categories:</span>
-              {categories.map((item) => (
+              <span className="font-medium">{t("Categories:")}</span>
+              {(isElectronics ? categories.filter((c) => electronicsCategoryLabel(c)) : categories).map((item) => (
                 <Link
                   href={`/shops/${shop_category}/${item}`}
                   key={item}
                   className="es-chip capitalize"
                 >
-                  {item}
+                  {(isElectronics && electronicsCategoryLabel(item)) || item}
                 </Link>
               ))}
             </p>
           )}
         </div>
       </div>
+      {isElectronics && <ElectronicsDetails product={product} />}
     </div>
   );
 };

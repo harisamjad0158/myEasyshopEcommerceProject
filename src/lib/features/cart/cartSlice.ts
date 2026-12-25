@@ -52,8 +52,10 @@ export const cartSlice = createSlice({
       );
 
       if (item) {
-        item.selectedColor = state.selectedColor;
-        item.selectedSize = state.selectedSize;
+        // Changing one option keeps the other one that was already chosen.
+        item.selectedColor = state.selectedColor ?? item.selectedColor;
+        item.selectedSize = state.selectedSize ?? item.selectedSize;
+        localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
         return;
       }
       state.cartItems = [...state.cartItems, action.payload];
@@ -95,6 +97,7 @@ export const cartSlice = createSlice({
           return;
         }
         item.amount = item.amount ? item.amount - 1 : 1;
+        localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
         return;
       }
     },

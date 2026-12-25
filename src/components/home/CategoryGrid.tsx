@@ -1,24 +1,35 @@
-import { STOREFRONT_SHOPS } from "@/lib/storefront";
+"use client";
+
+import { useT } from "@/lib/i18n/client";
+import { ELECTRONICS_SHOP } from "@/lib/electronics";
+import { MENU_SHOPS } from "@/lib/storefront";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const CategoryGrid = () => (
+const tiles = [
+  { ...ELECTRONICS_SHOP, blurb: "Phones, tablets and gadgets" },
+  ...MENU_SHOPS,
+];
+
+const CategoryGrid = () => {
+  const t = useT();
+  return (
   <section className="es-container es-section" aria-labelledby="categories-title">
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <p className="es-eyebrow">Categories</p>
+        <p className="es-eyebrow">{t("Categories")}</p>
         <h2 id="categories-title" className="es-heading mt-1.5">
-          Shop by category
+          {t("Shop by category")}
         </h2>
       </div>
       <Link href="/shops" className="es-link hidden text-sm sm:inline-flex">
-        All shops
+        {t("All shops")}
       </Link>
     </div>
 
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8 lg:gap-4">
-      {STOREFRONT_SHOPS.map((shop) => (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 lg:gap-4">
+      {tiles.map((shop) => (
         <li key={shop.slug}>
           <Link
             href={`/shops/${shop.slug}`}
@@ -33,9 +44,9 @@ const CategoryGrid = () => (
                 className="es-product-img h-14 w-14 object-contain"
               />
             </span>
-            <span className="mt-3 text-sm font-semibold">{shop.label}</span>
+            <span className="mt-3 text-sm font-semibold">{t(shop.label)}</span>
             <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
-              {shop.blurb}
+              {t(shop.blurb)}
             </span>
           </Link>
         </li>
@@ -45,9 +56,10 @@ const CategoryGrid = () => (
       href="/shops"
       className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold sm:hidden"
     >
-      All shops <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      {t("All shops")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
     </Link>
   </section>
 );
+};
 
 export default CategoryGrid;

@@ -35,12 +35,11 @@ describe("SearchBar", () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
-  it("asks for a category when none is selected (previously failed silently)", () => {
+  it("searches every shop when no category is selected", () => {
     render(<SearchBar />);
     type("router");
     submit();
-    expect(screen.getByRole("status").textContent).toBe("Choose a category to search in.");
-    expect(router.push).not.toHaveBeenCalled();
+    expect(router.push).toHaveBeenCalledWith("/search?q=router");
   });
 
   it("defaults the category to the shop being browsed and keeps the /shops/{shop}?q= contract", () => {
@@ -64,7 +63,7 @@ describe("SearchBar", () => {
     render(<SearchBar />);
     type("x");
     submit();
-    expect(screen.getByRole("status").textContent).toBe("Choose a category to search in.");
+    expect(router.push).toHaveBeenCalledWith("/search?q=x");
   });
 });
 

@@ -1,0 +1,502 @@
+{
+  "note": "Manufacturer product photos (official pages). Products not listed use their EasyShop illustration.",
+  "products": {
+    "apple-airpods-5": {
+      "image": "/electronics/photos/apple-airpods-5.webp",
+      "sourcePage": "https://www.apple.com/de/airpods-5/specs/",
+      "sourceImage": "https://www.apple.com/v/airpods-5/a/images/meta/airpods-5__bwo9ith0md42_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-airpods-5-wireless": {
+      "image": "/electronics/photos/apple-airpods-5-wireless.webp",
+      "sourcePage": "https://www.apple.com/de/airpods-5/specs/",
+      "sourceImage": "https://www.apple.com/v/airpods-5/a/images/meta/airpods-5__bwo9ith0md42_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-airpods-max-2": {
+      "image": "/electronics/photos/apple-airpods-max-2.webp",
+      "sourcePage": "https://www.apple.com/de/airpods-max/specs/",
+      "sourceImage": "https://www.apple.com/v/airpods-max/k/images/meta/airpods-max_specs__bzb86e6wtxzm_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-airpods-pro-3": {
+      "image": "/electronics/photos/apple-airpods-pro-3.webp",
+      "sourcePage": "https://www.apple.com/de/airpods-pro/specs/",
+      "sourceImage": "https://www.apple.com/v/airpods-pro/s/images/meta/og__c0ceegchesom_specs.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-a16": {
+      "image": "/electronics/photos/apple-ipad-a16.webp",
+      "sourcePage": "https://www.apple.com/de/ipad-11/specs/",
+      "sourceImage": "https://www.apple.com/v/ipad-11/specs/d/images/meta/ipad-11_specs__bdyzr0g7cz9e_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-air-11-m4": {
+      "image": "/electronics/photos/apple-ipad-air-11-m4.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-ipad/ipad-air",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-air-finish-select-gallery-202405-11inch-space-gray-wifi?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1713820129982",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-air-13-m4": {
+      "image": "/electronics/photos/apple-ipad-air-13-m4.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-ipad/ipad-air",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-air-finish-select-gallery-202405-11inch-space-gray-wifi?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1713820129982",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-mini-a20-pro": {
+      "image": "/electronics/photos/apple-ipad-mini-a20-pro.webp",
+      "sourcePage": "https://www.apple.com/de/ipad-mini/specs/",
+      "sourceImage": "https://www.apple.com/v/ipad-mini/a/images/meta/ipad_mini_specs__b54mom6nhuxe_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-pro-11-m5": {
+      "image": "/electronics/photos/apple-ipad-pro-11-m5.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-ipad/ipad-pro",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-finish-select-202405-11inch-silver-glossy-wifi?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1758631563688",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-ipad-pro-13-m5": {
+      "image": "/electronics/photos/apple-ipad-pro-13-m5.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-ipad/ipad-pro",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-finish-select-202405-11inch-silver-glossy-wifi?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1758631563688",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-16": {
+      "image": "/electronics/photos/apple-iphone-16.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-iphone/iphone-16",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch_GEO_EMEA?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1724710494350",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-17": {
+      "image": "/electronics/photos/apple-iphone-17.webp",
+      "sourcePage": "https://www.apple.com/de/iphone-17/specs/",
+      "sourceImage": "https://www.apple.com/euro/iphone-17/a/generic/images/meta/iphone-17_specs__baxuovjp6n6a_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-17e": {
+      "image": "/electronics/photos/apple-iphone-17e.webp",
+      "sourcePage": "https://www.apple.com/de/iphone-17e/specs/",
+      "sourceImage": "https://www.apple.com/v/iphone-17e/c/images/meta/iphone17e_specs__b9s8kb5q7s5e_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-18-pro": {
+      "image": "/electronics/photos/apple-iphone-18-pro.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-model-unselect-gallery-1-202609?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1786041739689",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-18-pro-max": {
+      "image": "/electronics/photos/apple-iphone-18-pro-max.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-model-unselect-gallery-1-202609?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1786041739689",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-air": {
+      "image": "/electronics/photos/apple-iphone-air.webp",
+      "sourcePage": "https://www.apple.com/de/iphone-air/specs/",
+      "sourceImage": "https://www.apple.com/v/iphone-air/g/images/meta/iphone-air_specs__tvk87wfx1oi2_og.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-air-magsafe-battery": {
+      "image": "/electronics/photos/apple-iphone-air-magsafe-battery.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MGPG4",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGPG4?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1754593785772",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-iphone-duo": {
+      "image": "/electronics/photos/apple-iphone-duo.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-iphone/iphone-duo",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-duo-finish-unselect-gallery-2-202609_GEO_EMEA?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1788026660066",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-magic-keyboard-folio": {
+      "image": "/electronics/photos/apple-magic-keyboard-folio.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MQDP3",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQDP3D?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1665496513254",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-magic-keyboard-ipad-air": {
+      "image": "/electronics/photos/apple-magic-keyboard-ipad-air.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MDFW4",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MDFW4D?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1760002912070",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-magic-keyboard-ipad-pro": {
+      "image": "/electronics/photos/apple-magic-keyboard-ipad-pro.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MWR43",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MWR43D?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1759497851026",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-pencil-1st-gen": {
+      "image": "/electronics/photos/apple-pencil-1st-gen.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MYQW3",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MK0C2?wid=4000&hei=4000&fmt=jpeg&qlt=95&.v=1564075356758",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-pencil-2nd-gen": {
+      "image": "/electronics/photos/apple-pencil-2nd-gen.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MXN43",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MU8F2?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1540596407165",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-pencil-pro": {
+      "image": "/electronics/photos/apple-pencil-pro.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MX2D3",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MX2D3?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1713841707336",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-pencil-usb-c": {
+      "image": "/electronics/photos/apple-pencil-usb-c.webp",
+      "sourcePage": "https://www.apple.com/de/shop/goto/product/MUWA3",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MUWA3?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1695933856697",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-watch-se-3": {
+      "image": "/electronics/photos/apple-watch-se-3.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-watch/apple-watch-se",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/se-case-unselect-gallery-1-202609_GEO_DE?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1787709252523",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-watch-series-12": {
+      "image": "/electronics/photos/apple-watch-series-12.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-watch/apple-watch",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/s12-case-unselect-gallery-1-202609_GEO_DE?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1787726537606",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-watch-ultra-4": {
+      "image": "/electronics/photos/apple-watch-ultra-4.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-watch/apple-watch-ultra",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ultra-case-unselect-gallery-1-202609_GEO_DE?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1787876543185",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-10": {
+      "image": "/electronics/photos/google-pixel-10.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_10?hl=de",
+      "sourceImage": "https://storage.googleapis.com/mannequin/auto//cart/2026-07-13_19h12m_ede259ba-0a06-453f-aad1-42d57c22e2f0/cart-%5Bfrankel,ultra-blue%5D.png",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-10-pro": {
+      "image": "/electronics/photos/google-pixel-10-pro.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_10_pro?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/cUnl8qDLSpzTlH9_9fIEpNHq8EiVH-JwF-r0FPGha83zS26d0FO4LYUxYDU-k3CO6VDt9pyMOHWXiSvvFcenGccNM5B1L8TVO-2OtA=w1000-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-10-pro-fold": {
+      "image": "/electronics/photos/google-pixel-10-pro-fold.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_10_pro_fold?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/vhWzJI7EGBqM6fOEPH0H9OLEJaKR8dt2ayHgGUscypsN7xQPG0gMEe_PpnoX4kbSwEmiYjjJitNtNJqoS0Af8WIS3gtcgjSw0soS=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-10-pro-xl": {
+      "image": "/electronics/photos/google-pixel-10-pro-xl.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_10_pro?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/cUnl8qDLSpzTlH9_9fIEpNHq8EiVH-JwF-r0FPGha83zS26d0FO4LYUxYDU-k3CO6VDt9pyMOHWXiSvvFcenGccNM5B1L8TVO-2OtA=w1000-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-10a": {
+      "image": "/electronics/photos/google-pixel-10a.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_10a?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/HyZQWQmq6tM99Yu7I8Qhdacm0TVZbZm5MrT2vOQoE6j9J7TbEQny93wHdmj9NxoPJcJhbsZls3QkUZDFHC7ABzYzcixffckurw=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-11": {
+      "image": "/electronics/photos/google-pixel-11.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_11?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/LjR1DUAaIcVR0fFVnE3g4l3AGqJPRBNjyLnJ0M36zxjz7K4U67KJOw5s9QhafDcCpoYYqt8KW5TWShPoBcdSG7wZIyUOYoFliW4=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-11-pro": {
+      "image": "/electronics/photos/google-pixel-11-pro.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_11_pro?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/wDDDdufrDg1fmakvzbW6llGw-vcfA9BaVUO0BgnxrltoQdgkM_j3jF_GUhHwLsehRWjmcZAaE7q7m2R_36-ul3ZUF-_L3GgJg8E=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-11-pro-fold": {
+      "image": "/electronics/photos/google-pixel-11-pro-fold.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_11_pro_fold?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/qPqgGl2X9rR4P6nv0QCrMXFIAGKq2YTED6GciAeln694oG9i0puWokhP8qEry2VJVsHbvvSSU32oM6SmtnT2Khnx_MEgi2hB9g=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "google-pixel-11-pro-xl": {
+      "image": "/electronics/photos/google-pixel-11-pro-xl.webp",
+      "sourcePage": "https://store.google.com/de/product/pixel_11_pro?hl=de",
+      "sourceImage": "https://lh3.googleusercontent.com/wDDDdufrDg1fmakvzbW6llGw-vcfA9BaVUO0BgnxrltoQdgkM_j3jF_GUhHwLsehRWjmcZAaE7q7m2R_36-ul3ZUF-_L3GgJg8E=w1600-nu-rj-sc0xffffffff",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "nothing-phone-3": {
+      "image": "/electronics/photos/nothing-phone-3.webp",
+      "sourcePage": "https://de.nothing.tech/products/phone-3",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0583/0072/7462/files/0000s_0011_Phone-3-white.png?v=1753690421",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "nothing-phone-4a-pro": {
+      "image": "/electronics/photos/nothing-phone-4a-pro.webp",
+      "sourcePage": "https://de.nothing.tech/products/phone-4a-pro",
+      "sourceImage": "https://cdn.shopify.com/s/files/1/0583/0072/7462/files/Phone-4a-Pro-Black.png?v=1772252149",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "oneplus-15": {
+      "image": "/electronics/photos/oneplus-15.webp",
+      "sourcePage": "https://www.oneplus.com/global/15",
+      "sourceImage": "https://www.oneplus.com/content/dam/oneplus/2025/nav/op15_sand.png",
+      "via": "pinned",
+      "fetchedAt": "2026-12-22"
+    },
+    "oneplus-nord-6": {
+      "image": "/electronics/photos/oneplus-nord-6.webp",
+      "sourcePage": "https://www.oneplus.com/global/nord-6",
+      "sourceImage": "https://www.oneplus.com/content/dam/oneplus/2026/product-station/oneplus-nord-6/nav/OnePlus_VW_Mint_296x296.png",
+      "via": "pinned",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-anti-reflecting-film-s26-ultra": {
+      "image": "/electronics/photos/samsung-anti-reflecting-film-s26-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-anti-reflecting-film-transparent-ef-us948ctegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26ultra-us948-ef-us948ctegww-thumb-550759085",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-anti-reflecting-protector-tab-s12-plus": {
+      "image": "/electronics/photos/samsung-anti-reflecting-protector-tab-s12-plus.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/anti-reflecting-screen-protector-for-galaxy-tab-s12-plus-transparent-ef-ux840ctegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-ux840ctegww/gallery/de-galaxy-tab-s12-plus-anti-reflecting-screen-protector-ef-ux840-ef-ux840ctegww-thumb-554749140",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-book-cover-keyboard-slim-tab-s12-plus": {
+      "image": "/electronics/photos/samsung-book-cover-keyboard-slim-tab-s12-plus.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/book-cover-keyboard-slim-for-galaxy-tab-s12-plus-black-ef-dx840bbegde/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-dx840bbegde/gallery/de-galaxy-tab-s12-plus-book-cover-keyboard-slim-ef-dx840-ef-dx840bbegde-thumb-554745307",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-book-cover-keyboard-slim-tab-s12-ultra": {
+      "image": "/electronics/photos/samsung-book-cover-keyboard-slim-tab-s12-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-tab-s11-ultra-book-cover-keyboard-slim-black-ef-dx930bbegde/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-dx930bbegde/gallery/de-galaxy-tab-s11-ultra-book-cover-keyboard-slim-ef-dx930-ef-dx930bbegde-thumb-548987501",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-book-cover-tab-s12-ultra": {
+      "image": "/electronics/photos/samsung-book-cover-tab-s12-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-tab-s11-ultra-book-cover-white-ef-bx930pwegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-bx930pwegww/gallery/de-galaxy-tab-s11-ultra-book-cover-ef-bx930-ef-bx930pwegww-thumb-548987636",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-clear-case-a57": {
+      "image": "/electronics/photos/samsung-clear-case-a57.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-a57-5g-clear-case-transparent-ef-qa576ctegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-qa576ctegww/gallery/de-galaxy-a57-5g-clear-case-ef-qa576-ef-qa576ctegww-thumb-551698037",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-clear-magnet-case-z-fold8": {
+      "image": "/electronics/photos/samsung-clear-magnet-case-z-fold8.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-z-fold8-clear-magnet-case-transparent-ef-cf971ctegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-z-fold8-cf971-ef-cf971ctegww-thumb-553519773",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-a37-5g": {
+      "image": "/electronics/photos/samsung-galaxy-a37-5g.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/assets/de/offer/galaxy-a37/color-selection/260320_a37_graygreen_color-section_buypage_1600x864px.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-a57-5g": {
+      "image": "/electronics/photos/samsung-galaxy-a57-5g.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/assets/de/offer/galaxy-a57/color-selection/260320_a57_navy_color-section_buypage_1600x864px.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-buds4": {
+      "image": "/electronics/photos/samsung-galaxy-buds4.webp",
+      "sourcePage": "https://www.samsung.com/de/audio-sound/galaxy-buds/galaxy-buds4-white-sm-r540nzwadbt/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-buds4-r540-sm-r540nzwadbt-thumb-551006440",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-buds4-pro": {
+      "image": "/electronics/photos/samsung-galaxy-buds4-pro.webp",
+      "sourcePage": "https://www.samsung.com/de/audio-sound/galaxy-buds/galaxy-buds4-pro-white-sm-r640nzwadbt/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-buds4-r640-sm-r640nzwadbt-thumb-551045775",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-s26": {
+      "image": "/electronics/photos/samsung-galaxy-s26.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-s26/buy/05_Color-Selection/M1_Color-Selection/M1_Color-Selection_Cobalt-Violet_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-s26-fe": {
+      "image": "/electronics/photos/samsung-galaxy-s26-fe.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-s741blgdeub/gallery/de-galaxy-s26-fe-sm-s741-sm-s741blgdeub-thumb-554385936",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-s26-plus": {
+      "image": "/electronics/photos/samsung-galaxy-s26-plus.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-s26/buy/05_Color-Selection/M1_Color-Selection/M1_Color-Selection_Cobalt-Violet_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-s26-ultra": {
+      "image": "/electronics/photos/samsung-galaxy-s26-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-s26-ultra/buy/05_Color-Selection/Color-Selection_Cobalt-Violet_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-tab-a11": {
+      "image": "/electronics/photos/samsung-galaxy-tab-a11.webp",
+      "sourcePage": "https://www.samsung.com/de/tablets/galaxy-tab-a/galaxy-tab-a11-gray-64gb-sm-x130nzaaeub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-x130nzaaeub/gallery/de-galaxy-tab-a11-sm-x130-sm-x130nzaaeub-thumb-549300926",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-tab-a11-plus": {
+      "image": "/electronics/photos/samsung-galaxy-tab-a11-plus.webp",
+      "sourcePage": "https://www.samsung.com/de/tablets/galaxy-tab-a/galaxy-tab-a11-plus-silver-256gb-sm-x230nzspeub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-x230nzspeub/gallery/de-galaxy-tab-a11-plus-sm-x230-sm-x230nzspeub-thumb-550023617",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-tab-s12-ultra": {
+      "image": "/electronics/photos/samsung-galaxy-tab-s12-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/tablets/galaxy-tab-s/galaxy-tab-s12-ultra-gray-256gb-sm-x940nzareub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-x940nzareub/gallery/de-galaxy-tab-s12-ultra-sm-x940-sm-x940nzareub-thumb-554733161",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-watch-ultra2": {
+      "image": "/electronics/photos/samsung-galaxy-watch-ultra2.webp",
+      "sourcePage": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-watch-ultra2-l710-sm-l715fzsaeub-thumb-553749706",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-watch8-classic-46mm": {
+      "image": "/electronics/photos/samsung-galaxy-watch8-classic-46mm.webp",
+      "sourcePage": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkadbt/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/f2507/gallery/de-galaxy-watch8-classic-l500-sm-l500nzkadbt-thumb-547693814",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-watch9-40mm": {
+      "image": "/electronics/photos/samsung-galaxy-watch9-40mm.webp",
+      "sourcePage": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch9-40mm-graphite-bluetooth-sm-l340nzkaeub/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-watch9-l340-sm-l340nzkaeub-thumb-553794200",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-z-flip8": {
+      "image": "/electronics/photos/samsung-galaxy-z-flip8.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-z-flip8/05_Color_Selection/B8_Color_Selection_Graphite_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-z-fold8": {
+      "image": "/electronics/photos/samsung-galaxy-z-fold8.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-z-fold8/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-z-fold8/05_Color_Selection/H8_Color_Selection_Lavender_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-galaxy-z-fold8-ultra": {
+      "image": "/electronics/photos/samsung-galaxy-z-fold8-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/smartphones/galaxy-z-fold8-ultra/buy/",
+      "sourceImage": "https://images.samsung.com/de/smartphones/galaxy-z-fold8-ultra/05_Color_Selection/Q8_Color_Selection_Graphite_PC.jpg",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-hochuen-360-magnet-stand": {
+      "image": "/electronics/photos/samsung-hochuen-360-magnet-stand.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/360-stand-magnet-black-gp-teu026hcabw/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/gp-teu026hcabw/gallery/de-360-stand-magnet-gp-teu026hcabw-thumb-554137235",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-magnet-wireless-charger-25w": {
+      "image": "/electronics/photos/samsung-magnet-wireless-charger-25w.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/magnet-wireless-charger-dark-gray-ep-p2900bbegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-ep-p2900-ep-p2900bbegww-thumb-550773696",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-powerbank-10000-25w": {
+      "image": "/electronics/photos/samsung-powerbank-10000-25w.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/battery-pack-10-000mah-beige-eb-p3401xuegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/eb-p3401xuegww/gallery/de-10ah-battery-pack-eb-p3401-eb-p3401xuegww-thumb-552567476",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-pro-keyboard-tab-s12-plus": {
+      "image": "/electronics/photos/samsung-pro-keyboard-tab-s12-plus.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/pro-keyboard-for-galaxy-tab-s12-plus-gray-ef-dx845bjegde/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/ef-dx845bjegde/gallery/de-galaxy-tab-s12-plus-pro-keyboard-ef-dx845-ef-dx845bjegde-thumb-554743530",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-s-pen-s26-ultra": {
+      "image": "/electronics/photos/samsung-s-pen-s26-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-s-pen-light-blue-ej-ps948blegeu/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26ultra-ejps948-ej-ps948blegeu-thumb-550759150",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "samsung-silicone-magnet-case-s26-ultra": {
+      "image": "/electronics/photos/samsung-silicone-magnet-case-s26-ultra.webp",
+      "sourcePage": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-silicone-magnet-case-white-ef-es948cwegww/",
+      "sourceImage": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26ultra-es948-ef-es948cwegww-thumb-550758820",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    }
+  }
+}

@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { removeCookies } from "@/app/actions";
 import { setAuthenticated } from "@/lib/features/auth/authSlice";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -30,6 +31,7 @@ const links = [
 ];
 
 const ProfileSidebar = () => {
+  const t = useT();
   const pathname = usePathname();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -45,8 +47,8 @@ const ProfileSidebar = () => {
 
   return (
     <>
-      <nav className="p-3" aria-label="Account">
-        <p className="es-eyebrow px-3 pb-2 pt-2">My account</p>
+      <nav className="p-3" aria-label={t("Account")}>
+        <p className="es-eyebrow px-3 pb-2 pt-2">{t("My account")}</p>
         <AnimatePresence>
           <ul className="space-y-0.5">
             {links.map((link) => (
@@ -58,12 +60,10 @@ const ProfileSidebar = () => {
                     pathname === link.url ? "bg-secondary font-semibold text-foreground" : "text-foreground/80"
                   } block rounded-lg px-4 py-2.5 text-sm transition-colors hover:bg-secondary hover:text-foreground`}
                 >
-                  {link.title}
+                  {t(link.title)}
                 </Link>
                 {pathname === link.url && (
-                  <motion.div
-                    layout
-                    layoutId="slideline"
+                  <m.div
                     transition={{ type: "spring" }}
                     className="absolute left-0 top-1.5 h-[calc(100%-12px)] w-1 rounded-full bg-primary"
                   />
@@ -77,7 +77,7 @@ const ProfileSidebar = () => {
                 className="block w-full rounded-lg px-4 py-2.5 text-left text-sm text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
                 onClick={() => setIsConfirm(!isConfirm)}
               >
-                Sign out
+                {t("Sign out")}
               </button>
             </li>
           </ul>
@@ -91,14 +91,14 @@ const ProfileSidebar = () => {
         className="w-fit h-fit"
       >
         <div className="flex max-w-sm flex-col items-center gap-2 p-6 text-center">
-          <h2 className="text-lg font-semibold">Sign out of EasyShop?</h2>
-          <p className="text-sm text-muted-foreground">Your cart stays saved on this device.</p>
+          <h2 className="text-lg font-semibold">{t("Sign out of EasyShop?")}</h2>
+          <p className="text-sm text-muted-foreground">{t("Your cart stays saved on this device.")}</p>
           <div className="mt-3 flex items-center gap-3">
             <Button type="button" variant="outline" onClick={() => setIsConfirm(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="button" variant="dark" onClick={handleLogout}>
-              Sign out
+              {t("Sign out")}
             </Button>
           </div>
         </div>

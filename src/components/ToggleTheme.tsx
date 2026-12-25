@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -14,6 +15,7 @@ import {
 import { FiMonitor } from "react-icons/fi";
 
 export function ToggleTheme() {
+  const t = useT();
   const { setTheme } = useTheme();
 
   return (
@@ -22,7 +24,7 @@ export function ToggleTheme() {
         <Button variant="outline" size="icon">
           <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">{t("Toggle theme")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="z-[999]">
@@ -33,7 +35,7 @@ export function ToggleTheme() {
           <span className="text-foreground">
             <Sun className="h-[1.2rem] w-[1.2rem]" />
           </span>
-          <span>Light</span>
+          <span>{t("Light")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("dark")}
@@ -42,7 +44,7 @@ export function ToggleTheme() {
           <span className="text-foreground">
             <Moon className="h-[1.2rem] w-[1.2rem]" />
           </span>
-          <span>Dark</span>
+          <span>{t("Dark")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("system")}
@@ -51,7 +53,7 @@ export function ToggleTheme() {
           <span className="text-foreground">
             <FiMonitor className="h-[1.2rem] w-[1.2rem]" />
           </span>
-          <span>System</span>
+          <span>{t("System")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

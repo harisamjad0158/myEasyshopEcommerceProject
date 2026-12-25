@@ -14,6 +14,7 @@ import {
   changeOrderStatus,
   handleOrderError,
   populateOrder,
+  removeOrder,
 } from '@/lib/commerce/order-service';
 
 type RouteContext = {
@@ -112,6 +113,12 @@ export async function DELETE(
     }
 
     await dbConnect();
+
+    // ?remove=true also takes the order off the customer's list.
+    if (new URL(request.url).searchParams.get('remove') === 'true') {
+      await removeOrder(id.data, auth.userId);
+      return NextResponse.json({ removed: true });
+    }
 
     const order = await changeOrderStatus(
       id.data,

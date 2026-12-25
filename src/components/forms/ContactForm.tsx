@@ -1,4 +1,6 @@
 "use client";
+
+import { useT } from "@/lib/i18n/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -14,8 +16,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "../ui/textarea";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
-export const CONTACT_EMAIL = "iemafzalhassan@gmail.com";
 
 const formSchema = z.object({
   name: z
@@ -32,6 +34,7 @@ const formSchema = z.object({
 });
 
 const ContactForm = () => {
+  const t = useT();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -58,9 +61,9 @@ const ContactForm = () => {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Full Name</FormLabel>
+                <FormLabel>{t("Full Name")}</FormLabel>
                 <FormControl>
-                  <Input autoComplete="name" placeholder="Your name" {...field} />
+                  <Input autoComplete="name" placeholder={t("Your name")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -72,9 +75,9 @@ const ContactForm = () => {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t("Email")}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder="you@example.com" {...field} />
+                  <Input type="email" autoComplete="email" placeholder={t("you@example.com")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -86,10 +89,10 @@ const ContactForm = () => {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Message</FormLabel>
+                <FormLabel>{t("Message")}</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Type your message here."
+                    placeholder={t("Type your message here.")}
                     {...field}
                   />
                 </FormControl>
@@ -98,9 +101,9 @@ const ContactForm = () => {
             )}
           />
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit">Open in email app</Button>
+            <Button type="submit">{t("Open in email app")}</Button>
             <p className="text-xs text-foreground/70">
-              Your message opens in your email app, ready to send.
+              {t("Your message opens in your email app, ready to send.")}
             </p>
           </div>
         </form>

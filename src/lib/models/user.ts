@@ -4,7 +4,10 @@ import bcrypt from 'bcryptjs';
 export interface IUser {
   name: string;
   email: string;
-  password: string;
+  /** Absent for accounts created with Google sign-in. */
+  password?: string;
+  /** Google OpenID Connect subject identifier (stable account id). */
+  googleSub?: string;
   role: 'user' | 'admin';
   avatar?: string;
   addresses?: {
@@ -31,9 +34,21 @@ const userSchema = new mongoose.Schema<IUser>({
   },
   password: {
     type: String,
-    required: [true, 'Please provide a password'],
+    // Required unless the account signs in with Google only.
+    required: [
+      function (this: { googleSub?: string }) {
+        return !this.googleSub;
+      },
+      'Please provide a password',
+    ],
     minlength: 8,
     select: false, // Don't include password in queries by default
+  },
+  googleSub: {
+    type: String,
+    unique: true,
+    sparse: true,
+    select: false,
   },
   role: {
     type: String,
@@ -56,7 +71,7 @@ const userSchema = new mongoose.Schema<IUser>({
 
 // Hash password before saving
 userSchema.pre('save', async function() {
-  if (!this.isModified('password')) return;
+  if (!this.isModified('password') || !this.password) return;
 
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
@@ -64,6 +79,8 @@ userSchema.pre('save', async function() {
 
 // Method to check if password matches
 userSchema.methods.matchPassword = async function(enteredPassword: string) {
+  // Google-only accounts have no password and can never match one.
+  if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };
 

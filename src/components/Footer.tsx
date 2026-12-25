@@ -1,5 +1,10 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
+import { CONTACT_COUNTRY, CONTACT_NAME, CONTACT_PHONE, CONTACT_PHONE_HREF, whatsAppHref } from "@/lib/contact";
 import Logo from "@/assets/Logo";
-import { STOREFRONT_SHOPS } from "@/lib/storefront";
+import { ELECTRONICS_SHOP } from "@/lib/electronics";
+import { MENU_SHOPS } from "@/lib/storefront";
 import { PackageCheck, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 
@@ -42,9 +47,11 @@ const FooterColumn = ({
 }: {
   title: string;
   links: { title: string; url: string }[];
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div>
-    <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+    <h2 className="text-sm font-semibold text-foreground">{t(title)}</h2>
     <ul className="mt-4 space-y-2.5">
       {links.map((link) => (
         <li key={link.url}>
@@ -52,15 +59,17 @@ const FooterColumn = ({
             href={link.url}
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            {link.title}
+            {t(link.title)}
           </Link>
         </li>
       ))}
     </ul>
   </div>
 );
+};
 
 const Footer = () => {
+  const t = useT();
   const year = new Date().getFullYear();
   return (
     <footer className="mt-auto border-t border-border bg-background">
@@ -73,8 +82,8 @@ const Footer = () => {
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-sm font-semibold">{title}</span>
-                <span className="block text-sm text-foreground/70">{text}</span>
+                <span className="block text-sm font-semibold">{t(title)}</span>
+                <span className="block text-sm text-foreground/70">{t(text)}</span>
               </span>
             </li>
           ))}
@@ -85,36 +94,41 @@ const Footer = () => {
         <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Everyday essentials from eight specialist shops, with one cart and
-            one checkout.
+            {t("Everyday essentials and electronics, with one cart and one checkout.")}
           </p>
         </div>
 
         <FooterColumn
-          title="Shop"
-          links={STOREFRONT_SHOPS.slice(0, 5).map((s) => ({
+          title={t("Shop")}
+          links={[ELECTRONICS_SHOP, ...MENU_SHOPS.slice(0, 6)].map((s) => ({
             title: s.label,
             url: `/shops/${s.slug}`,
           }))}
         />
-        <FooterColumn title="Account" links={accountLinks} />
-        <FooterColumn title="Help" links={helpLinks} />
+        <FooterColumn title={t("Account")} links={accountLinks} />
+        <FooterColumn title={t("Help")} links={helpLinks} />
       </div>
 
       <div className="border-t border-border">
         <div className="es-container flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} EasyShop. All rights reserved.</p>
+          <p>© {year} {t("EasyShop. All rights reserved.")}</p>
           <p>
-            Based on the open-source{" "}
+            {t("Contact:")}{" "}
             <a
-              href="https://github.com/iemafzalhassan/EasyShop"
+              href={CONTACT_PHONE_HREF}
+              className="font-medium text-foreground/80 underline-offset-4 hover:underline"
+            >
+              {CONTACT_NAME} · {CONTACT_PHONE}
+            </a>{" "}
+            · {t(CONTACT_COUNTRY)} ·{" "}
+            <a
+              href={whatsAppHref(t("Hello EasyShop, I have a question about a product."))}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground/80 underline-offset-4 hover:underline"
             >
-              EasyShop project
-            </a>{" "}
-            by Md. Afzal Hassan Ehsani, released under the MIT License.
+              {t("WhatsApp")}<span className="sr-only"> {t("(opens in a new tab)")}</span>
+            </a>
           </p>
         </div>
       </div>

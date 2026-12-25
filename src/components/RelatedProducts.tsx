@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import fetchData from "@/lib/fetchDataFromApi";
 import layoutSettings from "@/lib/layoutSettings";
 import ProductCard from "./cards/ProductCard";
@@ -19,6 +20,7 @@ const RelatedProducts = async ({
   excludeId,
   limit = 4,
 }: RelatedProductsProps) => {
+  const t = await getT();
   let products: AllProduct[] = [];
   try {
     const res = await fetchData.get("/products", {
@@ -40,9 +42,9 @@ const RelatedProducts = async ({
   return (
     <section className="border-t border-border bg-secondary" aria-labelledby="related-title">
       <div className="es-container es-section">
-        <p className="es-eyebrow">More from this shop</p>
+        <p className="es-eyebrow">{t("More from this shop")}</p>
         <h2 id="related-title" className="es-heading mt-1.5">
-          You may also like
+          {t("You may also like")}
         </h2>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
           {products.map((product) => (

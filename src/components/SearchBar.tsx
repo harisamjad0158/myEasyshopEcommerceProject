@@ -1,6 +1,8 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
+import SearchSuggestions from "./SearchSuggestions";
 import shops from "@/data/shops.json";
 import { Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -27,6 +29,11 @@ type SearchBarProps = {
   useSelect?: boolean;
 };
 
+/** Select value that searches every shop (results page: /search). */
+const ALL_SHOPS = "all";
+
+const shopName = (shop: { title: string; label?: string }) => shop.label ?? shop.title;
+
 const shopFromPath = (pathname: string) => {
   const match = pathname.match(/^\/shops\/([^/?#]+)/);
   if (!match) return undefined;
@@ -38,6 +45,7 @@ const SearchBarForm = ({
   className,
   useSelect,
 }: SearchBarProps) => {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -45,10 +53,12 @@ const SearchBarForm = ({
   const [searchValue, setSearchValue] = useState(
     searchParams.get("q")?.toString() ?? ""
   );
-  const [selectedShop, setSelectedShop] = useState<string | undefined>(
-    shopFromPath(pathname)
+  const [selectedShop, setSelectedShop] = useState<string>(
+    shopFromPath(pathname) ?? ALL_SHOPS
   );
   const [hint, setHint] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const closeSuggestions = () => setShowSuggestions(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,20 +67,29 @@ const SearchBarForm = ({
       setHint("Type a product name to search.");
       return;
     }
-    if (!selectedShop) {
-      setHint("Choose a category to search in.");
-      return;
-    }
     setHint("");
-    router.push(`/shops/${selectedShop}?q=${encodeURIComponent(term)}`);
+    router.push(
+      selectedShop === ALL_SHOPS
+        ? `/search?q=${encodeURIComponent(term)}`
+        : `/shops/${selectedShop}?q=${encodeURIComponent(term)}`
+    );
+    closeSuggestions();
     setIsSearchOpen?.(false);
   };
 
   return (
-    <div className={cn("relative w-full", className)}>
+    <div
+      className={cn("relative w-full", className)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) closeSuggestions();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") closeSuggestions();
+      }}
+    >
       <form
         role="search"
-        aria-label="Product search"
+        aria-label={t("Product search")}
         className="searchBar flex h-11 w-full items-center overflow-hidden rounded-lg border border-input bg-secondary transition-colors focus-within:border-ring focus-within:bg-background"
         onSubmit={handleSubmit}
       >
@@ -83,23 +102,24 @@ const SearchBarForm = ({
             value={selectedShop}
           >
             <SelectTrigger
-              aria-label="Search category"
+              aria-label={t("Search category")}
               className="h-full w-auto min-w-[112px] max-w-[150px] gap-1 rounded-none border-0 border-r border-input bg-transparent px-3 text-sm font-medium capitalize focus:ring-0"
             >
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder={t("Category")} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectLabel className="text-muted-foreground">
-                  Search in
+                  {t("Search in")}
                 </SelectLabel>
+                <SelectItem value={ALL_SHOPS}>{t("All shops")}</SelectItem>
                 {shops.map((shop) => (
                   <SelectItem
                     value={shop.title}
                     key={shop.title}
                     className="capitalize"
                   >
-                    {shop.title}
+                    {t(shopName(shop))}
                   </SelectItem>
                 ))}
               </SelectGroup>
@@ -108,12 +128,12 @@ const SearchBarForm = ({
         )}
 
         <label htmlFor={`${hintId}-q`} className="sr-only">
-          Search products
+          {t("Search products")}
         </label>
         <input
           id={`${hintId}-q`}
           name="q"
-          placeholder="Search for products…"
+          placeholder={t("Search for products…")}
           className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           type="search"
           autoComplete="off"
@@ -121,25 +141,36 @@ const SearchBarForm = ({
           aria-describedby={hint ? hintId : undefined}
           onChange={(e) => {
             setSearchValue(e.target.value);
+            setShowSuggestions(true);
             if (hint) setHint("");
           }}
         />
 
         <button
           type="submit"
-          aria-label="Search"
+          aria-label={t("Search")}
           className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-[#F0B800]"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
+      {showSuggestions && (
+        <SearchSuggestions
+          term={searchValue}
+          shop={selectedShop === ALL_SHOPS ? undefined : selectedShop}
+          onSelect={() => {
+            closeSuggestions();
+            setIsSearchOpen?.(false);
+          }}
+        />
+      )}
       {hint && (
         <p
           id={hintId}
           role="status"
           className="absolute left-0 top-full z-10 mt-1.5 rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-background shadow-card"
         >
-          {hint}
+          {t(hint)}
         </p>
       )}
     </div>

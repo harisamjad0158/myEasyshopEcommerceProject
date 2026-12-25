@@ -2,27 +2,45 @@ import { expect, test } from "@playwright/test";
 import { auditA11y, clearClientState, PRODUCT_ID, trackConsole } from "./helpers";
 
 test.describe("Storefront browsing", () => {
-  test("homepage renders header, categories, featured and new arrivals from API data", async ({ page }) => {
+  test("homepage shows the hero, categories and most selling products from API data", async ({ page }) => {
     const errors = trackConsole(page);
     await page.goto("/");
     await expect(page.getByRole("link", { name: "EasyShop home" }).first()).toBeVisible();
     await expect(page.getByRole("search", { name: "Product search" }).first()).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Everyday essentials");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your Everyday Needs, Just a Click Away.");
+    await expect(
+      page.getByText("Enjoy flexible payment options! Pay securely with PayPal or Klarna, or choose Cash on Delivery.")
+    ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Shop by category" })).toBeVisible();
-    const featured = page.locator("#featured");
-    await expect(featured.getByTestId("product-card").first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "New arrivals" })).toBeVisible();
-    // Product data comes from MongoDB, not hard-coded markup.
-    await expect(featured.getByTestId("product-card").first()).toContainText(/Demo .* \d/);
+    const best = page.getByTestId("most-selling");
+    await expect(best.getByRole("heading", { name: "Most selling products" })).toBeVisible();
+    await expect(best.getByRole("tabpanel").getByTestId("product-card")).toHaveCount(8);
+    // The sections it replaced are gone.
+    await expect(page.locator("#featured")).toHaveCount(0);
+    await expect(page.getByTestId("electronics-home")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "New arrivals" })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
-  test("featured tabs switch category via the existing ?featured= parameter", async ({ page }) => {
+  test("most selling tabs show products of each group", async ({ page }) => {
     await page.goto("/");
-    await page.locator("#featured").getByRole("link", { name: "Books", exact: true }).click();
-    await expect(page).toHaveURL(/featured=books/);
-    await expect(page.getByRole("heading", { name: "Popular in Books" })).toBeVisible();
-    await expect(page.locator("#featured").getByTestId("product-card").first()).toContainText("Reading Collection");
+    await page.waitForLoadState("networkidle"); // tabs respond after hydration
+    const best = page.getByTestId("most-selling");
+    for (const [tab, product] of [
+      ["Phones", "iPhone 18 Pro"],
+      ["Shoes", "Running Shoes"],
+      ["Perfume", "Sauvage"],
+      ["Gaming", "PlayStation 5"],
+      ["Leather", "Leather Jacket"],
+      ["Computer", "JBL Flip 7"],
+      ["Movies", "Spider-Man"],
+      ["Books", "1984"],
+    ]) {
+      await best.getByRole("tab", { name: tab, exact: true }).click();
+      const panel = best.getByRole("tabpanel", { name: tab, exact: true });
+      await expect(panel.getByTestId("product-card").filter({ hasText: product }).first()).toBeVisible();
+      await expect(best.getByRole("tabpanel")).toHaveCount(1);
+    }
   });
 
   test("category navigation opens a shop with products", async ({ page }) => {
@@ -43,12 +61,25 @@ test.describe("Storefront browsing", () => {
     }
   });
 
-  test("search: header hint when no category, results and empty state inside a shop", async ({ page }) => {
+  test("gadget subcategories list best sellers with manufacturer photos", async ({ page }) => {
+    for (const sub of ["mobiles", "laptops", "cameras", "console", "accessories", "headphones", "routers", "watches", "soundboxes"]) {
+      await page.goto(`/shops/gadgets/${sub}`);
+      const cards = page.getByTestId("product-card");
+      await expect(cards.first()).toBeVisible();
+      const img = cards.first().locator("img").first();
+      await expect(img).toHaveAttribute("src", /(gadgets|electronics)(%2F|\/)photos/);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+  });
+
+  test("search: every shop when no category is chosen, results and empty state inside a shop", async ({ page }) => {
     await page.goto("/");
     const search = page.getByRole("search", { name: "Product search" }).first();
     await search.getByRole("searchbox").fill("Accessory");
     await search.getByRole("button", { name: "Search" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Choose a category" })).toBeVisible();
+    await expect(page).toHaveURL(/\/search\?q=Accessory/);
+    await expect(page.getByTestId("product-card").first()).toContainText("Accessory");
 
     await page.goto("/shops/gadgets");
     const shopSearch = page.getByRole("search", { name: "Product search" }).first();
@@ -150,13 +181,21 @@ test.describe("Cart", () => {
     await expect(page).toHaveURL(/\/login\?redirect=%2Fcheckout/);
   });
 
-  test("clothing without listed options asks the shopper to choose options", async ({ page }) => {
+  test("clothing: choose a size on the product page, then add to cart", async ({ page }) => {
     await page.goto("/shops/clothing");
     const btn = page.getByTestId("product-card").first().getByTestId("card-add-to-cart");
     await expect(btn).toContainText("Choose options");
     await btn.click();
     await expect(page).toHaveURL(/\/products\//);
-    await expect(page.getByRole("note")).toContainText("needs a colour and size");
+
+    const add = page.getByTestId("pdp-add-to-cart");
+    await expect(add).toBeDisabled();
+    await page.getByRole("combobox").filter({ hasText: "Select a size" }).click();
+    await page.getByRole("option", { name: /md/i }).click();
+    await expect(add).toBeEnabled();
+    await add.click();
+    await expect(add).toContainText("Added to cart");
+    await expect(page.getByTestId("header-cart")).toHaveAccessibleName("Open cart, 1 items");
   });
 });
 

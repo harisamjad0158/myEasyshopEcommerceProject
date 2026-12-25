@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { toggleToWishlists } from "@/lib/features/cart/cartSlice";
 import { useAppSelector } from "@/lib/hooks";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, Variants, m } from "framer-motion";
 import { IoIosHeartEmpty, IoMdHeart } from "react-icons/io";
 import { useDispatch } from "react-redux";
 
@@ -46,6 +47,7 @@ type AddToWishlistProps = {
 };
 
 const AddToWishlist = ({ product }: AddToWishlistProps) => {
+  const t = useT();
   const { wishlists } = useAppSelector((state) => state.cartSlice);
   const dispatch = useDispatch();
 
@@ -55,7 +57,7 @@ const AddToWishlist = ({ product }: AddToWishlistProps) => {
 
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <m.div
         variants={ContainerVariants}
         initial="hidden"
         animate="visible"
@@ -63,7 +65,7 @@ const AddToWishlist = ({ product }: AddToWishlistProps) => {
         role="button"
         tabIndex={0}
         aria-pressed={isProductInWishlist}
-        aria-label={isProductInWishlist ? "Remove from wishlist" : "Save to wishlist"}
+        aria-label={isProductInWishlist ? t("Remove from wishlist") : t("Save to wishlist")}
         className="text-xl rounded-full h-11 w-11 shrink-0 p-0 border border-border cursor-pointer bg-background hover:bg-secondary flex justify-center items-center transition-colors"
         onClick={() => dispatch(toggleToWishlists(product))}
         onKeyDown={(e) => {
@@ -74,17 +76,17 @@ const AddToWishlist = ({ product }: AddToWishlistProps) => {
         }}
       >
         {isProductInWishlist && (
-          <motion.div className="text-brand-strong" variants={item}>
+          <m.div className="text-brand-strong" variants={item}>
             <IoMdHeart />
-          </motion.div>
+          </m.div>
         )}
 
         {!isProductInWishlist && (
-          <motion.div variants={item}>
+          <m.div variants={item}>
             <IoIosHeartEmpty />
-          </motion.div>
+          </m.div>
         )}
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

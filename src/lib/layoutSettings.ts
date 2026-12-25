@@ -1,5 +1,6 @@
 import { FilterOptions } from "@/components/filters/FilterNav";
 import { ProductCardVariants } from "@/components/cards/ProductCard";
+import { ELECTRONICS_SORT_OPTIONS } from "@/lib/electronics";
 
 // here you can change heroImages, filterOptions and productCard variants for specific shop
 
@@ -22,6 +23,55 @@ interface Data {
 }
 
 const layoutSettings: Data = {
+  // mobiles & electronics (filters rendered by the electronics sidebar)
+  "mobile-electronics": {
+    hero: {
+      images: [
+        {
+          bgImg: "/electronics/photos/samsung-galaxy-s26-ultra.webp",
+        },
+      ],
+    },
+    filterOptions: {
+      useColor: false,
+      usePrice: false,
+      useSortBy: true,
+      sortingOptions: { sortingOptions: ELECTRONICS_SORT_OPTIONS },
+    },
+    productCardVariants: "style-1",
+  },
+
+  perfume: {
+    hero: { images: [{ bgImg: "/lifestyle/ysl-libre.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+  shoes: {
+    hero: { images: [{ bgImg: "/lifestyle/mens-running-shoes.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+  leather: {
+    hero: { images: [{ bgImg: "/lifestyle/mens-leather-jacket.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+  gaming: {
+    hero: { images: [{ bgImg: "/lifestyle/dualsense-controller.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+  computer: {
+    hero: { images: [{ bgImg: "/lifestyle/hp-smart-tank-5100.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+  movies: {
+    hero: { images: [{ bgImg: "/lifestyle/super-mario-galaxy-movie.webp" }] },
+    filterOptions: { useColor: false, usePrice: true },
+    productCardVariants: "style-1",
+  },
+
   // bags
   bags: {
     hero: {

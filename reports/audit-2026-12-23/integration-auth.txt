@@ -1,0 +1,28 @@
+▶ EasyShop live integration suite
+  ✔ IT-01: Application health (39.3975ms)
+  ✔ IT-02: Product catalogue (69.8803ms)
+  ✔ IT-03: Pagination (14.2326ms)
+  ✔ IT-04: Product search (6.9617ms)
+  ✔ IT-05: Category filtering (54.0595ms)
+  ✔ IT-06: Invalid pagination (13.3984ms)
+  ✔ IT-07: Invalid price range (4.3834ms)
+  ✔ IT-08: Unauthorized cart (3.6772ms)
+  ✔ IT-09: Unauthorized orders (3.7437ms)
+  ✔ IT-10: Invalid registration (6.5069ms)
+  ✔ IT-11: Register customer (97.5381ms)
+  ✔ IT-12: Duplicate registration (5.8222ms)
+  ✔ IT-13: Invalid credentials (88.1525ms)
+  ✔ IT-14: Customer login (86.605ms)
+  ✔ IT-15: Authenticated cart (5.9523ms)
+  ✔ IT-16: Authenticated orders (5.4243ms)
+  ✔ IT-17: Invalid session (3.7343ms)
+  ✔ IT-18: Logout (7.5461ms)
+✔ EasyShop live integration suite (520.4403ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 590.8931

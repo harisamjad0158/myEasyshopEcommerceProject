@@ -1,11 +1,13 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import Image from "next/image";
 import Link from "next/link";
 import AddToCartBtnWrapper from "../AddToCartWrapper";
 import AddToWishlist from "../AddToWishlist";
 
 const WishlistCard = (props: AllProduct) => {
+  const t = useT();
   const { _id, title, price, image, oldPrice, unit_of_measure, shop_category } =
     props;
   return (
@@ -19,16 +21,16 @@ const WishlistCard = (props: AllProduct) => {
             src={image[0]}
             width={500}
             height={500}
-            alt={title}
+            alt={t(title)}
             className="bg-accent rounded-sm"
           />
 
           <div className="content mt-2 font-semibold">
             <h2
               className="line-clamp-1 text-gray-700 dark:text-gray-300"
-              title={title}
+              title={t(title)}
             >
-              {title}
+              {t(title)}
             </h2>
           </div>
         </div>

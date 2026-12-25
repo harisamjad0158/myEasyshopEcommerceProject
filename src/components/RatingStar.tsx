@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 import { Star } from "lucide-react";
 
@@ -8,12 +11,13 @@ type RatingStarProps = {
 
 /** Read-only star rating; fills stars by whole and partial value. */
 const RatingStar = ({ ratingNumber, className }: RatingStarProps) => {
+  const t = useT();
   const value = Math.max(0, Math.min(5, Number(ratingNumber) || 0));
   return (
     <div
       className={cn("flex items-center gap-0.5", className)}
       role="img"
-      aria-label={`Rated ${value.toFixed(1)} out of 5`}
+      aria-label={t("Rated {v} out of 5", { v: value.toFixed(1) })}
     >
       {Array.from({ length: 5 }, (_, index) => {
         const fill = Math.max(0, Math.min(1, value - index));

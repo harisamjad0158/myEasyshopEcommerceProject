@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import colors from "@/data/colors.json";
 import {
   decrementAmount,
@@ -10,7 +11,7 @@ import {
 import { useAppSelector } from "@/lib/hooks";
 import { formatPrice } from "@/lib/storefront";
 import { totalPrice } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,6 +23,7 @@ import { Button } from "./ui/button";
 
 /** Slide-over cart drawer, opened from the header / mobile bar. */
 const AddedCart = () => {
+  const t = useT();
   const isClient = useIsClient();
   const { cartItems, isCartOpen } = useAppSelector((state) => state.cartSlice);
   const { isAuthenticated } = useAppSelector((state) => state.authSlice);
@@ -59,7 +61,7 @@ const AddedCart = () => {
   return (
     <AnimatePresence>
       {isCartOpen && (
-        <motion.div
+        <m.div
           className="card-sidebar fixed inset-0 z-50 flex justify-end"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -68,7 +70,7 @@ const AddedCart = () => {
         >
           <div className="absolute inset-0 bg-ink/50" onClick={close} />
 
-          <motion.aside
+          <m.aside
             role="dialog"
             aria-modal="true"
             aria-labelledby="cart-title"
@@ -82,9 +84,9 @@ const AddedCart = () => {
             {/* header */}
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 id="cart-title" className="text-lg font-semibold">
-                Your cart{" "}
+                {t("Your cart")}{" "}
                 <span className="text-sm font-normal text-muted-foreground">
-                  ({isClient ? itemCount : 0} {itemCount === 1 ? "item" : "items"})
+                  ({isClient ? itemCount : 0} {itemCount === 1 ? t("item") : t("items")})
                 </span>
               </h2>
               <button
@@ -92,7 +94,7 @@ const AddedCart = () => {
                 type="button"
                 className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-secondary"
                 onClick={close}
-                aria-label="Close cart"
+                aria-label={t("Close cart")}
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -105,13 +107,13 @@ const AddedCart = () => {
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
                     <ShoppingBag className="h-7 w-7" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 text-lg font-semibold">Your cart is empty</p>
+                  <p className="mt-4 text-lg font-semibold">{t("Your cart is empty")}</p>
                   <p className="mt-1 text-sm text-foreground/70">
-                    Browse our shops and add something you like.
+                    {t("Browse our shops and add something you like.")}
                   </p>
                   <Button asChild className="mt-6">
                     <Link href="/shops" onClick={close}>
-                      Start shopping
+                      {t("Start shopping")}
                     </Link>
                   </Button>
                 </div>
@@ -134,7 +136,7 @@ const AddedCart = () => {
                               src={c.image?.[0] || "/icons/box.png"}
                               width={72}
                               height={72}
-                              alt={c.title}
+                              alt={t(c.title)}
                               className="es-product-img h-16 w-16 object-contain"
                             />
                           </Link>
@@ -145,13 +147,13 @@ const AddedCart = () => {
                                 onClick={close}
                                 className="line-clamp-2 text-sm font-medium hover:underline"
                               >
-                                {c.title}
+                                {t(c.title)}
                               </Link>
                               <button
                                 type="button"
                                 className="-mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
                                 onClick={() => dispatch(removeFromCart(c._id))}
-                                aria-label={`Remove ${c.title} from cart`}
+                                aria-label={t("Remove {title} from cart", { title: t(c.title) })}
                               >
                                 <Trash2 className="h-4 w-4" aria-hidden="true" />
                               </button>
@@ -162,14 +164,18 @@ const AddedCart = () => {
                             </p>
                             {(c?.selectedColor || c?.selectedSize) && (
                               <p className="mt-1 flex items-center gap-3 text-xs text-foreground/70">
-                                {c.selectedSize && <span>Size: {c.selectedSize}</span>}
+                                {c.selectedSize && (
+                                  <span>
+                                    {c.shop_category === "mobile-electronics" ? t("Storage") : t("Size")}: {c.selectedSize}
+                                  </span>
+                                )}
                                 {c.selectedColor && (
                                   <span className="flex items-center gap-1">
-                                    Colour:
+                                    {t("Colour:")}
                                     {colorImg?.img ? (
                                       <Image
                                         src={colorImg.img}
-                                        alt={colorImg.title}
+                                        alt={t(colorImg.title)}
                                         width={14}
                                         height={14}
                                         className="rounded-full border"
@@ -185,13 +191,13 @@ const AddedCart = () => {
                               <div
                                 className="flex h-8 items-center rounded-md border border-input"
                                 role="group"
-                                aria-label={`Quantity of ${c.title}`}
+                                aria-label={t("Quantity of {title}", { title: t(c.title) })}
                               >
                                 <button
                                   type="button"
                                   className="flex h-full w-8 items-center justify-center hover:bg-secondary"
                                   onClick={() => dispatch(decrementAmount(c._id))}
-                                  aria-label="Decrease quantity"
+                                  aria-label={t("Decrease quantity")}
                                 >
                                   <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
@@ -202,7 +208,7 @@ const AddedCart = () => {
                                   type="button"
                                   className="flex h-full w-8 items-center justify-center hover:bg-secondary"
                                   onClick={() => dispatch(incrementAmount(c._id))}
-                                  aria-label="Increase quantity"
+                                  aria-label={t("Increase quantity")}
                                 >
                                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
@@ -223,28 +229,28 @@ const AddedCart = () => {
             {isClient && cartItems.length > 0 && (
               <div className="border-t border-border bg-secondary px-5 py-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-foreground/70">Subtotal</span>
+                  <span className="text-sm text-foreground/70">{t("Subtotal")}</span>
                   <span className="text-lg font-semibold" data-testid="cart-subtotal">
                     {formatPrice(totalPrice(cartItems))}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-foreground/70">
-                  Shipping and tax are calculated at checkout.
+                  {t("Shipping and tax are calculated at checkout.")}
                 </p>
                 <Button className="mt-4 h-12 w-full text-base" onClick={handleCheckoutClick}>
-                  {isAuthenticated ? "Checkout" : "Sign in to checkout"}
+                  {isAuthenticated ? t("Checkout") : t("Sign in to checkout")}
                 </Button>
                 <button
                   type="button"
                   onClick={close}
                   className="mt-2 w-full py-2 text-sm font-medium text-foreground/80 hover:text-foreground"
                 >
-                  Continue shopping
+                  {t("Continue shopping")}
                 </button>
               </div>
             )}
-          </motion.aside>
-        </motion.div>
+          </m.aside>
+        </m.div>
       )}
     </AnimatePresence>
   );

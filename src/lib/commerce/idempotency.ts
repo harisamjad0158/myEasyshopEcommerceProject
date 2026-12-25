@@ -17,6 +17,8 @@ export function checkoutFingerprint(
       .map(item => ({
         productId: item.productId,
         quantity: item.quantity,
+        ...(item.size ? { size: item.size } : {}),
+        ...(item.color ? { color: item.color } : {}),
       }))
       .sort((a, b) =>
         a.productId < b.productId ? -1 :

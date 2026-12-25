@@ -1,7 +1,7 @@
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTypescript from 'eslint-config-next/typescript';
 
-export default [
+const config = [
   {
     ignores: [
       '.next/**',
@@ -14,5 +14,12 @@ export default [
     ]
   },
   ...nextVitals,
-  ...nextTypescript
+  ...nextTypescript,
+  {
+    // Plain Node scripts in CommonJS, where require() is the module syntax.
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' }
+  }
 ];
+
+export default config;

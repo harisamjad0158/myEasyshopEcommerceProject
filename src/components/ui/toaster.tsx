@@ -8,9 +8,11 @@ import {
   ToastTitle,
   ToastViewport,
 } from "@/components/ui/toast";
+import { useT } from "@/lib/i18n/client";
 import { useToast } from "@/components/ui/use-toast";
 
 export function Toaster() {
+  const t = useT();
   const { toasts } = useToast();
 
   return (
@@ -19,10 +21,10 @@ export function Toaster() {
         return (
           <Toast key={id} {...props}>
             <div className="grid gap-1">
-              {title && <ToastTitle>{title}</ToastTitle>}
+              {title && <ToastTitle>{t(title)}</ToastTitle>}
               {description && (
                 <ToastDescription className="text-foreground">
-                  {description}
+                  {t(description)}
                 </ToastDescription>
               )}
             </div>

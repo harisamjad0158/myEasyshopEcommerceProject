@@ -1,8 +1,15 @@
+import { getT } from "@/lib/i18n/server";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import PaidCartReset from "@/components/checkout/PaidCartReset";
 
-const CheckoutSuccessPage = () => {
+type SuccessProps = { searchParams: Promise<{ payment?: string }> };
+
+const CheckoutSuccessPage = async ({ searchParams }: SuccessProps) => {
+  const t = await getT();
+  const paidWithPayPal = (await searchParams).payment === "paypal";
   return (
     <div className="bg-secondary">
       <div className="es-container flex min-h-[60vh] items-center justify-center py-16">
@@ -11,18 +18,22 @@ const CheckoutSuccessPage = () => {
             <CheckCircle2 className="h-8 w-8 text-success" aria-hidden="true" />
           </span>
           <h1 className="mt-5 text-2xl font-semibold sm:text-3xl">
-            Order placed successfully
+            {t("Order placed successfully")}
           </h1>
           <p className="mt-2 text-foreground/70">
-            Thank you for your purchase. Your order has been received and is
-            being processed. You&apos;ll pay in cash on delivery.
+            {paidWithPayPal
+              ? t("Thank you for your purchase. Your PayPal payment was received and your order is being processed.")
+              : t("Thank you for your purchase. Your order has been received and is being processed. You'll pay in cash on delivery.")}
           </p>
+          <Suspense fallback={null}>
+            <PaidCartReset />
+          </Suspense>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild>
-              <Link href="/profile/orders">View my orders</Link>
+              <Link href="/profile/orders">{t("View my orders")}</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/">Continue shopping</Link>
+              <Link href="/">{t("Continue shopping")}</Link>
             </Button>
           </div>
         </div>

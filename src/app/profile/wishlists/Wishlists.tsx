@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import WishlistCard from "@/components/cards/WishlistCard";
 import { useAppSelector } from "@/lib/hooks";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, Variants, m } from "framer-motion";
 
 const item: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -20,28 +21,29 @@ const item: Variants = {
 };
 
 const Wishlists = () => {
+  const t = useT();
   const { wishlists } = useAppSelector((state) => state.cartSlice);
 
   return (
     <AnimatePresence>
       <div className="">
         {wishlists.length === 0 && (
-          <motion.div
+          <m.div
             variants={item}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="h-screen w-full flex justify-center items-center text-center text-2xl font-medium"
+            className="py-16 w-full flex justify-center items-center text-center text-2xl font-medium"
           >
-            <p>No wishlist found!</p>
-          </motion.div>
+            <p>{t("No wishlist found!")}</p>
+          </m.div>
         )}
 
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
           {wishlists.map((w) => (
-            <motion.div key={w._id} layout>
+            <m.div key={w._id} layout>
               <WishlistCard {...w} />
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

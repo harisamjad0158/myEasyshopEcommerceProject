@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import categories from "@/data/categories.json";
 import { toggleFilterOpen } from "@/lib/features/sidebar/sidebarSlice";
 import Image from "next/image";
@@ -20,6 +21,7 @@ type CategoriesType = {
 }[];
 
 const FilterByMobileCategories = () => {
+  const t = useT();
   const pathname = usePathname();
   const [activeCategory, setActiveCategory] = useState("all");
   const dispatch = useDispatch();
@@ -54,11 +56,11 @@ const FilterByMobileCategories = () => {
                   src={category.img}
                   width={30}
                   height={30}
-                  alt={category.name}
+                  alt={t(category.name)}
                   className="rounded-full"
                 />
               )}
-              <span>{category.name}</span>
+              <span>{t(category.name)}</span>
             </span>
             {category?.subcategories && (
               <span>
@@ -94,7 +96,7 @@ const FilterByMobileCategories = () => {
                         : "text-gray-700 dark:text-gray-300"
                     } py-1 px-3 block hover:text-brand-strong transition-colors`}
                   >
-                    {sub.name}
+                    {t(sub.name)}
                   </Link>
                 </li>
               ))}

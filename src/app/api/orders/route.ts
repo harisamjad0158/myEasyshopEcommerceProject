@@ -20,6 +20,7 @@ import { apiError } from '@/lib/api/errors';
 
 import {
   checkoutSchema,
+  isSupportedPaymentMethod,
   orderPaginationSchema,
 } from '@/lib/validation/commerce';
 
@@ -67,6 +68,7 @@ export async function GET(request: NextRequest) {
 
     const orders = await Order.find({
       user: auth.userId,
+      hiddenByCustomer: { $ne: true },
     })
       .sort({ createdAt: -1, _id: 1 })
       .skip((page - 1) * limit)
@@ -94,6 +96,8 @@ export async function GET(request: NextRequest) {
         return {
           quantity: item.quantity,
           price: item.price,
+          size: item.size,
+          color: item.color,
           product: product
             ? {
                 _id: product._id,
@@ -130,7 +134,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (
-      parsed.data.paymentMethod !== 'cash on delivery'
+      !isSupportedPaymentMethod(parsed.data.paymentMethod)
     ) {
       return apiError('Unsupported payment method', 400);
     }

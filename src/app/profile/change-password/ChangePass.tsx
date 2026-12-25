@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -14,7 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, Variants, m } from "framer-motion";
 
 const ContainerVariants: Variants = {
   hidden: {
@@ -63,6 +64,7 @@ const formSchema = z
   });
 
 const ChangePassword = () => {
+  const t = useT();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {},
@@ -75,80 +77,80 @@ const ChangePassword = () => {
 
   return (
     <AnimatePresence>
-      <motion.div
+      <m.div
         variants={ContainerVariants}
         initial="hidden"
         animate="visible"
         exit="exit"
         className="change-passoword"
       >
-        <motion.h1 variants={item} className="text-3xl font-semibold mb-6">
-          Change Password
-        </motion.h1>
+        <m.h1 variants={item} className="text-3xl font-semibold mb-6">
+          {t("Change Password")}
+        </m.h1>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <motion.div variants={item}>
+            <m.div variants={item}>
               <FormField
                 control={form.control}
                 name="oldPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Old Password</FormLabel>
+                    <FormLabel>{t("Old Password")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Old Password" {...field} />
+                      <Input placeholder={t("Old Password")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={item}>
+            <m.div variants={item}>
               <FormField
                 control={form.control}
                 name="newPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>New Password</FormLabel>
+                    <FormLabel>{t("New Password")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="New password" {...field} />
+                      <Input placeholder={t("New password")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={item}>
+            <m.div variants={item}>
               <FormField
                 control={form.control}
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
+                    <FormLabel>{t("Confirm Password")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Confirm password" {...field} />
+                      <Input placeholder={t("Confirm password")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-            </motion.div>
+            </m.div>
 
             <div className="flex justify-end">
               <div className="flex flex-col items-start gap-2">
                 <Button type="submit" disabled aria-describedby="form-unavailable-note">
-                  Change password
+                  {t("Change password")}
                 </Button>
                 <p id="form-unavailable-note" className="text-sm text-foreground/70">
-                  Password changes aren’t available online yet. Contact support if you need to reset your password.
+                  {t("Password changes aren’t available online yet. Contact support if you need to reset your password.")}
                 </p>
               </div>
             </div>
           </form>
         </Form>
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -13,6 +14,7 @@ type ErrorViewProps = {
 
 /** Shared route error boundary UI. */
 const ErrorView = ({ error, reset, title = "Something went wrong" }: ErrorViewProps) => {
+  const t = useT();
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -22,22 +24,21 @@ const ErrorView = ({ error, reset, title = "Something went wrong" }: ErrorViewPr
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
         <AlertTriangle className="h-6 w-6" aria-hidden="true" />
       </span>
-      <h1 className="mt-5 text-2xl font-semibold">{title}</h1>
+      <h1 className="mt-5 text-2xl font-semibold">{t(title)}</h1>
       <p className="mt-2 max-w-md text-foreground/70">
-        We couldn&apos;t load this page. Please try again, or head back to the
-        homepage.
+        {t("We couldn't load this page. Please try again, or head back to the homepage.")}
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Button type="button" onClick={() => reset()}>
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
-          Try again
+          {t("Try again")}
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/">Go to homepage</Link>
+          <Link href="/">{t("Go to homepage")}</Link>
         </Button>
       </div>
       {error.digest && (
-        <p className="mt-6 text-xs text-muted-foreground">Reference: {error.digest}</p>
+        <p className="mt-6 text-xs text-muted-foreground">{t("Reference:")} {error.digest}</p>
       )}
     </div>
   );

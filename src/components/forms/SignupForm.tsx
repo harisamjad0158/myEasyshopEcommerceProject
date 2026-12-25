@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -12,6 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { setAuthenticated, setCurrentUser } from "@/lib/features/auth/authSlice";
 import fetchData from "@/lib/fetchDataFromApi";
+import { apiErrorMessage } from "@/lib/api/error-message";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
@@ -32,6 +34,7 @@ type SignupFormProps = {
 };
 
 const SignupForm = ({ setIsOpen }: SignupFormProps) => {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
@@ -62,8 +65,8 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
         dispatch(setCurrentUser(res.data.user));
 
         toast({
-          title: "Success",
-          description: "You have successfully registered",
+          title: t("Success"),
+          description: t("You have successfully registered"),
           variant: "success",
         });
 
@@ -71,15 +74,14 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
         await new Promise(resolve => setTimeout(resolve, 100));
         
         setIsLoading(false);
-        setIsOpen && setIsOpen(false);
+        setIsOpen?.(false);
         router.push("/");
       }
-    } catch (error: any) {
-      console.error('Registration error:', error?.response?.data);
-      const errorMessage = error?.response?.data?.error || "Registration failed. Please try again.";
+    } catch (error: unknown) {
+      const errorMessage = apiErrorMessage(error, "Registration failed. Please try again.");
       
       toast({
-        title: "Registration failed",
+        title: t("Registration failed"),
         description: errorMessage,
         variant: "destructive",
       });
@@ -99,20 +101,20 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
         onSubmit={form.handleSubmit(onSubmit)}
         className="flex flex-col gap-4"
         noValidate
-        aria-label="Create account form"
+        aria-label={t("Create account form")}
       >
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full name</FormLabel>
+              <FormLabel>{t("Full name")}</FormLabel>
               <FormControl>
                 <Input
                   className="h-12"
                   type="text"
                   autoComplete="name"
-                  placeholder="Your full name"
+                  placeholder={t("Your full name")}
                   {...field}
                 />
               </FormControl>
@@ -126,13 +128,13 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("Email")}</FormLabel>
               <FormControl>
                 <Input
                   className="h-12"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={t("you@example.com")}
                   {...field}
                 />
               </FormControl>
@@ -146,13 +148,13 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t("Password")}</FormLabel>
               <FormControl>
                 <Input
                   className="h-12"
                   type="password"
                   autoComplete="new-password"
-                  placeholder="At least 8 characters"
+                  placeholder={t("At least 8 characters")}
                   {...field}
                 />
               </FormControl>
@@ -170,7 +172,7 @@ const SignupForm = ({ setIsOpen }: SignupFormProps) => {
               <LuLoader />
             </span>
           )}
-          <span>{isLoading ? "Creating account…" : "Create account"}</span>
+          <span>{isLoading ? t("Creating account…") : t("Create account")}</span>
         </Button>
 
       </form>

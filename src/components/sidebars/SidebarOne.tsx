@@ -1,7 +1,8 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import categories from "@/data/categories.json";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, Variants, m } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -82,6 +83,7 @@ type CategoriesType = {
 }[];
 
 const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("all");
@@ -92,7 +94,7 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
 
   const _categories: CategoriesType =
     Object.entries(categories.categories).find((c) =>
-      pathname.includes(c[0])
+      pathname.split("/")[2] === c[0]
     )?.[1] || [];
 
   return (
@@ -105,13 +107,13 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
               <span className="text-2xl">
                 <RiMenuFoldLine />
               </span>
-              <span>Categories</span>
+              <span>{t("Categories")}</span>
             </Button>
           </div>
 
           <AnimatePresence mode="wait">
             {open && (
-              <motion.div
+              <m.div
                 className={`fixed top-0 left-0 h-screen z-50 w-full`}
                 variants={ContainerVariants}
                 initial="hidden"
@@ -123,14 +125,14 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                   onClick={() => setOpen(false)}
                 />
 
-                <motion.div
+                <m.div
                   variants={itemVariants}
                   className={`max-w-[280px] bg-background px-5 py-7 shadow-card-hover top-0 z-20 relative overflow-auto h-full w-full`}
                 >
-                  <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Categories")}</h2>
                   <ul className="mt-5">
                     {_categories.map((category) => (
-                      <motion.li variants={item} key={category.name}>
+                      <m.li variants={item} key={category.name}>
                         <Link
                           href={category.search_link}
                           className={`${
@@ -151,11 +153,11 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                                 src={category.img}
                                 width={30}
                                 height={30}
-                                alt={category.name}
+                                alt={t(category.name)}
                                 className="rounded-full"
                               />
                             )}
-                            <span>{category.name}</span>
+                            <span>{t(category.name)}</span>
                           </span>
                           {category.subcategories && (
                             <span>
@@ -196,17 +198,17 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                                       : "text-gray-700 dark:text-gray-300"
                                   } py-1 px-3 block hover:bg-accent hover:text-brand-strong transition-colors`}
                                 >
-                                  {sub.name}
+                                  {t(sub.name)}
                                 </Link>
                               </li>
                             ))}
                           </ul>
                         )}
-                      </motion.li>
+                      </m.li>
                     ))}
                   </ul>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>
         </>
@@ -219,11 +221,11 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
             <aside
               className={`w-[250px] rounded-xl border border-border bg-card p-5 overflow-auto max-h-[calc(100vh-170px)]`}
             >
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Search</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Search")}</h2>
               <div className="my-4">
                 <SearchBar className="max-w-[220px]" useSelect={false} />
               </div>
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Categories</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Categories")}</h2>
               <ul className="mt-5">
                 {_categories.map((category) => (
                   <li key={category.search_link}>
@@ -237,7 +239,7 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                       } flex justify-between items-center hover:bg-accent py-2 px-3`}
                       onClick={() => handleActiveCategory(category.name)}
                     >
-                      <span>{category.name}</span>
+                      <span>{t(category.name)}</span>
                       {category.subcategories && (
                         <span>
                           <LuChevronDown
@@ -285,7 +287,7 @@ const SidebarOne = ({ isMobile = false }: SidebarOneProps) => {
                                   : "text-gray-700 dark:text-gray-300"
                               } py-1 px-3 block hover:text-brand-strong transition-colors`}
                             >
-                              {sub.name}
+                              {t(sub.name)}
                             </Link>
                           </li>
                         ))}

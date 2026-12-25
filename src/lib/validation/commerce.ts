@@ -24,6 +24,14 @@ export const cartItemSchema = z.strictObject({
   price: moneySchema.optional(),
 });
 
+const variantSchema = z.string().trim().min(1).max(60).optional();
+
+/** Checkout line: a cart item plus the chosen size and colour. */
+export const checkoutItemSchema = cartItemSchema.extend({
+  size: variantSchema,
+  color: variantSchema,
+});
+
 export const cartQuantitySchema = z.strictObject({
   quantity: quantitySchema,
 });
@@ -57,6 +65,14 @@ export const orderPaginationSchema = z.object({
     .default(5),
 });
 
+/** Payment methods the checkout accepts. */
+export const PAYMENT_METHODS = ['cash on delivery', 'paypal'] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+export function isSupportedPaymentMethod(method: string): method is PaymentMethod {
+  return (PAYMENT_METHODS as readonly string[]).includes(method);
+}
+
 export const checkoutAddressSchema = z.object({
   title: z.string().trim().min(1).max(200),
   streetAddress: z.string().trim().min(1).max(300),
@@ -74,7 +90,7 @@ export const checkoutSchema = z.strictObject({
     .min(1)
     .max(50),
 
-  items: z.array(cartItemSchema)
+  items: z.array(checkoutItemSchema)
     .min(1)
     .max(100),
 

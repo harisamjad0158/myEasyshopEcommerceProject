@@ -1,0 +1,89 @@
+{
+  "note": "Manufacturer product photos (official pages). Products not listed use their EasyShop illustration.",
+  "products": {
+    "apple-airtag-2nd-gen": {
+      "image": "/gadgets/photos/apple-airtag-2nd-gen.webp",
+      "sourcePage": "https://www.apple.com/de/airtag/",
+      "sourceImage": "https://www.apple.com/v/airtag/g/images/meta/og__ck3n0k1jl6j6.png",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-homepod-mini-2": {
+      "image": "/gadgets/photos/apple-homepod-mini-2.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-homepod/homepod-mini",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/homepod-mini-og-image-202610?wid=1200&hei=630&fmt=jpeg&qlt=90&.v=1790352758848",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-macbook-air-13-m5": {
+      "image": "/gadgets/photos/apple-macbook-air-13-m5.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-mac/macbook-air",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-size-unselect-202601-gallery-1?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1767638925491",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "apple-macbook-pro-14-m6": {
+      "image": "/gadgets/photos/apple-macbook-pro-14-m6.webp",
+      "sourcePage": "https://www.apple.com/de/shop/buy-mac/macbook-pro",
+      "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mac-macbook-pro-size-unselect-202610-gallery-1?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1791280429136",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "canon-eos-r100": {
+      "image": "/gadgets/photos/canon-eos-r100.webp",
+      "sourcePage": "https://www.canon.de/cameras/eos-r100/",
+      "sourceImage": "https://cdn.media.amplience.net/i/canon/eos-r100-frt_range_82fb27b9ade0445f8d500916679ef0d6",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "canon-eos-r50": {
+      "image": "/gadgets/photos/canon-eos-r50.webp",
+      "sourcePage": "https://www.canon.de/cameras/eos-r50/",
+      "sourceImage": "https://cdn.media.amplience.net/i/canon/eos-r50-ambient-high-angle-black-camera-food-setup_1c4deaebe2b646a29c372c05666f2741",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "sony-playstation-5-1tb": {
+      "image": "/gadgets/photos/sony-playstation-5-1tb.webp",
+      "sourcePage": "https://www.playstation.com/de-de/ps5/",
+      "sourceImage": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21?$facebook$",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "sony-ult-field-1": {
+      "image": "/gadgets/photos/sony-ult-field-1.webp",
+      "sourcePage": "https://www.sony.de/wireless-speakers/products/ult-field-1",
+      "sourceImage": "https://sony.scene7.com/is/image/sonyglobalsolutions/SRS-ULT10-Primary_image_black?$primaryshotPreset$\\u0026fmt\\u003dpng-alpha",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "sony-wf-1000xm5": {
+      "image": "/gadgets/photos/sony-wf-1000xm5.webp",
+      "sourcePage": "https://www.sony.de/headphones/products/wf-1000xm5",
+      "sourceImage": "https://sony.scene7.com/is/image/sonyglobalsolutions/Primary_image_black?$primaryshotPreset$\\u0026fmt\\u003dpng-alpha",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "sony-wh-1000xm6": {
+      "image": "/gadgets/photos/sony-wh-1000xm6.webp",
+      "sourcePage": "https://www.sony.de/headphones/products/wh-1000xm6",
+      "sourceImage": "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_Primary_image_Black?$primaryshotPreset$\\u0026fmt\\u003dpng-alpha",
+      "via": "json-ld",
+      "fetchedAt": "2026-12-22"
+    },
+    "tp-link-archer-ax55": {
+      "image": "/gadgets/photos/tp-link-archer-ax55.webp",
+      "sourcePage": "https://www.tp-link.com/de/home-networking/wifi-router/archer-ax55/",
+      "sourceImage": "https://static.tp-link.com/upload/image-line/1_large_20241011063038l.jpg",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    },
+    "tp-link-deco-x50": {
+      "image": "/gadgets/photos/tp-link-deco-x50.webp",
+      "sourcePage": "https://www.tp-link.com/de/home-networking/deco/deco-x50/",
+      "sourceImage": "https://static.tp-link.com/upload/image-line/Deco_X50(2-pack)_Overview_01_large_20211224063734f.jpg",
+      "via": "og:image",
+      "fetchedAt": "2026-12-22"
+    }
+  }
+}

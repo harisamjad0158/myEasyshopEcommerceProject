@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { toggleFilterOpen } from "@/lib/features/sidebar/sidebarSlice";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { ELECTRONICS_SLUG, ELECTRONICS_SORT_OPTIONS } from "@/lib/electronics";
 import { FaCheck } from "react-icons/fa6";
 import { useDispatch } from "react-redux";
 
@@ -40,14 +41,25 @@ const defaultOptions = [
 ];
 
 const SortByMobile = () => {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [selectedValue, setSelectedValue] = useState("");
   const dispatch = useDispatch();
+  const options = pathname.startsWith(`/shops/${ELECTRONICS_SLUG}`)
+    ? ELECTRONICS_SORT_OPTIONS
+    : defaultOptions;
+
+  // The selected option is derived from the URL.
+  const sortParam = searchParams.get("sort");
+  const orderParam = searchParams.get("order");
+  const selectedValue =
+    options.find(
+      (option) => option.sortField === sortParam && option.order === orderParam
+    )?.value ?? "";
 
   const handleValueChange = (value: string) => {
-    const option = defaultOptions.find(
+    const option = options.find(
       item => item.value === value
     );
 
@@ -59,27 +71,13 @@ const SortByMobile = () => {
     params.set("page", "1");
 
     router.push(`${pathname}?${params.toString()}`);
-    setSelectedValue(value);
     dispatch(toggleFilterOpen());
   };
 
-  useEffect(() => {
-    const sortParam = searchParams.get("sort");
-    const orderParam = searchParams.get("order");
-
-    if (sortParam && orderParam) {
-      const selectedValue = defaultOptions.find(
-        option =>
-          option.sortField === sortParam &&
-          option.order === orderParam
-      )?.value ?? "";
-      setSelectedValue(selectedValue);
-    }
-  }, [searchParams]);
 
   return (
     <ul className="mt-2 bg-background">
-      {defaultOptions.map((opt) => (
+      {options.map((opt) => (
         <li
           key={opt.value}
           className={`${
@@ -97,7 +95,7 @@ const SortByMobile = () => {
             <FaCheck />
           </span>
 
-          <span>{opt.name}</span>
+          <span>{t(opt.name)}</span>
         </li>
       ))}
     </ul>

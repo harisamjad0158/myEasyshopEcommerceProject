@@ -1,5 +1,9 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
 import { useSearchParams, useRouter } from "next/navigation";
-import React, { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import React, { ChangeEvent, FormEvent, useState } from "react";
+import { priceFilterLabel } from "./price-label";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { toggleFilterOpen } from "@/lib/features/sidebar/sidebarSlice";
@@ -38,9 +42,9 @@ const priceOptions = [
   },
 ];
 const FilterByMobilePrice = () => {
+  const t = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [activeFilter, setActiveFilter] = useState("");
   const [priceData, setPriceData] = useState({
     min: "",
     max: "",
@@ -68,31 +72,21 @@ const FilterByMobilePrice = () => {
   const handleActiveParams = ({ maxPrice, minPrice }: PriceOption) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    minPrice ? params.set("minPrice", minPrice) : params.delete("minPrice");
-    maxPrice ? params.set("maxPrice", maxPrice) : params.delete("maxPrice");
+    if (minPrice) params.set("minPrice", minPrice);
+    else params.delete("minPrice");
+    if (maxPrice) params.set("maxPrice", maxPrice);
+    else params.delete("maxPrice");
 
     router.push(`?${params.toString()}`);
     dispatch(toggleFilterOpen());
   };
 
-  useEffect(() => {
-    const min = searchParams.get("minPrice");
-    const max = searchParams.get("maxPrice");
+  // Label for the active range, derived from the URL.
+  const activeFilter = priceFilterLabel(
+    searchParams.get("minPrice"),
+    searchParams.get("maxPrice")
+  );
 
-    if (min && max) {
-      setActiveFilter(`$${min} to $${max}`);
-    } else if (min && !max) {
-      setActiveFilter(`$${min} & above`);
-    } else if (max && !min) {
-      setActiveFilter(`under $${max}`);
-    } else {
-      setActiveFilter("");
-    }
-
-    return () => {};
-  }, [searchParams]);
-
-  console.log(activeFilter);
 
   return (
     <div className="grid gap-4 pt-3">
@@ -106,7 +100,7 @@ const FilterByMobilePrice = () => {
                 } cursor-pointer block py-2 px-3 hover:bg-accent text-muted-foreground w-full h-full`}
                 onClick={() => handleActiveParams(price)}
               >
-                {price.title}
+                {t(price.title)}
               </div>
             </li>
           ))}
@@ -119,7 +113,7 @@ const FilterByMobilePrice = () => {
             <Input
               id="Min"
               defaultValue={priceData.min}
-              placeholder="$Min"
+              placeholder={t("$Min")}
               className="h-8"
               name="min"
               type="number"
@@ -132,7 +126,7 @@ const FilterByMobilePrice = () => {
             <Input
               id="Max"
               defaultValue={priceData.max}
-              placeholder="$Max"
+              placeholder={t("$Max")}
               className="h-8"
               name="max"
               min={1}
@@ -146,7 +140,7 @@ const FilterByMobilePrice = () => {
           variant="outline"
           className="uppercase h-8 w-full mt-3"
         >
-          Go
+          {t("Go")}
         </Button>
       </form>
     </div>

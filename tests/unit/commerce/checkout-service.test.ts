@@ -348,7 +348,7 @@ describe('Transactional checkout success', () => {
 describe('Transactional checkout failures', () => {
   it.each([
     'credit card',
-    'paypal',
+    'PayPal',
     'bank transfer',
     'invalid',
     '',
@@ -365,6 +365,40 @@ describe('Transactional checkout failures', () => {
 
     expect(mocks.transaction)
       .not.toHaveBeenCalled();
+  });
+
+  it('rejects PayPal orders while PayPal is not configured', async () => {
+    vi.stubEnv('PAYPAL_CLIENT_ID', '');
+    vi.stubEnv('PAYPAL_CLIENT_SECRET', '');
+    try {
+      await expect(
+        createCheckoutOrder(USER, input({ paymentMethod: 'paypal' })),
+      ).rejects.toMatchObject({
+        status: 503,
+        message: 'PayPal is not available',
+      });
+      expect(mocks.transaction).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('accepts PayPal orders as unpaid and pending when PayPal is configured', async () => {
+    vi.stubEnv('PAYPAL_CLIENT_ID', 'test-client-id');
+    vi.stubEnv('PAYPAL_CLIENT_SECRET', 'test-client-secret');
+    try {
+      await createCheckoutOrder(USER, input({ paymentMethod: 'paypal' }));
+      expect(mocks.transaction).toHaveBeenCalledTimes(1);
+      expect(mocks.orderConstructor).toHaveBeenCalledWith(
+        expect.objectContaining({
+          paymentMethod: 'paypal',
+          paymentStatus: 'pending',
+          status: 'pending',
+        }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('rejects a missing product', async () => {
@@ -558,5 +592,30 @@ describe('Checkout domain errors', () => {
     expect(error.status).toBe(409);
     expect(error.message)
       .toBe('Insufficient inventory');
+  });
+});
+
+describe('Chosen size and colour', () => {
+  const line = { productId: PRODUCT.originalId, quantity: 1, price: 0.01 };
+  const savedItem = () => mocks.orderConstructor.mock.calls[0][0].items[0];
+
+  it('stores the size the customer chose', async () => {
+    mocks.productSession.mockResolvedValue({ ...PRODUCT, sizes: ['41', '42'] });
+    await createCheckoutOrder(USER, input({ items: [{ ...line, size: '42' }] }));
+    expect(savedItem()).toMatchObject({ size: '42' });
+  });
+
+  it('rejects a size the product is not offered in', async () => {
+    mocks.productSession.mockResolvedValue({ ...PRODUCT, sizes: ['41', '42'] });
+    await expect(
+      createCheckoutOrder(USER, input({ items: [{ ...line, size: '99' }] })),
+    ).rejects.toMatchObject({ status: 409 });
+    expect(mocks.orderConstructor).not.toHaveBeenCalled();
+  });
+
+  it('ignores options for a product that has none', async () => {
+    await createCheckoutOrder(USER, input({ items: [{ ...line, size: '41', color: 'red' }] }));
+    expect(savedItem()).not.toHaveProperty('size');
+    expect(savedItem()).not.toHaveProperty('color');
   });
 });

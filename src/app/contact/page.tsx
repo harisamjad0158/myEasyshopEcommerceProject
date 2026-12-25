@@ -1,37 +1,41 @@
-import ContactForm, { CONTACT_EMAIL } from "@/components/forms/ContactForm";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
+import ContactForm from "@/components/forms/ContactForm";
+import {
+  CONTACT_COUNTRY,
+  CONTACT_EMAIL,
+  CONTACT_NAME,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+  whatsAppHref,
+} from "@/lib/contact";
+import { Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import { Metadata } from "next";
-import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Contact | EasyShop",
   description: "Get in touch with the EasyShop team.",
 };
 
-// Contact details carried over unchanged from the original EasyShop project.
 const details = [
-  { Icon: MapPin, label: "Address", value: "Bihar, India" },
-  { Icon: Phone, label: "Phone", value: "+91 9400344657", href: "tel:+919400344657" },
+  { Icon: User, label: "Contact", value: CONTACT_NAME },
+  { Icon: Phone, label: "Phone", value: CONTACT_PHONE, href: CONTACT_PHONE_HREF },
+  { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: whatsAppHref() },
   { Icon: Mail, label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { Icon: MapPin, label: "Location", value: CONTACT_COUNTRY },
 ];
 
-const socials = [
-  { Icon: FaGithub, label: "GitHub", href: "https://github.com/iemafzalhassan" },
-  { Icon: FaLinkedinIn, label: "LinkedIn", href: "https://www.linkedin.com/in/iemafzalhassan" },
-  { Icon: FaTwitter, label: "Twitter", href: "https://twitter.com/iemafzalhassan" },
-];
-
-const ContactPage = () => {
+const ContactPage = async () => {
+  const t = await getT();
   return (
     <div>
       <div className="border-b border-border bg-secondary">
         <div className="es-container py-9">
-          <p className="es-eyebrow">Contact</p>
+          <p className="es-eyebrow">{t("Contact")}</p>
           <h1 className="mt-2 text-3xl font-semibold md:text-4xl">
-            We&apos;re here to help
+            {t("We're here to help")}
           </h1>
           <p className="mt-1.5 text-foreground/70">
-            Questions about an order or a product? Send us a message.
+            {t("Questions about an order or a product? Send us a message.")}
           </p>
         </div>
       </div>
@@ -44,7 +48,7 @@ const ContactPage = () => {
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="text-sm font-semibold">{label}</h2>
+                <h2 className="text-sm font-semibold">{t(label)}</h2>
                 {href ? (
                   <a href={href} className="text-sm text-foreground/75 hover:text-foreground hover:underline">
                     {value}
@@ -55,27 +59,10 @@ const ContactPage = () => {
               </div>
             </div>
           ))}
-          <div className="pt-2">
-            <h2 className="text-sm font-semibold">Follow</h2>
-            <div className="mt-3 flex gap-2">
-              {socials.map(({ Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:bg-secondary"
-                >
-                  <Icon aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </div>
         </aside>
 
         <div className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
-          <h2 className="mb-5 text-lg font-semibold">Send a message</h2>
+          <h2 className="mb-5 text-lg font-semibold">{t("Send a message")}</h2>
           <ContactForm />
         </div>
       </div>

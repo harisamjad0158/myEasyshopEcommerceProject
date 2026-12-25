@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -21,7 +22,9 @@ import {
 } from "@/lib/features/auth/authSlice";
 import fetchData from "@/lib/fetchDataFromApi";
 import { useAppSelector } from "@/lib/hooks";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { safeRedirect } from "@/lib/auth/redirect";
+import { apiErrorMessage } from "@/lib/api/error-message";
 import { Dispatch, SetStateAction, useState } from "react";
 import { LuLoader } from "react-icons/lu";
 import { useDispatch } from "react-redux";
@@ -37,6 +40,7 @@ type LoginFormProps = {
 };
 
 export function LoginForm({ setIsOpen }: LoginFormProps) {
+  const t = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
@@ -62,11 +66,11 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
       dispatch(setAuthenticated(true));
       form.reset();
       setIsLoading(false);
-      setIsOpen && setIsOpen(false);
+      setIsOpen?.(false);
       
       toast({
-        title: "Success",
-        description: "You have successfully Logged in",
+        title: t("Success"),
+        description: t("You have successfully Logged in"),
         variant: "success",
       });
 
@@ -76,21 +80,22 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
         if (redirectTo === '/checkout' && cartItems.length === 0) {
           router.replace('/');
           toast({
-            title: "Empty Cart",
-            description: "Please add items to your cart before checking out",
+            title: t("Empty Cart"),
+            description: t("Please add items to your cart before checking out"),
             variant: "default",
           });
         } else {
-          router.replace(redirectTo);
+          // Only same-origin relative paths are followed (no open redirect).
+          router.replace(safeRedirect(redirectTo));
         }
       } else {
         router.replace('/');
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       setIsLoading(false);
       toast({
-        title: "Authentication failed",
-        description: error.response?.data?.error || "Please try again",
+        title: t("Authentication failed"),
+        description: apiErrorMessage(error, "Please try again"),
         variant: "destructive",
       });
     }
@@ -102,19 +107,19 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
         onSubmit={form.handleSubmit(onSubmit)}
         className="flex flex-col gap-4"
         noValidate
-        aria-label="Sign in form"
+        aria-label={t("Sign in form")}
       >
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("Email")}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={t("you@example.com")}
                   {...field}
                 />
               </FormControl>
@@ -127,12 +132,12 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t("Password")}</FormLabel>
               <FormControl>
                 <Input
                   type="password"
                   autoComplete="current-password"
-                  placeholder="Your password"
+                  placeholder={t("Your password")}
                   {...field}
                 />
               </FormControl>
@@ -148,10 +153,10 @@ export function LoginForm({ setIsOpen }: LoginFormProps) {
         >
           {isLoading ? (
             <span className="flex items-center gap-2">
-              <LuLoader className="animate-spin" aria-hidden="true" /> Signing in…
+              <LuLoader className="animate-spin" aria-hidden="true" /> {t("Signing in…")}
             </span>
           ) : (
-            "Sign in"
+            t("Sign in")
           )}
         </Button>
       </form>

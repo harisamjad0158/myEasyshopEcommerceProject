@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { handleCartOpen } from "@/lib/features/cart/cartSlice";
 import { toggleProfileNav } from "@/lib/features/sidebar/sidebarSlice";
 import { useAppSelector } from "@/lib/hooks";
@@ -17,6 +18,7 @@ const itemClass =
   "flex w-full flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium text-foreground/70 transition-colors hover:text-foreground";
 
 const MobileBottomMenu = () => {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useDispatch();
@@ -40,7 +42,7 @@ const MobileBottomMenu = () => {
   return (
     <>
       <nav
-        aria-label="Mobile navigation"
+        aria-label={t("Mobile navigation")}
         className="fixed bottom-0 left-0 z-30 w-full border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
         <ul className="grid grid-cols-5">
@@ -48,12 +50,12 @@ const MobileBottomMenu = () => {
             <button
               type="button"
               className={itemClass}
-              aria-label="Open menu"
+              aria-label={t("Open menu")}
               aria-expanded={isMobileOpen}
               onClick={() => setIsMobileOpen(!isMobileOpen)}
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
-              Menu
+              {t("Menu")}
             </button>
           </li>
           <li>
@@ -63,7 +65,7 @@ const MobileBottomMenu = () => {
               aria-current={active("/") ? "page" : undefined}
             >
               <House className="h-5 w-5" aria-hidden="true" />
-              Home
+              {t("Home")}
             </Link>
           </li>
           <li>
@@ -73,14 +75,14 @@ const MobileBottomMenu = () => {
               aria-current={active("/shops") ? "page" : undefined}
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
-              Shops
+              {t("Shops")}
             </Link>
           </li>
           <li>
             <button
               type="button"
               className={cn(itemClass, "relative")}
-              aria-label={`Open cart, ${isClient ? cartItems.length : 0} items`}
+              aria-label={t("Open cart, {v} items", { v: isClient ? cartItems.length : 0 })}
               onClick={() => dispatch(handleCartOpen())}
             >
               <span className="relative">
@@ -91,18 +93,18 @@ const MobileBottomMenu = () => {
                   </span>
                 )}
               </span>
-              Cart
+              {t("Cart")}
             </button>
           </li>
           <li>
             <button
               type="button"
               className={itemClass}
-              aria-label={isAuthenticated ? "Account menu" : "Sign in"}
+              aria-label={isAuthenticated ? t("Account menu") : t("Sign in")}
               onClick={handleProfile}
             >
               <User className="h-5 w-5" aria-hidden="true" />
-              {isAuthenticated ? "Account" : "Sign in"}
+              {isAuthenticated ? t("Account") : t("Sign in")}
             </button>
           </li>
         </ul>

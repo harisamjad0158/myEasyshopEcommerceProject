@@ -1,215 +1,187 @@
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 
+import { useT } from "@/lib/i18n/client";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "../ui/textarea";
+import { setCurrentUser, type User } from "@/lib/features/auth/authSlice";
+import { googleErrorMessage } from "@/lib/auth/google-errors";
+import { apiErrorMessage } from "@/lib/api/error-message";
+import fetchData, { axiosInstance } from "@/lib/fetchDataFromApi";
 import { useAppSelector } from "@/lib/hooks";
-import Image from "next/image";
-import { IoMdCloudUpload } from "react-icons/io";
-import { useEffect, useState } from "react";
-import { Variants, motion, AnimatePresence } from "framer-motion";
+import { useIsClient } from "@/lib/use-is-client";
+import { CheckCircle2, KeyRound, Loader2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { FormEvent, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import UserAvatar from "../UserAvatar";
 
-const ContainerVariants: Variants = {
-  hidden: {
-    opacity: 0,
-  },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.1,
-      when: "beforeChildren",
-      staggerChildren: 0.1,
-    },
-  },
-  exit: {
-    opacity: 0,
-    transition: {
-      when: "afterChildren",
-    },
-  },
-};
+type Status = { kind: "success" | "error"; text: string } | null;
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      stiffness: 90,
-    },
-  },
-  exit: {
-    opacity: 0,
-    x: "100%",
-  },
-};
-
-const formSchema = z.object({
-  avatar: z.string(),
-  name: z
-    .string()
-    .min(2, "Name must contain at least 2 character(s)")
-    .max(20, "Name must contain at most 20 character(s)"),
-  email: z
-    .string({ error: "Email is Required" })
-    .email("Please enter your valid email address"),
-  bio: z
-    .string({ error: "bio is required" })
-    .min(2, "bio is required")
-    .max(100, "bio less than or equal to 300 characters"),
-});
-
+/**
+ * Account profile: display name (saved to the account), email, and sign-in
+ * methods including linking a Google account.
+ */
 const ProfileForm = () => {
-  const [uploadImgUrl, setUploadImgUrl] = useState("");
+  const t = useT();
+  const dispatch = useDispatch();
+  const searchParams = useSearchParams();
   const { currentUser } = useAppSelector((state) => state.authSlice);
+  const isClient = useIsClient();
+  const [name, setName] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState<Status>(null);
+  const [googleEnabled, setGoogleEnabled] = useState<boolean | null>(null);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      avatar: "/icons/avatar.png",
-      name: currentUser?.name || "",
-      email: currentUser?.email || "",
-      bio: "",
-    },
-  });
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/google/status", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { enabled: false }))
+      .then((data: { enabled?: boolean }) => active && setGoogleEnabled(data.enabled === true))
+      .catch(() => active && setGoogleEnabled(false));
+    // Refresh the profile so link status and avatar are current.
+    fetchData
+      .get("/auth/me")
+      .then((res) => active && dispatch(setCurrentUser(res.data as User)))
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
 
-  // Define a submit handler.
-  function onSubmit() {
-    // No update endpoint exists in the API yet; the submit button is disabled.
-  }
+  const googleParam = searchParams.get("google");
+  const googleNotice: Status =
+    googleParam === "linked"
+      ? { kind: "success", text: "Your Google account is now linked. You can sign in with Google." }
+      : googleParam && googleErrorMessage(googleParam)
+        ? { kind: "error", text: googleErrorMessage(googleParam) as string }
+        : null;
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setUploadImgUrl(url);
+  const displayName = name ?? currentUser?.name ?? "";
+
+  const saveName = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSaving(true);
+    setStatus(null);
+    try {
+      const res = await axiosInstance.patch("/auth/me", { name: displayName });
+      dispatch(setCurrentUser(res.data as User));
+      setName(null);
+      setStatus({ kind: "success", text: "Your name was saved." });
+    } catch (error) {
+      setStatus({ kind: "error", text: apiErrorMessage(error, "Could not save your name. Please try again.") });
+    } finally {
+      setSaving(false);
     }
-    return;
   };
 
+  // The user can already be known before this part hydrates; match the server first.
+  if (!isClient || !currentUser) {
+    return (
+      <div className="space-y-3" aria-busy="true" aria-label={t("Loading profile")}>
+        <div className="h-24 animate-pulse rounded-xl bg-secondary" />
+        <div className="h-40 animate-pulse rounded-xl bg-secondary" />
+      </div>
+    );
+  }
+
   return (
-    <AnimatePresence>
-      <motion.div
-        variants={ContainerVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="profile-form"
-      >
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <motion.div variants={item} className="flex justify-center">
-              <label
-                htmlFor="avatar"
-                className="cursor-pointer relative overflow-hidden rounded-full group"
-              >
-                <div className="absolute top-0 left-0 w-full h-full bg-black/65 flex justify-center items-center text-2xl invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-300 text-white">
-                  <IoMdCloudUpload />
-                </div>
-                <Image
-                  src={uploadImgUrl || "/icons/avatar.png"}
-                  alt="avatar"
-                  width={100}
-                  height={100}
-                  className="object-cover w-[100px] h-[100px]"
-                />
-              </label>
-              <input
-                type="file"
-                name="avatar"
-                id="avatar"
-                className="hidden"
-                title="avatar"
-                onChange={handleImageUpload}
-              />
-            </motion.div>
+    <div className="space-y-6" data-testid="profile-form">
+      {[googleNotice, status].filter(Boolean).map((notice) => (
+        <p
+          key={notice!.text}
+          role={notice!.kind === "error" ? "alert" : "status"}
+          className={
+            notice!.kind === "error"
+              ? "rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+              : "rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-success"
+          }
+        >
+          {t(notice!.text)}
+        </p>
+      ))}
 
-            <motion.div variants={item}>
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Enter your name"
-                        // defaultValue={currentUser?.name}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </motion.div>
+      <section className="flex items-center gap-4 rounded-xl border border-border p-5">
+        <UserAvatar src={currentUser.avatar} name={currentUser.name} className="h-16 w-16" />
+        <div className="min-w-0">
+          <p className="truncate text-lg font-semibold">{t(currentUser.name)}</p>
+          <p className="truncate text-sm text-muted-foreground">{currentUser.email}</p>
+        </div>
+      </section>
 
-            <motion.div variants={item}>
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Enter your email"
-                        // defaultValue={currentUser?.email}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </motion.div>
+      <form onSubmit={saveName} className="space-y-4 rounded-xl border border-border p-5" aria-labelledby="profile-details">
+        <h2 id="profile-details" className="text-base font-semibold">
+          {t("Profile details")}
+        </h2>
+        <div>
+          <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium">
+            {t("Name")}
+          </label>
+          <input
+            id="profile-name"
+            name="name"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={60}
+            value={displayName}
+            onChange={(e) => setName(e.target.value)}
+            className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          />
+        </div>
+        <div>
+          <label htmlFor="profile-email" className="mb-1.5 block text-sm font-medium">
+            {t("Email")}
+          </label>
+          <input
+            id="profile-email"
+            value={currentUser.email}
+            readOnly
+            aria-describedby="profile-email-note"
+            className="h-10 w-full rounded-md border border-input bg-secondary px-3 text-sm text-muted-foreground"
+          />
+          <p id="profile-email-note" className="mt-1 text-xs text-muted-foreground">
+            {t("Your email identifies your account and cannot be changed here.")}
+          </p>
+        </div>
+        <Button type="submit" disabled={saving || displayName.trim().length < 2 || displayName === currentUser.name}>
+          {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {t("Save changes")}
+        </Button>
+      </form>
 
-            <motion.div variants={item}>
-              <FormField
-                control={form.control}
-                name="bio"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Bio</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Type your bio here."
-                        id="bio"
-                        maxLength={100}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </motion.div>
-
-            <div className="flex justify-end">
-              <div className="flex flex-col items-start gap-2">
-                <Button type="submit" disabled aria-describedby="form-unavailable-note">
-                  Save changes
-                </Button>
-                <p id="form-unavailable-note" className="text-sm text-foreground/70">
-                  Profile editing isn’t available yet. Your name and email come from your account.
-                </p>
-              </div>
-            </div>
-          </form>
-        </Form>
-      </motion.div>
-    </AnimatePresence>
+      <section className="space-y-4 rounded-xl border border-border p-5" aria-labelledby="signin-methods">
+        <h2 id="signin-methods" className="text-base font-semibold">
+          {t("Sign-in methods")}
+        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-sm">
+            <KeyRound className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            {t("Email and password")}
+          </span>
+          <span className="text-sm text-muted-foreground">
+            {currentUser.hasPassword === false ? t("Not set (Google account)") : t("Set")}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-sm">{t("Google")}</span>
+          {currentUser.googleLinked ? (
+            <span className="flex items-center gap-1.5 text-sm text-success" data-testid="google-linked">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              {t("Linked")}
+            </span>
+          ) : (
+            <form method="post" action="/api/auth/google/start">
+              <input type="hidden" name="intent" value="link" />
+              <Button type="submit" variant="outline" size="sm" disabled={!googleEnabled} data-testid="google-link">
+                {t("Link Google account")}
+              </Button>
+            </form>
+          )}
+        </div>
+        {!currentUser.googleLinked && googleEnabled === false && (
+          <p className="text-xs text-muted-foreground">{t("Google sign-in is not configured on this server yet.")}</p>
+        )}
+      </section>
+    </div>
   );
 };
 

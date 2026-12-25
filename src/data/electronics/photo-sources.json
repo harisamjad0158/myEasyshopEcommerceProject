@@ -1,0 +1,228 @@
+{
+  "note": "Official manufacturer page per product used to pick its photo. \"image\" pins an exact official image URL when the page declares none.",
+  "products": {
+    "apple-iphone-duo": {
+      "page": "https://www.apple.com/de/shop/buy-iphone/iphone-duo"
+    },
+    "apple-iphone-18-pro": {
+      "page": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro"
+    },
+    "apple-iphone-18-pro-max": {
+      "page": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro"
+    },
+    "apple-iphone-air": {
+      "page": "https://www.apple.com/de/iphone-air/specs/"
+    },
+    "apple-iphone-17": {
+      "page": "https://www.apple.com/de/iphone-17/specs/"
+    },
+    "apple-iphone-17e": {
+      "page": "https://www.apple.com/de/iphone-17e/specs/"
+    },
+    "apple-iphone-16": {
+      "page": "https://www.apple.com/de/shop/buy-iphone/iphone-16"
+    },
+    "samsung-galaxy-s26-ultra": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/"
+    },
+    "samsung-galaxy-s26-plus": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/"
+    },
+    "samsung-galaxy-s26": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/"
+    },
+    "samsung-galaxy-z-fold8-ultra": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-z-fold8-ultra/buy/"
+    },
+    "samsung-galaxy-z-fold8": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-z-fold8/buy/"
+    },
+    "samsung-galaxy-z-flip8": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/"
+    },
+    "samsung-galaxy-s26-fe": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/"
+    },
+    "samsung-galaxy-a57-5g": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+    },
+    "samsung-galaxy-a37-5g": {
+      "page": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a37-5g/buy/"
+    },
+    "google-pixel-11-pro-fold": {
+      "page": "https://store.google.com/de/product/pixel_11_pro_fold?hl=de"
+    },
+    "google-pixel-11-pro-xl": {
+      "page": "https://store.google.com/de/product/pixel_11_pro?hl=de"
+    },
+    "google-pixel-11-pro": {
+      "page": "https://store.google.com/de/product/pixel_11_pro?hl=de"
+    },
+    "google-pixel-11": {
+      "page": "https://store.google.com/de/product/pixel_11?hl=de"
+    },
+    "google-pixel-10a": {
+      "page": "https://store.google.com/de/product/pixel_10a?hl=de"
+    },
+    "google-pixel-10-pro-fold": {
+      "page": "https://store.google.com/de/product/pixel_10_pro_fold?hl=de"
+    },
+    "google-pixel-10-pro-xl": {
+      "page": "https://store.google.com/de/product/pixel_10_pro?hl=de"
+    },
+    "google-pixel-10-pro": {
+      "page": "https://store.google.com/de/product/pixel_10_pro?hl=de"
+    },
+    "google-pixel-10": {
+      "page": "https://store.google.com/de/product/pixel_10?hl=de"
+    },
+    "oneplus-15": {
+      "page": "https://www.oneplus.com/global/15",
+      "image": "https://www.oneplus.com/content/dam/oneplus/2025/nav/op15_sand.png"
+    },
+    "oneplus-nord-6": {
+      "page": "https://www.oneplus.com/global/nord-6",
+      "image": "https://www.oneplus.com/content/dam/oneplus/2026/product-station/oneplus-nord-6/nav/OnePlus_VW_Mint_296x296.png"
+    },
+    "nothing-phone-3": {
+      "page": "https://de.nothing.tech/products/phone-3"
+    },
+    "nothing-phone-4a-pro": {
+      "page": "https://de.nothing.tech/products/phone-4a-pro"
+    },
+    "motorola-razr-70-ultra": {
+      "page": "https://www.motorola.com/de/de/p/phones/razr/razr-70-ultra/pmipmjk44m2",
+      "skip": "The official page declares only the model name as its image and its gallery is rendered by JavaScript; no product-specific photo could be identified."
+    },
+    "motorola-edge-70-max": {
+      "page": "https://www.motorola.com/de/de/p/phones/motorola-edge/motorola-edge-70-max/pmipmjt45mc",
+      "skip": "The official page declares only the model name as its image and its gallery is rendered by JavaScript; no product-specific photo could be identified."
+    },
+    "samsung-galaxy-tab-s12-ultra": {
+      "page": "https://www.samsung.com/de/tablets/galaxy-tab-s/galaxy-tab-s12-ultra-gray-256gb-sm-x940nzareub/"
+    },
+    "samsung-galaxy-tab-a11-plus": {
+      "page": "https://www.samsung.com/de/tablets/galaxy-tab-a/galaxy-tab-a11-plus-silver-256gb-sm-x230nzspeub/"
+    },
+    "samsung-galaxy-tab-a11": {
+      "page": "https://www.samsung.com/de/tablets/galaxy-tab-a/galaxy-tab-a11-gray-64gb-sm-x130nzaaeub/"
+    },
+    "apple-ipad-pro-13-m5": {
+      "page": "https://www.apple.com/de/shop/buy-ipad/ipad-pro"
+    },
+    "apple-ipad-pro-11-m5": {
+      "page": "https://www.apple.com/de/shop/buy-ipad/ipad-pro"
+    },
+    "apple-ipad-air-13-m4": {
+      "page": "https://www.apple.com/de/shop/buy-ipad/ipad-air"
+    },
+    "apple-ipad-air-11-m4": {
+      "page": "https://www.apple.com/de/shop/buy-ipad/ipad-air"
+    },
+    "apple-ipad-mini-a20-pro": {
+      "page": "https://www.apple.com/de/ipad-mini/specs/"
+    },
+    "apple-ipad-a16": {
+      "page": "https://www.apple.com/de/ipad-11/specs/"
+    },
+    "apple-airpods-pro-3": {
+      "page": "https://www.apple.com/de/airpods-pro/specs/"
+    },
+    "apple-airpods-5-wireless": {
+      "page": "https://www.apple.com/de/airpods-5/specs/"
+    },
+    "apple-airpods-5": {
+      "page": "https://www.apple.com/de/airpods-5/specs/"
+    },
+    "apple-airpods-max-2": {
+      "page": "https://www.apple.com/de/airpods-max/specs/"
+    },
+    "apple-watch-ultra-4": {
+      "page": "https://www.apple.com/de/shop/buy-watch/apple-watch-ultra"
+    },
+    "apple-watch-series-12": {
+      "page": "https://www.apple.com/de/shop/buy-watch/apple-watch"
+    },
+    "apple-watch-se-3": {
+      "page": "https://www.apple.com/de/shop/buy-watch/apple-watch-se"
+    },
+    "apple-pencil-pro": {
+      "page": "https://www.apple.com/de/shop/goto/product/MX2D3"
+    },
+    "apple-pencil-usb-c": {
+      "page": "https://www.apple.com/de/shop/goto/product/MUWA3"
+    },
+    "apple-pencil-2nd-gen": {
+      "page": "https://www.apple.com/de/shop/goto/product/MXN43"
+    },
+    "apple-pencil-1st-gen": {
+      "page": "https://www.apple.com/de/shop/goto/product/MYQW3"
+    },
+    "apple-magic-keyboard-ipad-pro": {
+      "page": "https://www.apple.com/de/shop/goto/product/MWR43"
+    },
+    "apple-magic-keyboard-ipad-air": {
+      "page": "https://www.apple.com/de/shop/goto/product/MDFW4"
+    },
+    "apple-magic-keyboard-folio": {
+      "page": "https://www.apple.com/de/shop/goto/product/MQDP3"
+    },
+    "apple-iphone-air-magsafe-battery": {
+      "page": "https://www.apple.com/de/shop/goto/product/MGPG4"
+    },
+    "samsung-galaxy-buds4-pro": {
+      "page": "https://www.samsung.com/de/audio-sound/galaxy-buds/galaxy-buds4-pro-white-sm-r640nzwadbt/"
+    },
+    "samsung-galaxy-buds4": {
+      "page": "https://www.samsung.com/de/audio-sound/galaxy-buds/galaxy-buds4-white-sm-r540nzwadbt/"
+    },
+    "samsung-galaxy-watch9-40mm": {
+      "page": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch9-40mm-graphite-bluetooth-sm-l340nzkaeub/"
+    },
+    "samsung-galaxy-watch-ultra2": {
+      "page": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch-ultra2-titanium-silver-lte-sm-l715fzsaeub/"
+    },
+    "samsung-galaxy-watch8-classic-46mm": {
+      "page": "https://www.samsung.com/de/watches/galaxy-watch/galaxy-watch8-classic-46mm-black-bluetooth-sm-l500nzkadbt/"
+    },
+    "samsung-s-pen-s26-ultra": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-s-pen-light-blue-ej-ps948blegeu/"
+    },
+    "samsung-silicone-magnet-case-s26-ultra": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-silicone-magnet-case-white-ef-es948cwegww/"
+    },
+    "samsung-clear-magnet-case-z-fold8": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-z-fold8-clear-magnet-case-transparent-ef-cf971ctegww/"
+    },
+    "samsung-clear-case-a57": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-a57-5g-clear-case-transparent-ef-qa576ctegww/"
+    },
+    "samsung-book-cover-tab-s12-ultra": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-tab-s11-ultra-book-cover-white-ef-bx930pwegww/"
+    },
+    "samsung-anti-reflecting-film-s26-ultra": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-s26-ultra-anti-reflecting-film-transparent-ef-us948ctegww/"
+    },
+    "samsung-anti-reflecting-protector-tab-s12-plus": {
+      "page": "https://www.samsung.com/de/mobile-accessories/anti-reflecting-screen-protector-for-galaxy-tab-s12-plus-transparent-ef-ux840ctegww/"
+    },
+    "samsung-magnet-wireless-charger-25w": {
+      "page": "https://www.samsung.com/de/mobile-accessories/magnet-wireless-charger-dark-gray-ep-p2900bbegww/"
+    },
+    "samsung-powerbank-10000-25w": {
+      "page": "https://www.samsung.com/de/mobile-accessories/battery-pack-10-000mah-beige-eb-p3401xuegww/"
+    },
+    "samsung-book-cover-keyboard-slim-tab-s12-plus": {
+      "page": "https://www.samsung.com/de/mobile-accessories/book-cover-keyboard-slim-for-galaxy-tab-s12-plus-black-ef-dx840bbegde/"
+    },
+    "samsung-pro-keyboard-tab-s12-plus": {
+      "page": "https://www.samsung.com/de/mobile-accessories/pro-keyboard-for-galaxy-tab-s12-plus-gray-ef-dx845bjegde/"
+    },
+    "samsung-book-cover-keyboard-slim-tab-s12-ultra": {
+      "page": "https://www.samsung.com/de/mobile-accessories/galaxy-tab-s11-ultra-book-cover-keyboard-slim-black-ef-dx930bbegde/"
+    },
+    "samsung-hochuen-360-magnet-stand": {
+      "page": "https://www.samsung.com/de/mobile-accessories/360-stand-magnet-black-gp-teu026hcabw/"
+    }
+  }
+}

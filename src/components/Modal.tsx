@@ -1,5 +1,8 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { Variants, m } from "framer-motion";
 import React, { useEffect } from "react";
 import { HiOutlineXMark } from "react-icons/hi2";
 
@@ -11,6 +14,7 @@ type ModalProps = {
 };
 
 const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
+  const t = useT();
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
@@ -28,12 +32,6 @@ const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
         when: "beforeChildren",
       },
     },
-    exit: {
-      opacity: 0,
-      transition: {
-        when: "afterChildren",
-      },
-    },
   };
 
   const itemVariants: Variants = {
@@ -47,53 +45,47 @@ const Modal = ({ isOpen, setIsOpen, children, className }: ModalProps) => {
       scale: 1,
       y: 0,
     },
-    exit: {
-      opacity: 0,
-      scale: 0.8,
-      y: 20,
-    },
   };
 
+  // Closing removes the dialog at once. An exit animation could be interrupted
+  // by a quick click and leave a dead dialog covering the page.
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence mode="wait">
-      {isOpen && (
-        <motion.div
-          variants={ContainerVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          role="dialog"
-          aria-modal="true"
-          className={`fixed top-0 left-0 w-full h-screen py-10 px-6 md:px-8 z-[99] flex justify-center items-center`}
+    <m.div
+      variants={ContainerVariants}
+      initial="hidden"
+      animate="visible"
+      role="dialog"
+      aria-modal="true"
+      className={`fixed top-0 left-0 w-full h-screen py-10 px-6 md:px-8 z-[99] flex justify-center items-center`}
+    >
+      <div
+        className="fixed top-0 left-0 w-full h-full bg-ink/50"
+        onClick={() => setIsOpen(false)}
+      />
+
+      <m.div
+        className={cn(
+          "mx-auto relative z-50 w-full h-full flex justify-center items-center",
+          className
+        )}
+        variants={itemVariants}
+      >
+        <button
+          type="button"
+          className="absolute -right-2 -top-4 text-xl p-1 h-8 w-8 bg-background border border-border shadow-card rounded-full flex justify-center items-center sm:hidden"
+          onClick={() => setIsOpen(false)}
+          aria-label={t("Close dialog")}
         >
-          <div
-            className="fixed top-0 left-0 w-full h-full bg-ink/50"
-            onClick={() => setIsOpen(false)}
-          />
+          <HiOutlineXMark />
+        </button>
 
-          <motion.div
-            className={cn(
-              "mx-auto relative z-50 w-full h-full flex justify-center items-center",
-              className
-            )}
-            variants={itemVariants}
-          >
-            <button
-              type="button"
-              className="absolute -right-2 -top-4 text-xl p-1 h-8 w-8 bg-background border border-border shadow-card rounded-full flex justify-center items-center sm:hidden"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close dialog"
-            >
-              <HiOutlineXMark />
-            </button>
-
-            <div className="max-h-full max-w-full overflow-auto w-full h-fit bg-background rounded-xl shadow-card-hover border border-border">
-              {children}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        <div className="max-h-full max-w-full overflow-auto w-full h-fit bg-background rounded-xl shadow-card-hover border border-border">
+          {children}
+        </div>
+      </m.div>
+    </m.div>
   );
 };
 

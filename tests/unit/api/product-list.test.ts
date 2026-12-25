@@ -222,6 +222,9 @@ describe('Product search and filtering', () => {
       $or: [
         { title: /Laptop/i },
         { description: /Laptop/i },
+        { brand: /Laptop/i },
+        { model: /Laptop/i },
+        { titleDe: /Laptop/i },
       ],
     });
   });
@@ -383,6 +386,9 @@ describe('Product search and filtering', () => {
       $or: [
         { title: /Laptop/i },
         { description: /Laptop/i },
+        { brand: /Laptop/i },
+        { model: /Laptop/i },
+        { titleDe: /Laptop/i },
       ],
       shop_category: 'gadgets',
       categories: {

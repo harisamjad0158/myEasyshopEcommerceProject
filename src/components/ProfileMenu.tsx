@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +19,7 @@ import {
   User,
 } from "lucide-react";
 import Link from "next/link";
+import UserAvatar from "./UserAvatar";
 import { Dispatch, SetStateAction } from "react";
 
 const profileLinks = [
@@ -32,6 +34,7 @@ type ProfileMenuProps = {
 };
 
 export function ProfileMenu({ setIsOpen }: ProfileMenuProps) {
+  const t = useT();
   const { currentUser } = useAppSelector((state) => state.authSlice);
   const name = currentUser?.name?.split(" ")[0];
 
@@ -41,14 +44,16 @@ export function ProfileMenu({ setIsOpen }: ProfileMenuProps) {
         <button
           type="button"
           className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:bg-secondary"
-          aria-label="Account menu"
+          aria-label={t("Account menu")}
           data-testid="account-menu"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <User className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <UserAvatar
+            src={currentUser?.avatar}
+            name={currentUser?.name}
+            className="h-8 w-8"
+          />
           <span className="hidden max-w-[110px] truncate xl:inline">
-            {name ? `Hi, ${name}` : "Account"}
+            {name ? t("Hi, {name}", { name: t(name) }) : t("Account")}
           </span>
           <ChevronDown
             className="hidden h-4 w-4 text-muted-foreground xl:block"
@@ -58,14 +63,14 @@ export function ProfileMenu({ setIsOpen }: ProfileMenuProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 rounded-xl p-1.5" align="end">
         <DropdownMenuLabel className="px-2.5 text-xs font-medium text-muted-foreground">
-          {currentUser?.email ?? "Your account"}
+          {currentUser?.email ?? t("Your account")}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {profileLinks.map(({ title, url, Icon }) => (
           <DropdownMenuItem key={url} asChild className="cursor-pointer gap-3 rounded-lg px-2.5 py-2">
             <Link href={url}>
               <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              <span>{title}</span>
+              <span>{t(title)}</span>
             </Link>
           </DropdownMenuItem>
         ))}
@@ -75,7 +80,7 @@ export function ProfileMenu({ setIsOpen }: ProfileMenuProps) {
           onClick={() => setIsOpen(true)}
         >
           <LogOut className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          <span>Sign out</span>
+          <span>{t("Sign out")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

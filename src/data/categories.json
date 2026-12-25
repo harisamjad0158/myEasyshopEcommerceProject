@@ -219,6 +219,10 @@
         "search_link": "/shops/books/novels"
       },
       {
+        "name": "Magazines",
+        "search_link": "/shops/books/magazines"
+      },
+      {
         "name": "Romantic Poetry",
         "search_link": "/shops/books/romantic-poetry"
       },
@@ -487,6 +491,210 @@
       {
         "name": "Pregnancy",
         "search_link": "/shops/medicine/pregnancy"
+      }
+    ],
+    "perfume": [
+      {
+        "name": "All",
+        "search_link": "/shops/perfume"
+      },
+      {
+        "name": "Women",
+        "search_link": "/shops/perfume/women"
+      },
+      {
+        "name": "Men",
+        "search_link": "/shops/perfume/men"
+      },
+      {
+        "name": "Luxury",
+        "search_link": "/shops/perfume/luxury"
+      },
+      {
+        "name": "Under $50",
+        "search_link": "/shops/perfume/budget"
+      }
+    ],
+    "shoes": [
+      {
+        "name": "All",
+        "search_link": "/shops/shoes"
+      },
+      {
+        "name": "Women",
+        "search_link": "/shops/shoes/women"
+      },
+      {
+        "name": "Men",
+        "search_link": "/shops/shoes/men"
+      },
+      {
+        "name": "Kids",
+        "search_link": "/shops/shoes/kids"
+      },
+      {
+        "name": "Summer",
+        "search_link": "/shops/shoes/summer"
+      },
+      {
+        "name": "Winter",
+        "search_link": "/shops/shoes/winter"
+      },
+      {
+        "name": "Sports",
+        "search_link": "/shops/shoes/sports"
+      },
+      {
+        "name": "Gym",
+        "search_link": "/shops/shoes/gym"
+      },
+      {
+        "name": "Casual",
+        "search_link": "/shops/shoes/casual"
+      },
+      {
+        "name": "Socks",
+        "search_link": "/shops/shoes/socks"
+      },
+      {
+        "name": "Headbands",
+        "search_link": "/shops/shoes/headbands"
+      },
+      {
+        "name": "Wristbands",
+        "search_link": "/shops/shoes/wristbands"
+      }
+    ],
+    "leather": [
+      {
+        "name": "All",
+        "search_link": "/shops/leather"
+      },
+      {
+        "name": "Women",
+        "search_link": "/shops/leather/women"
+      },
+      {
+        "name": "Men",
+        "search_link": "/shops/leather/men"
+      },
+      {
+        "name": "Kids",
+        "search_link": "/shops/leather/kids"
+      },
+      {
+        "name": "Jackets",
+        "search_link": "/shops/leather/jackets"
+      },
+      {
+        "name": "Winter Jackets",
+        "search_link": "/shops/leather/winter-jackets"
+      },
+      {
+        "name": "Purses",
+        "search_link": "/shops/leather/purses"
+      },
+      {
+        "name": "Wallets",
+        "search_link": "/shops/leather/wallets"
+      },
+      {
+        "name": "Belts",
+        "search_link": "/shops/leather/belts"
+      }
+    ],
+    "gaming": [
+      {
+        "name": "All",
+        "search_link": "/shops/gaming"
+      },
+      {
+        "name": "PlayStation 5",
+        "search_link": "/shops/gaming/playstation-5"
+      },
+      {
+        "name": "PlayStation 4",
+        "search_link": "/shops/gaming/playstation-4"
+      },
+      {
+        "name": "Xbox",
+        "search_link": "/shops/gaming/xbox"
+      },
+      {
+        "name": "Consoles",
+        "search_link": "/shops/gaming/consoles"
+      },
+      {
+        "name": "Controllers",
+        "search_link": "/shops/gaming/controllers"
+      },
+      {
+        "name": "Accessories",
+        "search_link": "/shops/gaming/accessories"
+      },
+      {
+        "name": "Games",
+        "search_link": "/shops/gaming/games"
+      }
+    ],
+    "computer": [
+      {
+        "name": "All",
+        "search_link": "/shops/computer"
+      },
+      {
+        "name": "Computer Speakers",
+        "search_link": "/shops/computer/computer-speakers"
+      },
+      {
+        "name": "Portable Speakers",
+        "search_link": "/shops/computer/portable-speakers"
+      },
+      {
+        "name": "Printers",
+        "search_link": "/shops/computer/printers"
+      },
+      {
+        "name": "Scanners",
+        "search_link": "/shops/computer/scanners"
+      },
+      {
+        "name": "Computer Accessories",
+        "search_link": "/shops/computer/computer-accessories"
+      },
+      {
+        "name": "Power Banks",
+        "search_link": "/shops/mobile-electronics/power-banks"
+      },
+      {
+        "name": "Charging Cables",
+        "search_link": "/shops/mobile-electronics/cables"
+      },
+      {
+        "name": "Laptops",
+        "search_link": "/shops/gadgets/laptops"
+      }
+    ],
+    "movies": [
+      {
+        "name": "All",
+        "search_link": "/shops/movies"
+      },
+      {
+        "name": "New Releases",
+        "search_link": "/shops/movies/new-releases"
+      },
+      {
+        "name": "Action",
+        "search_link": "/shops/movies/action"
+      },
+      {
+        "name": "Family",
+        "search_link": "/shops/movies/family"
+      },
+      {
+        "name": "Science Fiction",
+        "search_link": "/shops/movies/science-fiction"
       }
     ]
   }

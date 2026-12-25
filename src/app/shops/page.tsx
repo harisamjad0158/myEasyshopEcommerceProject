@@ -1,11 +1,14 @@
-import { STOREFRONT_SHOPS } from "@/lib/storefront";
+import { getT } from "@/lib/i18n/server";
+import { ELECTRONICS_SHOP } from "@/lib/electronics";
+import { ALL_SHOPS } from "@/lib/storefront";
 import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 const shops = [
-  ...STOREFRONT_SHOPS,
+  { ...ELECTRONICS_SHOP, blurb: "Phones, tablets and gadgets" },
+  ...ALL_SHOPS,
   {
     slug: "furniture",
     label: "Furniture",
@@ -17,18 +20,19 @@ const shops = [
 export const metadata: Metadata = {
   title: "All shops | EasyShop",
   description:
-    "Browse every EasyShop store: gadgets, clothing, grocery, bakery, beauty, bags, books, health and furniture.",
+    "Browse every EasyShop store: electronics, shoes, perfume, leather, gaming, computer, films, books, clothing, grocery and more.",
 };
 
-const ShopsPage = () => {
+const ShopsPage = async () => {
+  const t = await getT();
   return (
     <div className="pb-16">
       <div className="border-b border-border bg-secondary">
         <div className="es-container py-9">
-          <p className="es-eyebrow">Shops</p>
-          <h1 className="mt-2 text-3xl font-semibold md:text-4xl">All shops</h1>
+          <p className="es-eyebrow">{t("Shops")}</p>
+          <h1 className="mt-2 text-3xl font-semibold md:text-4xl">{t("All shops")}</h1>
           <p className="mt-1.5 text-foreground/70">
-            Pick a shop to browse its products, filters and search.
+            {t("Pick a shop to browse its products, filters and search.")}
           </p>
         </div>
       </div>
@@ -50,8 +54,8 @@ const ShopsPage = () => {
                 />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-lg font-semibold">{shop.label}</span>
-                <span className="block text-sm text-muted-foreground">{shop.blurb}</span>
+                <span className="block text-lg font-semibold">{t(shop.label)}</span>
+                <span className="block text-sm text-muted-foreground">{t(shop.blurb)}</span>
               </span>
               <ArrowRight
                 className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"

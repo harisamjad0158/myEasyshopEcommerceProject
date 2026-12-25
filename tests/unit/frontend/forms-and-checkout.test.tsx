@@ -51,7 +51,7 @@ describe("Auth forms", () => {
 
 const address = { name: "A", streetAddress: "1 Main", city: "X", state: "Y", zipCode: "1", country: "Z", email: "a@b.c", phone: "1" };
 
-const renderSummary = (shipping: unknown, billing: unknown, items = 1) => {
+const renderSummary = (shipping: Record<string, string> | null, billing: Record<string, string> | null, items = 1) => {
   const utils = renderWithStore(<OrderSummery shippingData={shipping} billingData={billing} />);
   act(() => {
     for (let i = 0; i < items; i++) {
@@ -80,7 +80,7 @@ describe("Checkout order summary", () => {
     expect(btn.hasAttribute("disabled")).toBe(true);
     expect(screen.getByText("Select a payment method to place your order.")).toBeTruthy();
     fireEvent.click(btn);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls.some(([u]) => u === "/api/orders")).toBe(false);
     fireEvent.click(screen.getByTestId("payment-cod"));
     expect(btn.hasAttribute("disabled")).toBe(false);
   });
@@ -129,5 +129,56 @@ describe("Checkout order summary", () => {
     fireEvent.click(screen.getByTestId("place-order"));
     expect((await screen.findByTestId("checkout-error")).textContent).toContain("no longer available");
     expect(fetchMock.mock.calls.some(([u]) => u === "/api/orders")).toBe(false);
+  });
+
+  it("offers PayPal only when the server reports it is configured", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ enabled: false }), { status: 200 })));
+    renderSummary(address, address);
+    const paypal = screen.getByTestId("payment-paypal") as HTMLInputElement;
+    expect(screen.getByTestId("payment-cod")).toBeTruthy();
+    expect(paypal.disabled).toBe(true);
+    expect(await screen.findByText("PayPal is not available on this server yet")).toBeTruthy();
+  });
+
+  const paypalFetch = (approveUrl: string) =>
+    vi.fn(async (url: string) => {
+      if (url === "/api/payments/paypal/status") return new Response(JSON.stringify({ enabled: true }), { status: 200 });
+      if (url.startsWith("/api/singleProduct/")) return new Response(JSON.stringify({ originalId: "demo-gadgets-001" }), { status: 200 });
+      if (url === "/api/orders") return new Response(JSON.stringify({ order: { _id: "65f0c0ffee0000000000abcd" } }), { status: 201 });
+      if (url === "/api/payments/paypal/create") return new Response(JSON.stringify({ approveUrl }), { status: 200 });
+      return new Response("{}", { status: 404 });
+    });
+
+  it("creates a PayPal order, keeps the cart and redirects to paypal.com", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    const fetchMock = paypalFetch("https://www.sandbox.paypal.com/checkoutnow?token=5O190127TN364715T");
+    vi.stubGlobal("fetch", fetchMock);
+    const { store } = renderSummary(address, address);
+    const paypal = screen.getByTestId("payment-paypal") as HTMLInputElement;
+    await waitFor(() => expect(paypal.disabled).toBe(false));
+    fireEvent.click(paypal);
+    expect(screen.getByTestId("place-order").textContent).toBe("Continue to PayPal");
+    fireEvent.click(screen.getByTestId("place-order"));
+
+    await waitFor(() => expect(assign).toHaveBeenCalledWith("https://www.sandbox.paypal.com/checkoutnow?token=5O190127TN364715T"));
+    const orderCall = fetchMock.mock.calls.find(([u]) => u === "/api/orders") as unknown as [string, RequestInit];
+    expect(JSON.parse(String(orderCall[1].body)).paymentMethod).toBe("paypal");
+    const createCall = fetchMock.mock.calls.find(([u]) => u === "/api/payments/paypal/create") as unknown as [string, RequestInit];
+    expect(JSON.parse(String(createCall[1].body))).toEqual({ orderId: "65f0c0ffee0000000000abcd" });
+    expect(store.getState().cartSlice.cartItems).toHaveLength(1);
+  });
+
+  it("never follows a non-PayPal approval URL", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    vi.stubGlobal("fetch", paypalFetch("https://paypal.com.evil.example/checkout"));
+    renderSummary(address, address);
+    const paypal = screen.getByTestId("payment-paypal") as HTMLInputElement;
+    await waitFor(() => expect(paypal.disabled).toBe(false));
+    fireEvent.click(paypal);
+    fireEvent.click(screen.getByTestId("place-order"));
+    expect((await screen.findByTestId("checkout-error")).textContent).toContain("PayPal");
+    expect(assign).not.toHaveBeenCalled();
   });
 });

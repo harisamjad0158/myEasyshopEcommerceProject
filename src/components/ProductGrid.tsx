@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import { buildProductQuery } from "@/lib/validation/product-query";
 import fetchData from "@/lib/fetchDataFromApi";
 import layoutSettings from "@/lib/layoutSettings";
@@ -6,6 +7,7 @@ import Paginations from "./Paginations";
 import ProductCard from "./cards/ProductCard";
 import StateMessage from "./StateMessage";
 import type { AllProduct } from "@/types/product";
+import { ELECTRONICS_SLUG, electronicsCategoryLabel } from "@/lib/electronics";
 
 type CategoryPageProps = {
   searchParams: SearchParamsType;
@@ -16,6 +18,7 @@ type CategoryPageProps = {
 };
 
 const ProductGrid = async ({ params, searchParams }: CategoryPageProps) => {
+  const t = await getT();
   const { shop, category } = params;
   const queryParams = buildProductQuery(searchParams, shop, category);
   const searchTerm = typeof searchParams?.q === "string" ? searchParams.q : "";
@@ -37,15 +40,29 @@ const ProductGrid = async ({ params, searchParams }: CategoryPageProps) => {
       <StateMessage
         variant="error"
         className="mt-6"
-        title="We couldn't load products"
-        description="The product service didn't respond. Please try again in a moment."
-        action={{ label: "Try again", href: `/shops/${shop}` }}
+        title={t("We couldn't load products")}
+        description={t("The product service didn't respond. Please try again in a moment.")}
+        action={{ label: t("Try again"), href: `/shops/${shop}` }}
       />
     );
   }
 
   if (products.length === 0) {
-    return <NoProductFound resetHref={`/shops/${shop}`} />;
+    const hasFilters = Object.keys(searchParams ?? {}).some(
+      (key) => key !== "page"
+    );
+    const label = category ? electronicsCategoryLabel(category) : undefined;
+    if (shop === ELECTRONICS_SLUG && label && !hasFilters) {
+      return (
+        <StateMessage
+          className="mt-6"
+          title={t("No verified {label} products yet", { label: t(label) })}
+          description={t("We only list devices whose specifications we could confirm on the manufacturer's official website. This range will appear once verified products are added.")}
+          action={{ label: t("Browse all mobiles & electronics"), href: `/shops/${ELECTRONICS_SLUG}` }}
+        />
+      );
+    }
+    return <NoProductFound resetHref={category ? `/shops/${shop}/${category}` : `/shops/${shop}`} />;
   }
 
   const settings = layoutSettings?.[shop] || { productCardVariants: "style-1" };
@@ -57,10 +74,10 @@ const ProductGrid = async ({ params, searchParams }: CategoryPageProps) => {
         aria-live="polite"
         data-testid="result-count"
       >
-        {totalCount} {totalCount === 1 ? "product" : "products"}
+        {totalCount} {totalCount === 1 ? t("product") : t("products")}
         {searchTerm ? (
           <>
-            {" "}for <span className="font-semibold text-foreground">“{searchTerm}”</span>
+            {" "}{t("for")} <span className="font-semibold text-foreground">“{searchTerm}”</span>
           </>
         ) : null}
       </p>

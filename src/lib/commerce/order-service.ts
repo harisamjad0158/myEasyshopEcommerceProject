@@ -70,6 +70,8 @@ export async function populateOrder(
       return {
         quantity: item.quantity,
         price: item.price,
+        size: item.size,
+        color: item.color,
         product: product
           ? {
               _id: product._id,
@@ -82,6 +84,33 @@ export async function populateOrder(
       };
     }),
   };
+}
+
+/**
+ * Removes an order from the customer's own list. An order that is still open is
+ * cancelled first (stock goes back); the record itself is kept for the shop.
+ */
+export async function removeOrder(orderId: string, userId: string) {
+  const order = await Order.findOne({ _id: orderId, user: userId });
+  if (!order) throw new CheckoutError('Order not found', 404);
+
+  let status = order.status;
+  if (status === 'pending' && order.paymentStatus !== 'paid') {
+    await changeOrderStatus(orderId, userId, 'user', 'cancelled');
+    status = 'cancelled';
+  }
+
+  if (status !== 'cancelled' && status !== 'delivered') {
+    throw new CheckoutError(
+      "This order is already being prepared, so it can't be removed here. Please contact us.",
+      409,
+    );
+  }
+
+  await Order.updateOne(
+    { _id: orderId, user: userId },
+    { $set: { hiddenByCustomer: true } },
+  );
 }
 
 export async function changeOrderStatus(

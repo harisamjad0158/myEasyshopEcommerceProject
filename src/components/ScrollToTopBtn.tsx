@@ -17,7 +17,7 @@ const ScrollToTopBtn = () => {
         document.body.scrollTop ||
         document.documentElement.scrollTop;
       if (prevScrollpos > currentScrollPos) {
-        currentScrollPos > 200 ? setShow(true) : setShow(false);
+        setShow(currentScrollPos > 200);
       } else {
         setShow(false);
       }
@@ -40,7 +40,7 @@ const ScrollToTopBtn = () => {
     <div
       className={`${
         show ? "visible opacity-100 right-5" : "invisible opacity-0 -right-14"
-      } fixed bottom-12 z-[99] transition-all duration-300 ease-in-out`}
+      } fixed bottom-36 z-30 md:bottom-40 transition-all duration-300 ease-in-out`}
     >
       <Button
         className="text-2xl w-12 h-12 p-0"

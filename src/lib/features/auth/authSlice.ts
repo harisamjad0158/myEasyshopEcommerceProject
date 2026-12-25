@@ -5,6 +5,10 @@ export type User = {
   id: number;
   name: string;
   email: string;
+  /** Profile picture URL (e.g. the Google account photo). */
+  avatar?: string;
+  googleLinked?: boolean;
+  hasPassword?: boolean;
 };
 
 export interface AuthState {

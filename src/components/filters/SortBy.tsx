@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import {
   Select,
   SelectContent,
@@ -48,9 +49,14 @@ const defaultOptions = [
 ];
 
 const SortBy = ({ sortingOptions = defaultOptions }: SortByProps) => {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const currentValue = `${searchParams.get("sort")}_${searchParams.get("order")}`;
+  const selectedValue = sortingOptions.some((opt) => opt.value === currentValue)
+    ? currentValue
+    : undefined;
 
   const handleValueChange = (value: string) => {
     const splitValue = value.split("_");
@@ -65,17 +71,17 @@ const SortBy = ({ sortingOptions = defaultOptions }: SortByProps) => {
   };
 
   return (
-    <Select onValueChange={handleValueChange}>
-      <SelectTrigger className="w-[180px]">
-        <SelectValue placeholder="Sort by" />
+    <Select value={selectedValue ?? ""} onValueChange={handleValueChange}>
+      <SelectTrigger className="w-[180px]" aria-label={t("Sort products")}>
+        <SelectValue placeholder={t("Sort by")} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Sort By</SelectLabel>
+          <SelectLabel>{t("Sort By")}</SelectLabel>
 
           {sortingOptions.map((opt) => (
             <SelectItem value={opt.value} key={opt.value}>
-              {opt.name}
+              {t(opt.name)}
             </SelectItem>
           ))}
         </SelectGroup>

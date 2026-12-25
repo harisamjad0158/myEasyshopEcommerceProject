@@ -7,6 +7,8 @@ import {
   productCreateSchema,
   productQuerySchema,
   escapeRegex,
+  splitList,
+  toGigabytes,
 } from '@/lib/validation/product';
 
 import {
@@ -18,7 +20,18 @@ interface ProductFilter {
   $or?: Array<{
     title?: RegExp;
     description?: RegExp;
+    brand?: RegExp;
+    model?: RegExp;
+    titleDe?: RegExp;
   }>;
+  brand?: { $in: string[] };
+  storageGb?: { $in: number[] };
+  ramGb?: { $in: number[] };
+  osFamily?: { $in: string[] };
+  connectivityTags?: { $all: string[] };
+  screenInches?: { $gte?: number; $lte?: number };
+  amount?: { $gt: number };
+  originalId?: { $in: string[] };
   shop_category?: string;
   categories?: { $in: string[] };
   colors?: { $in: string[] };
@@ -50,6 +63,15 @@ export async function GET(request: NextRequest) {
       minPrice,
       maxPrice,
       sort,
+      brand,
+      storage,
+      ram,
+      os,
+      connectivity,
+      screenMin,
+      screenMax,
+      availability,
+      ids,
     } = parsed.data;
 
     const query: ProductFilter = {};
@@ -60,7 +82,55 @@ export async function GET(request: NextRequest) {
       query.$or = [
         { title: regex },
         { description: regex },
+        { brand: regex },
+        { model: regex },
+        { titleDe: regex },
       ];
+    }
+
+    // Optional electronics filters; ignored by products that lack these fields.
+    const brands = splitList(brand);
+    if (brands.length > 0) {
+      query.brand = { $in: brands };
+    }
+
+    const storageValues = splitList(storage)
+      .map(toGigabytes)
+      .filter((v): v is number => v !== null);
+    if (storageValues.length > 0) {
+      query.storageGb = { $in: storageValues };
+    }
+
+    const ramValues = splitList(ram)
+      .map(toGigabytes)
+      .filter((v): v is number => v !== null);
+    if (ramValues.length > 0) {
+      query.ramGb = { $in: ramValues };
+    }
+
+    const osValues = splitList(os);
+    if (osValues.length > 0) {
+      query.osFamily = { $in: osValues };
+    }
+
+    const connectivityValues = splitList(connectivity);
+    if (connectivityValues.length > 0) {
+      query.connectivityTags = { $all: connectivityValues };
+    }
+
+    if (screenMin !== undefined || screenMax !== undefined) {
+      query.screenInches = {};
+      if (screenMin !== undefined) query.screenInches.$gte = screenMin;
+      if (screenMax !== undefined) query.screenInches.$lte = screenMax;
+    }
+
+    if (availability === 'in_stock') {
+      query.amount = { $gt: 0 };
+    }
+
+    const originalIds = splitList(ids);
+    if (originalIds.length > 0) {
+      query.originalId = { $in: originalIds };
     }
 
     if (shop_category) {

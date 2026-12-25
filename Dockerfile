@@ -33,13 +33,15 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
-COPY --from=builder --chown=65532:65532 /app/public ./public
+COPY --from=builder --chown=1001:1001 /app/public ./public
 
-COPY --from=builder --chown=65532:65532 /app/.next/standalone ./
+COPY --from=builder --chown=1001:1001 /app/.next/standalone ./
 
-COPY --from=builder --chown=65532:65532 /app/.next/static ./.next/static
+COPY --from=builder --chown=1001:1001 /app/.next/static ./.next/static
 
-USER 65532:65532
+# Numeric non-root UID/GID 1001: matches the Jenkins runtime gate and the AKS
+# securityContext (runAsUser/runAsGroup/fsGroup 1001).
+USER 1001:1001
 
 EXPOSE 3000
 

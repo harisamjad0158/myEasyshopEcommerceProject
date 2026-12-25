@@ -10,6 +10,7 @@ import mongoose from 'mongoose';
 
 const mocks = vi.hoisted(() => ({
   findOrder: vi.fn(),
+  updateOrder: vi.fn(),
   session: vi.fn(),
   updateProduct: vi.fn(),
   findProducts: vi.fn(),
@@ -19,6 +20,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/lib/models/order', () => ({
   default: {
     findOne: mocks.findOrder,
+    updateOne: mocks.updateOrder,
   },
 }));
 
@@ -33,6 +35,7 @@ import {
   canChangeOrderStatus,
   changeOrderStatus,
   handleOrderError,
+  removeOrder,
 } from '@/lib/commerce/order-service';
 
 import {
@@ -425,5 +428,54 @@ describe('Aggregate checkout pricing', () => {
     expect(
       calculateCheckoutTotal(items).total,
     ).toBe(10000000020);
+  });
+});
+
+describe('Removing an order from the customer list', () => {
+  /** First lookup returns the order itself, the cancellation uses a session. */
+  const lookup = (order: ReturnType<typeof makeOrder> | null) => {
+    mocks.findOrder
+      .mockResolvedValueOnce(order)
+      .mockReturnValue({ session: mocks.session });
+    mocks.session.mockResolvedValue(order);
+  };
+  const expectHidden = () =>
+    expect(mocks.updateOrder).toHaveBeenCalledWith(
+      { _id: ID, user: USER },
+      { $set: { hiddenByCustomer: true } },
+    );
+
+  it('cancels an open order, returns its stock and hides it', async () => {
+    const order = makeOrder('pending');
+    lookup(order);
+    await removeOrder(ID, USER);
+    expect(order.status).toBe('cancelled');
+    expect(mocks.updateProduct).toHaveBeenCalledTimes(1);
+    expectHidden();
+  });
+
+  it.each(['cancelled', 'delivered'] as const)('only hides a %s order', async status => {
+    lookup(makeOrder(status));
+    await removeOrder(ID, USER);
+    expect(mocks.updateProduct).not.toHaveBeenCalled();
+    expectHidden();
+  });
+
+  it.each([
+    ['processing', 'pending'],
+    ['shipped', 'pending'],
+    ['pending', 'paid'],
+  ] as const)('refuses a %s order with payment %s', async (status, payment) => {
+    lookup(makeOrder(status, true, payment));
+    await expect(removeOrder(ID, USER)).rejects.toMatchObject({ status: 409 });
+    expect(mocks.updateOrder).not.toHaveBeenCalled();
+    expect(mocks.updateProduct).not.toHaveBeenCalled();
+  });
+
+  it("does not find another customer's order", async () => {
+    lookup(null);
+    await expect(removeOrder(ID, 'someone-else')).rejects.toMatchObject({ status: 404 });
+    expect(mocks.findOrder).toHaveBeenCalledWith({ _id: ID, user: 'someone-else' });
+    expect(mocks.updateOrder).not.toHaveBeenCalled();
   });
 });

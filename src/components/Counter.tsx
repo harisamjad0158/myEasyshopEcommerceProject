@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import {
   CartItem,
   decrementAmount,
@@ -18,6 +19,7 @@ type CounterProps = {
 };
 
 const Counter = ({ className, quantity, product }: CounterProps) => {
+  const t = useT();
   const { cartItems, countValue } = useAppSelector((state) => state.cartSlice);
   const dispatch = useDispatch();
 
@@ -47,7 +49,7 @@ const Counter = ({ className, quantity, product }: CounterProps) => {
       <button
         type="button"
         className="flex h-full w-11 items-center justify-center transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-40"
-        aria-label="Decrease quantity"
+        aria-label={t("Decrease quantity")}
         disabled={addedItem?.amount ? addedItem?.amount <= 1 : countValue <= 1}
         onClick={() => handleCount(-1)}
       >
@@ -63,7 +65,7 @@ const Counter = ({ className, quantity, product }: CounterProps) => {
       <button
         type="button"
         className="flex h-full w-11 items-center justify-center transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-40"
-        aria-label="Increase quantity"
+        aria-label={t("Increase quantity")}
         disabled={
           quantity && addedItem?.amount
             ? addedItem?.amount >= quantity

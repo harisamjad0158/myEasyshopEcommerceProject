@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
 import Skeleton from "./Skeleton";
 
 /** Skeleton grid that mirrors StoreProductCard dimensions to avoid layout shift. */
@@ -14,8 +17,9 @@ export const ProductCardSkeleton = () => (
 );
 
 const ProductLoader = ({ count = 8 }: { count?: number }) => {
+  const t = useT();
   return (
-    <div className="grid-layout pt-6" role="status" aria-label="Loading products">
+    <div className="grid-layout pt-6" role="status" aria-label={t("Loading products")}>
       {Array.from({ length: count }).map((_, index) => (
         <ProductCardSkeleton key={index} />
       ))}

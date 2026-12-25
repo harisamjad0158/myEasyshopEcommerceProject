@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { navState, renderWithStore, router, sampleProduct } from "./test-utils";
 
@@ -8,9 +8,11 @@ vi.mock("next/image", async () => (await import("./test-utils")).imageModule);
 
 import StoreProductCard from "@/components/cards/StoreProductCard";
 import ProductCard from "@/components/cards/ProductCard";
+import { handleSizeChange } from "@/lib/features/cart/cartSlice";
 
 beforeEach(() => {
   localStorage.clear();
+  vi.mocked(router.push).mockClear();
   navState.pathname = "/";
 });
 afterEach(cleanup);
@@ -63,14 +65,45 @@ describe("StoreProductCard", () => {
     expect(store.getState().cartSlice.cartItems).toHaveLength(0);
   });
 
-  it("clothing without options routes to the product page instead of adding", () => {
+  it("clothing without colour or size options is added straight to the cart", () => {
     const { store } = renderWithStore(
       <StoreProductCard product={{ ...sampleProduct, shop_category: "clothing" }} />
     );
-    const btn = screen.getByRole("button", { name: /Choose options for/ });
-    fireEvent.click(btn);
+    fireEvent.click(screen.getByRole("button", { name: /^Add Demo Electronic Accessory 1 to cart$/ }));
+    expect(store.getState().cartSlice.cartItems).toHaveLength(1);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it("clothing with sizes asks for a size first and routes to the product page", () => {
+    const { store } = renderWithStore(
+      <StoreProductCard product={{ ...sampleProduct, shop_category: "clothing", sizes: ["sm", "md"] }} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Choose options for/ }));
     expect(store.getState().cartSlice.cartItems).toHaveLength(0);
     expect(router.push).toHaveBeenCalledWith("/products/6b284f6230dc247e8676e40e");
+  });
+
+  it("ignores a selected size that is not one of the product's own sizes", () => {
+    const { store } = renderWithStore(
+      <StoreProductCard product={{ ...sampleProduct, shop_category: "clothing", sizes: ["sm", "md"] }} />
+    );
+    act(() => {
+      store.dispatch(handleSizeChange("xxl"));
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Choose options for/ }));
+    expect(store.getState().cartSlice.cartItems).toHaveLength(0);
+  });
+
+  it("adds clothing once a listed size is selected, keeping the size on the cart item", () => {
+    const { store } = renderWithStore(
+      <StoreProductCard product={{ ...sampleProduct, shop_category: "clothing", sizes: ["sm", "md"] }} />
+    );
+    act(() => {
+      store.dispatch(handleSizeChange("md"));
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Add Demo Electronic Accessory 1 to cart$/ }));
+    expect(store.getState().cartSlice.cartItems).toHaveLength(1);
+    expect(store.getState().cartSlice.cartItems[0].selectedSize).toBe("md");
   });
 });
 

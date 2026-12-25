@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 
-const BASE = "http://127.0.0.1:3000";
+const BASE = process.env.INTEGRATION_BASE_URL ?? "http://127.0.0.1:3000";
 const runId = randomUUID();
 const email = `integration-${runId}@example.test`;
 const password = `Test-${randomUUID()}-A1!`;
@@ -81,7 +81,19 @@ test("EasyShop live integration suite", async t => {
 
         assert.equal(r.status, 200);
 
-        const demo = r.data.products.filter(
+        // The catalogue can be longer than one page.
+        const products = [...r.data.products];
+
+        for (let page = 2; page <= r.data.pagination.pages; page++) {
+            const next = await request(
+                `/api/products?page=${page}&limit=100`
+            );
+
+            assert.equal(next.status, 200);
+            products.push(...next.data.products);
+        }
+
+        const demo = products.filter(
             p => p.originalId.startsWith("demo-")
         );
 

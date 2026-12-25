@@ -1,9 +1,11 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { priceFilterLabel } from "./price-label";
 import { IoIosArrowDown } from "react-icons/io";
 import {
   DropdownMenu,
@@ -46,9 +48,9 @@ const priceOptions = [
 ];
 
 const FilterByPrize = () => {
+  const t = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [activeFilter, setActiveFilter] = useState("");
   const [priceData, setPriceData] = useState({
     min: "",
     max: "",
@@ -67,7 +69,7 @@ const FilterByPrize = () => {
     e.preventDefault();
     const { min, max } = priceData;
     // if (!min || !max) return;
-    if (min > max) {
+    if (min && max && Number(min) > Number(max)) {
       alert("max price must be greater than min");
       return;
     }
@@ -77,34 +79,25 @@ const FilterByPrize = () => {
   const handleActiveParams = ({ maxPrice, minPrice }: PriceOption) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    minPrice ? params.set("minPrice", minPrice) : params.delete("minPrice");
-    maxPrice ? params.set("maxPrice", maxPrice) : params.delete("maxPrice");
+    if (minPrice) params.set("minPrice", minPrice);
+    else params.delete("minPrice");
+    if (maxPrice) params.set("maxPrice", maxPrice);
+    else params.delete("maxPrice");
 
     router.push(`?${params.toString()}`);
   };
 
-  useEffect(() => {
-    const min = searchParams.get("minPrice");
-    const max = searchParams.get("maxPrice");
-
-    if (min && max) {
-      setActiveFilter(`$${min} to $${max}`);
-    } else if (min && !max) {
-      setActiveFilter(`$${min} & above`);
-    } else if (max && !min) {
-      setActiveFilter(`under $${max}`);
-    } else {
-      setActiveFilter("");
-    }
-
-    return () => {};
-  }, [searchParams]);
+  // Label for the active range, derived from the URL.
+  const activeFilter = priceFilterLabel(
+    searchParams.get("minPrice"),
+    searchParams.get("maxPrice")
+  );
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="gap-3">
-          <span>{activeFilter || "Price"}</span>
+          <span>{activeFilter || t("Price")}</span>
           <span className="text-base text-muted-foreground">
             <IoIosArrowDown />
           </span>
@@ -113,7 +106,7 @@ const FilterByPrize = () => {
       <DropdownMenuContent className="w-auto max-w-[250px] p-4 max-h-[70vh] overflow-auto narrowScrollbar">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Filter By Price</h4>
+            <h4 className="font-medium leading-none">{t("Filter By Price")}</h4>
             <ul>
               {priceOptions.map((price) => (
                 <li key={price.title}>
@@ -121,7 +114,7 @@ const FilterByPrize = () => {
                     className="cursor-pointer block py-2 px-3 hover:bg-accent text-muted-foreground w-full h-full"
                     onClick={() => handleActiveParams(price)}
                   >
-                    {price.title}
+                    {t(price.title)}
                   </DropdownMenuItem>
                 </li>
               ))}
@@ -133,7 +126,7 @@ const FilterByPrize = () => {
                 {/* <Label htmlFor="Min">Min</Label> */}
                 <Input
                   id="Min"
-                  placeholder="$Min"
+                  placeholder={t("$Min")}
                   className="h-8"
                   name="min"
                   type="number"
@@ -146,7 +139,7 @@ const FilterByPrize = () => {
                 {/* <Label htmlFor="Max">Max</Label> */}
                 <Input
                   id="Max"
-                  placeholder="$Max"
+                  placeholder={t("$Max")}
                   className="h-8"
                   name="max"
                   min={1}
@@ -162,7 +155,7 @@ const FilterByPrize = () => {
               className="uppercase h-8 w-full mt-3"
             >
               <DropdownMenuItem className="w-full flex justify-center items-center cursor-pointer">
-                Go
+                {t("Go")}
               </DropdownMenuItem>
             </Button>
           </form>

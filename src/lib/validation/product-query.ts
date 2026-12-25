@@ -6,7 +6,27 @@ interface ProductQueryInput {
   color?: string;
   minPrice?: string;
   maxPrice?: string;
+  brand?: string;
+  storage?: string;
+  ram?: string;
+  os?: string;
+  connectivity?: string;
+  screenMin?: string;
+  screenMax?: string;
+  availability?: string;
 }
+
+/** Optional electronics filters passed through unchanged when present. */
+const PASS_THROUGH_FILTERS = [
+  'brand',
+  'storage',
+  'ram',
+  'os',
+  'connectivity',
+  'screenMin',
+  'screenMax',
+  'availability',
+] as const;
 
 export function buildProductQuery(
   input: ProductQueryInput,
@@ -38,6 +58,13 @@ export function buildProductQuery(
 
   if (input.maxPrice?.trim()) {
     query.maxPrice = input.maxPrice.trim();
+  }
+
+  for (const key of PASS_THROUGH_FILTERS) {
+    const value = input[key];
+    if (typeof value === 'string' && value.trim()) {
+      query[key] = value.trim();
+    }
   }
 
   if (category?.trim()) {

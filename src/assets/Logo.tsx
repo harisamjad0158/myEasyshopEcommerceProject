@@ -7,26 +7,30 @@ type LogoProps = {
   compact?: boolean;
 };
 
-/** EasyShop brand mark: gold bag tile + ink wordmark. */
+/** EasyShop brand mark: charcoal shopping bag with a smile on a golden tile. */
 export const LogoMark = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 40 40"
+    viewBox="0 0 64 64"
     aria-hidden="true"
     className={cn("h-9 w-9 shrink-0", className)}
   >
-    <rect width="40" height="40" rx="10" fill="#FFC400" />
+    <rect width="64" height="64" rx="14" fill="#FFC400" />
     <path
-      d="M13 16h14l-1.2 13.2a2 2 0 0 1-2 1.8h-7.6a2 2 0 0 1-2-1.8L13 16Z"
+      d="M23 22v-3.5a9 9 0 0 1 18 0V22"
       fill="none"
       stroke="#1F2937"
-      strokeWidth="2.2"
-      strokeLinejoin="round"
+      strokeWidth="4.2"
+      strokeLinecap="round"
     />
     <path
-      d="M16.5 16v-2.5a3.5 3.5 0 0 1 7 0V16"
+      d="M15.6 22.5h32.8a2 2 0 0 1 2 1.86l1.9 25.5A4 4 0 0 1 48.3 54H15.7a4 4 0 0 1-4-4.14l1.9-25.5a2 2 0 0 1 2-1.86Z"
+      fill="#1F2937"
+    />
+    <path
+      d="M24 34.5c2.2 3.6 5 5.4 8 5.4s5.8-1.8 8-5.4"
       fill="none"
-      stroke="#1F2937"
-      strokeWidth="2.2"
+      stroke="#FFC400"
+      strokeWidth="4"
       strokeLinecap="round"
     />
   </svg>

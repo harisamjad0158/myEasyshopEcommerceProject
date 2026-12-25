@@ -12,6 +12,8 @@ export type OrderItem = {
   };
   quantity: number;
   price: number;
+  size?: string;
+  color?: string;
 };
 
 export type Order = {
@@ -19,6 +21,8 @@ export type Order = {
   status: OrderStatus;
   items: OrderItem[];
   total: number;
+  shipping?: number;
+  tax?: number;
   shippingAddress: {
     fullName: string;
     address: string;

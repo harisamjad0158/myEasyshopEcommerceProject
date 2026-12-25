@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import {
   Select,
   SelectContent,
@@ -18,7 +19,7 @@ import { useAppSelector } from "@/lib/hooks";
 import Image from "next/image";
 import { useDispatch } from "react-redux";
 import colors from "@/data/colors.json";
-import { useEffect, useState } from "react";
+import { useIsClient } from "@/lib/use-is-client";
 import Skeleton from "./loader/Skeleton";
 
 // const defaultSizes = ["XS", "SM", "MD", "LG", "XL", "XXL"];
@@ -34,8 +35,9 @@ export default function SelectVariants({
   sizes,
   productId,
 }: SelectVariantsProps) {
+  const t = useT();
   const dispatch = useDispatch();
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useIsClient();
   const { cartItems, selectedColor, selectedSize } = useAppSelector(
     (state) => state.cartSlice
   );
@@ -66,12 +68,6 @@ export default function SelectVariants({
     return;
   };
 
-  useEffect(() => {
-    setIsClient(true);
-
-    return () => {};
-  }, []);
-
   // color select component
 
   if (isClient) {
@@ -82,11 +78,11 @@ export default function SelectVariants({
           value={cartItem?.selectedColor || selectedColor || ""}
         >
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select a color" />
+            <SelectValue placeholder={t("Select a color")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>Select a Color</SelectLabel>
+              <SelectLabel>{t("Select a Color")}</SelectLabel>
               {availableColors.map((color) => (
                 <SelectItem
                   value={color.title}
@@ -96,12 +92,12 @@ export default function SelectVariants({
                   <div className="flex gap-2 items-center">
                     <Image
                       src={color.img}
-                      alt={color.title}
+                      alt={t(color.title)}
                       width={20}
                       height={20}
                       className="border rounded-full"
                     />
-                    <p className="capitalize">{color.title}</p>
+                    <p className="capitalize">{t(color.title)}</p>
                   </div>
                 </SelectItem>
               ))}
@@ -118,11 +114,11 @@ export default function SelectVariants({
           value={cartItem?.selectedSize || selectedSize || ""}
         >
           <SelectTrigger className="w-fit">
-            <SelectValue placeholder="Select a size" />
+            <SelectValue placeholder={t("Select a size")} />
           </SelectTrigger>
           <SelectContent className="w-fit max-w-fit">
             <SelectGroup>
-              <SelectLabel>Select a Size</SelectLabel>
+              <SelectLabel>{t("Select a Size")}</SelectLabel>
               {sizes.map((size) => {
                 let sizeLabel = "";
 
@@ -156,7 +152,7 @@ export default function SelectVariants({
                   >
                     <div className="flex gap-2 items-center">
                       <p className="uppercase">{size}</p>
-                      <p className="text-sm">({sizeLabel})</p>
+                      {sizeLabel && <p className="text-sm">({t(sizeLabel)})</p>}
                     </div>
                   </SelectItem>
                 );

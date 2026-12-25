@@ -1,0 +1,107 @@
+{
+  "measuredAt": "2026-12-23T00:25:30.345Z",
+  "base": "http://127.0.0.1:3100",
+  "runs": 3,
+  "result": {
+    "mobile /": {
+      "ttfb": 152,
+      "fcp": 1232,
+      "load": 2633,
+      "lcp": 1232,
+      "cls": 0,
+      "tbt": 840,
+      "kB": 469,
+      "jsKB": 337
+    },
+    "mobile /shops/mobile-electronics": {
+      "ttfb": 152,
+      "fcp": 1104,
+      "load": 2636,
+      "lcp": 1104,
+      "cls": 0.002,
+      "tbt": 567,
+      "kB": 471,
+      "jsKB": 349
+    },
+    "mobile /shops/shoes": {
+      "ttfb": 152,
+      "fcp": 1052,
+      "load": 2697,
+      "lcp": 2104,
+      "cls": 0,
+      "tbt": 594,
+      "kB": 482,
+      "jsKB": 351
+    },
+    "mobile /login": {
+      "ttfb": 152,
+      "fcp": 1036,
+      "load": 2827,
+      "lcp": 1036,
+      "cls": 0.001,
+      "tbt": 541,
+      "kB": 463,
+      "jsKB": 380
+    },
+    "mobile /products/[phone]": {
+      "ttfb": 152,
+      "fcp": 1164,
+      "load": 2614,
+      "lcp": 1164,
+      "cls": 0,
+      "tbt": 759,
+      "kB": 447,
+      "jsKB": 349
+    },
+    "desktop /": {
+      "ttfb": 42,
+      "fcp": 348,
+      "load": 621,
+      "lcp": 348,
+      "cls": 0,
+      "tbt": 0,
+      "kB": 593,
+      "jsKB": 386
+    },
+    "desktop /shops/mobile-electronics": {
+      "ttfb": 42,
+      "fcp": 360,
+      "load": 561,
+      "lcp": 524,
+      "cls": 0.004,
+      "tbt": 0,
+      "kB": 620,
+      "jsKB": 401
+    },
+    "desktop /shops/shoes": {
+      "ttfb": 42,
+      "fcp": 352,
+      "load": 603,
+      "lcp": 548,
+      "cls": 0,
+      "tbt": 0,
+      "kB": 606,
+      "jsKB": 401
+    },
+    "desktop /login": {
+      "ttfb": 42,
+      "fcp": 340,
+      "load": 546,
+      "lcp": 340,
+      "cls": 0,
+      "tbt": 2,
+      "kB": 491,
+      "jsKB": 380
+    },
+    "desktop /products/[phone]": {
+      "ttfb": 42,
+      "fcp": 328,
+      "load": 547,
+      "lcp": 328,
+      "cls": 0,
+      "tbt": 0,
+      "kB": 543,
+      "jsKB": 399
+    }
+  }
+}

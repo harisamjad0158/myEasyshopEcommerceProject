@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import RelatedProducts from "@/components/RelatedProducts";
 import SingleProduct from "@/components/SingleProduct";
 import StateMessage from "@/components/StateMessage";
@@ -33,6 +34,7 @@ export async function generateMetadata({
 }
 
 const SingleProductPage = async ({ params }: SingleProductPageProps) => {
+  const t = await getT();
   const { slug } = await params;
   const product = await getProduct(slug);
 
@@ -40,9 +42,9 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
     return (
       <div className="es-container py-16">
         <StateMessage
-          title="Product not found"
-          description="This product may have been removed or the link is incorrect."
-          action={{ label: "Browse all shops", href: "/shops" }}
+          title={t("Product not found")}
+          description={t("This product may have been removed or the link is incorrect.")}
+          action={{ label: t("Browse all shops"), href: "/shops" }}
         />
       </div>
     );
@@ -55,8 +57,8 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
         fallback={
           <ProductRailSkeleton
             id="related"
-            eyebrow="More from this shop"
-            title="You may also like"
+            eyebrow={t("More from this shop")}
+            title={t("You may also like")}
             viewAllHref={`/shops/${product.shop_category}`}
           />
         }

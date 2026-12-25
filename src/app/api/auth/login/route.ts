@@ -5,6 +5,12 @@ import { generateToken } from '@/lib/auth/utils';
 import { loginSchema } from '@/lib/validation/auth';
 import { apiError } from '@/lib/api/errors';
 import {
+  clearLoginFailures,
+  clientAddress,
+  loginRetryAfter,
+  recordLoginFailure,
+} from '@/lib/auth/login-limiter';
+import {
   SESSION_COOKIE,
   sessionCookieOptions,
 } from '@/lib/auth/session';
@@ -19,6 +25,20 @@ export async function POST(request: NextRequest) {
       return apiError('Invalid login payload', 400);
     }
 
+    const address = clientAddress(request.headers);
+    const retryAfter = loginRetryAfter(address, parsed.data.email);
+
+    if (retryAfter > 0) {
+      const blocked = apiError(
+        'Too many sign-in attempts. Please wait a few minutes and try again.',
+        429,
+      );
+
+      blocked.headers.set('Retry-After', String(retryAfter));
+
+      return blocked;
+    }
+
     await dbConnect();
 
     const user = await User.findOne({
@@ -29,8 +49,12 @@ export async function POST(request: NextRequest) {
       !user ||
       !(await user.matchPassword(parsed.data.password))
     ) {
+      recordLoginFailure(address, parsed.data.email);
+
       return apiError('Invalid credentials', 401);
     }
+
+    clearLoginFailures(address, parsed.data.email);
 
     const token = await generateToken({
       userId: user._id.toString(),

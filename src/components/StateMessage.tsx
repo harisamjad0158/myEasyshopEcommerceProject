@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 import { AlertTriangle, SearchX } from "lucide-react";
 import Link from "next/link";
@@ -20,7 +23,9 @@ const StateMessage = ({
   action,
   icon,
   className,
-}: StateMessageProps) => (
+}: StateMessageProps) => {
+  const t = useT();
+  return (
   <div
     role={variant === "error" ? "alert" : "status"}
     className={cn(
@@ -37,19 +42,20 @@ const StateMessage = ({
           <SearchX className="h-5 w-5" aria-hidden="true" />
         ))}
     </span>
-    <h2 className="mt-4 text-lg font-semibold">{title}</h2>
+    <h2 className="mt-4 text-lg font-semibold">{t(title)}</h2>
     {description && (
-      <p className="mt-1.5 max-w-md text-sm text-foreground/70">{description}</p>
+      <p className="mt-1.5 max-w-md text-sm text-foreground/70">{t(description)}</p>
     )}
     {action && (
       <Link
         href={action.href}
         className="mt-5 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#F0B800]"
       >
-        {action.label}
+        {t(action.label)}
       </Link>
     )}
   </div>
 );
+};
 
 export default StateMessage;

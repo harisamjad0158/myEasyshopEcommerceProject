@@ -10,6 +10,7 @@ import {
   useFormContext,
 } from "react-hook-form"
 
+import { useT } from "@/lib/i18n/client"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
@@ -145,6 +146,7 @@ const FormMessage = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
   const { error, formMessageId } = useFormField()
+  const t = useT()
   const body = error ? String(error?.message) : children
 
   if (!body) {
@@ -158,7 +160,7 @@ const FormMessage = React.forwardRef<
       className={cn("text-sm font-medium text-destructive", className)}
       {...props}
     >
-      {body}
+      {typeof body === "string" ? t(body) : body}
     </p>
   )
 })

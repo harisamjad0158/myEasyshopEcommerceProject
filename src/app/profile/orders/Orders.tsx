@@ -1,5 +1,11 @@
 "use client";
 
+import Modal from "@/components/Modal";
+import StateMessage from "@/components/StateMessage";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { Trash2 } from "lucide-react";
 import OrderDetails from "@/components/profile/OrderDetails";
 import {
   Card,
@@ -7,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Variants, motion } from "framer-motion";
+import { Variants, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Order } from "@/types/order";
 
@@ -27,6 +33,11 @@ const item: Variants = {
 };
 
 const Orders = () => {
+  const t = useT();
+  const locale = useLocale();
+  const { toast } = useToast();
+  const [toRemove, setToRemove] = useState<Order | null>(null);
+  const [removing, setRemoving] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -35,46 +46,76 @@ const Orders = () => {
   const [hasMore, setHasMore] = useState(true);
   const ordersPerPage = 5;
 
-  const fetchOrders = async (pageNum: number = 1) => {
-    try {
-      setLoading(true);
-      const response = await fetch(`/api/orders?page=${pageNum}&limit=${ordersPerPage}`);
-      const data = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to fetch orders");
-      }
-      
-      if (pageNum === 1) {
-        setOrders(data.orders);
-        if (data.orders.length > 0) {
-          setSelectedOrder(data.orders[0]);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Load a page of orders; state is only updated in the promise callback.
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/orders?page=${page}&limit=${ordersPerPage}`)
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Failed to fetch orders");
         }
-      } else {
-        setOrders(prev => [...prev, ...data.orders]);
+        return data as { orders: Order[] };
+      })
+      .then((data) => {
+        if (!active) return;
+        if (page === 1) {
+          setOrders(data.orders);
+          setSelectedOrder(data.orders[0] ?? null);
+        } else {
+          setOrders((prev) => [...prev, ...data.orders]);
+        }
+        setHasMore(data.orders.length === ordersPerPage);
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : "Failed to fetch orders");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, reloadKey]);
+
+  const handleRefresh = () => {
+    setLoading(true);
+    setHasMore(true);
+    setPage(1);
+    setReloadKey((key) => key + 1);
+  };
+
+  const removeOrder = async () => {
+    if (!toRemove || removing) return;
+    setRemoving(true);
+    try {
+      const response = await fetch(`/api/orders/${toRemove._id}?remove=true`, { method: "DELETE" });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "The order could not be removed. Please try again.");
       }
-      setHasMore(data.orders.length === ordersPerPage);
-    } catch (err: any) {
-      setError(err.message);
+      setToRemove(null);
+      toast({ title: "Order removed" });
+      handleRefresh();
+    } catch (err: unknown) {
+      setToRemove(null);
+      toast({
+        variant: "destructive",
+        title: err instanceof Error ? err.message : "The order could not be removed. Please try again.",
+      });
     } finally {
-      setLoading(false);
+      setRemoving(false);
     }
   };
 
-  const handleRefresh = () => {
-    setPage(1);
-    setHasMore(true);
-    fetchOrders(1);
-  };
-
-  useEffect(() => {
-    fetchOrders(page);
-  }, [page]);
-
-  if (loading) {
+  if (loading && orders.length === 0) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="text-center">Loading orders...</div>
+        <div className="text-center">{t("Loading orders…")}</div>
       </div>
     );
   }
@@ -82,12 +123,12 @@ const Orders = () => {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="text-red-500 text-center">{error}</div>
+        <div className="text-red-500 text-center">{t(error)}</div>
         <button 
           onClick={handleRefresh}
           className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
         >
-          Try Again
+          {t("Try again")}
         </button>
       </div>
     );
@@ -96,7 +137,11 @@ const Orders = () => {
   if (orders.length === 0 && !loading) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="text-center">No orders found</div>
+        <StateMessage
+          title={t("No orders yet")}
+          description={t("When you place an order, it appears here.")}
+          action={{ label: t("Start shopping"), href: "/shops" }}
+        />
       </div>
     );
   }
@@ -104,19 +149,19 @@ const Orders = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">My Orders</h1>
+        <h1 className="text-2xl font-bold">{t("My orders")}</h1>
         <button 
           onClick={handleRefresh}
           className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
         >
-          Refresh
+          {t("Refresh")}
         </button>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           {orders.map((order) => (
-            <motion.div
+            <m.div
               key={order._id}
               variants={item}
               initial="hidden"
@@ -128,35 +173,52 @@ const Orders = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    Order #{order._id.slice(-6)}
+                    {t("Order #{id}", { id: order._id.slice(-6) })}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Status</span>
-                      <span className="capitalize">{order.status}</span>
+                      <span className="text-muted-foreground">{t("Status")}</span>
+                      <span className="capitalize">{t(order.status)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Order Date</span>
-                      <span>{new Date(order.createdAt).toLocaleDateString()}</span>
+                      <span className="text-muted-foreground">{t("Order date")}</span>
+                      <span>{new Date(order.createdAt).toLocaleDateString(locale === "de" ? "de-DE" : "en-GB")}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Total</span>
+                      <span className="text-muted-foreground">{t("Total")}</span>
                       <span>${order.total.toFixed(2)}</span>
                     </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="mt-2 w-full gap-2 text-destructive sm:w-fit"
+                      aria-label={t("Remove order #{id}", { id: order._id.slice(-6) })}
+                      data-testid="remove-order"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setToRemove(order);
+                      }}
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      {t("Remove order")}
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </m.div>
           ))}
           
           {hasMore && !loading && (
             <button
-              onClick={() => setPage(prev => prev + 1)}
+              onClick={() => {
+                setLoading(true);
+                setPage(prev => prev + 1);
+              }}
               className="w-full py-2 bg-secondary text-brand-strong rounded-md hover:bg-secondary/90"
             >
-              Load More Orders
+              {t("Load more orders")}
             </button>
           )}
           
@@ -172,11 +234,30 @@ const Orders = () => {
             <OrderDetails order={selectedOrder} />
           ) : (
             <div className="text-center text-muted-foreground">
-              Select an order to view details
+              {t("Select an order to view details")}
             </div>
           )}
         </div>
       </div>
+
+      <Modal isOpen={toRemove !== null} setIsOpen={() => setToRemove(null)} className="h-fit w-fit">
+        <div className="flex max-w-sm flex-col items-center gap-2 p-6 text-center">
+          <h2 className="text-lg font-semibold">{t("Remove this order?")}</h2>
+          <p className="text-sm text-muted-foreground">
+            {toRemove?.status === "pending"
+              ? t("This cancels the order and removes it from your list. This cannot be undone.")
+              : t("This removes the order from your list. This cannot be undone.")}
+          </p>
+          <div className="mt-3 flex items-center gap-3">
+            <Button type="button" variant="outline" onClick={() => setToRemove(null)}>
+              {t("Keep order")}
+            </Button>
+            <Button type="button" variant="dark" onClick={removeOrder} disabled={removing} data-testid="confirm-remove-order">
+              {removing ? t("Removing…") : t("Remove order")}
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
